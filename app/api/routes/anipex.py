@@ -17,6 +17,7 @@ from app.core.db import get_session
 from app.core.errors import AppError
 from app.domain.freshness import utcnow
 from app.domain.models import Anime, AnimeExternalId, AnimeSection, AnimeTitle, Job, Translation
+from app.domain.profiles import enrich_detail, load_sections
 from app.domain.repositories import get_external_ids
 from app.domain.serializers import anime_detail, anime_list_item
 from app.workers.queue import job_key_for
