@@ -89,3 +89,5 @@ def downgrade():
     op.execute("DROP TRIGGER search_main ON anime")
     op.execute("DROP FUNCTION sync_search_alias()")
     op.execute("DROP FUNCTION sync_search_main()")
+    op.drop_table("search_names")
+    op.execute("DROP FUNCTION search_key(text)")
