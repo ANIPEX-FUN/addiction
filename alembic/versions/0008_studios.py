@@ -16,3 +16,11 @@ def upgrade():
             website text, logo bytea, next_sync_at timestamptz NOT NULL DEFAULT now()
         )
     """)
+    op.execute("CREATE UNIQUE INDEX ix_studios_name ON studios (lower(name))")
+    op.execute("""
+        CREATE TABLE anime_studios (
+            anime_id bigint REFERENCES anime(id) ON DELETE CASCADE,
+            studio_id bigint REFERENCES studios(id) ON DELETE CASCADE,
+            PRIMARY KEY (anime_id, studio_id)
+        )
+    """)
