@@ -115,14 +115,20 @@ async def search(
                     "source": source_norm,
                 },
             }
-            job_id = await try_enqueue_refresh(
-                session,
-                kind="remote_search",
-                source=remote_source,
-                payload=job_payload,
-                max_queue_depth=settings.scheduler_max_queue_depth,
-            )
+            for remote_source in targets:
+                if remote_source not in active:
+                    continue
+                queued = await try_enqueue_refresh(
+                    session,
+                    kind="remote_search",
+                    source=remote_source,
+                    payload=job_payload,
+                    max_queue_depth=settings.scheduler_max_queue_depth,
+                )
+                job_id = job_id or queued
             refresh_queued = job_id is not None
+            if refresh_queued and expand:
+                await cache.set_json(cooldown, {"queued": True}, 300)
 
         meta = local_meta(job_id=job_id, refresh_queued=refresh_queued)
         payload = payload_with_meta(
