@@ -77,7 +77,7 @@ async def _serve_anime(
 ) -> Any:
     snapshot = await _detail_snapshot(session, cache, anime, "anime")
     state = assess_freshness(snapshot, has_data=True)
-    cache_key = f"anime:{anime.id}"
+    cache_key = f"anime:rich:{anime.id}"
 
     external_ids = await get_external_ids(session, anime.id)
     source, refresh_payload = sync_anime_request(
