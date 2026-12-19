@@ -39,3 +39,28 @@ def upgrade():
             PRIMARY KEY (anime_id, slot)
         )
     """)
+    # Positive slots are anime_titles IDs. Non-positive slots belong to the main row.
+    op.execute("""
+        CREATE FUNCTION sync_search_main() RETURNS trigger LANGUAGE plpgsql AS $$
+        BEGIN
+            IF TG_OP = 'UPDATE' AND (OLD.title_ru, OLD.title_en, OLD.title_jp, OLD.slug)
+                IS NOT DISTINCT FROM (NEW.title_ru, NEW.title_en, NEW.title_jp, NEW.slug) THEN RETURN NEW; END IF;
+            DELETE FROM search_names WHERE anime_id = NEW.id AND slot <= 0;
+            INSERT INTO search_names(anime_id,slot,name)
+                SELECT NEW.id, -pos, title FROM unnest(ARRAY[NEW.title_ru, NEW.title_en, NEW.title_jp, NEW.slug])
+                WITH ORDINALITY AS t(title,pos) WHERE title IS NOT NULL;
+            RETURN NEW;
+        END $$
+    """)
+    op.execute("""
+        CREATE FUNCTION sync_search_alias() RETURNS trigger LANGUAGE plpgsql AS $$
+        BEGIN
+            IF TG_OP <> 'INSERT' THEN
+                DELETE FROM search_names WHERE anime_id = OLD.anime_id AND slot = OLD.id;
+            END IF;
+            IF TG_OP <> 'DELETE' THEN
+                INSERT INTO search_names(anime_id,slot,name) VALUES (NEW.anime_id, NEW.id, NEW.title);
+            END IF;
+            RETURN NULL;
+        END $$
+    """)
