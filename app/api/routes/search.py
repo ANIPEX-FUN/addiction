@@ -55,13 +55,14 @@ async def search(
         "q": query.lower(),
         "limit": limit,
         "offset": offset,
+        "expand": expand,
         "kind": kind_norm,
         "status": status_norm,
         "year": year,
         "source": source_norm,
     }
     key_digest = hashlib.sha256(orjson.dumps(cache_params, option=orjson.OPT_SORT_KEYS)).hexdigest()[:24]
-    cache_key = f"search:v2:{key_digest}"
+    cache_key = f"search:v5:{key_digest}"
     cached = await cache.get_json(cache_key, scope=request.scope)
     cached_response = get_cached(request, cache, cached)
     if cached_response is not None:
