@@ -1,1 +1,5 @@
 """Register AniLib as an optional authenticated search provider."""
+
+from alembic import op
+
+revision = "0010_anilib_search"
