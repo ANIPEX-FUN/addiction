@@ -65,3 +65,12 @@ def upgrade():
             WHERE btrim(s) <> '' GROUP BY lower(btrim(s)) ORDER BY label
         ) names
     """)
+    op.execute("""
+        INSERT INTO anime_studios
+        SELECT DISTINCT a.id, st.id FROM anime a CROSS JOIN LATERAL unnest(a.studios) s
+        JOIN studios st ON lower(st.name) = lower(btrim(s))
+    """)
+
+
+def downgrade():
+    op.execute("DROP TRIGGER anime_studio_sync ON anime")
