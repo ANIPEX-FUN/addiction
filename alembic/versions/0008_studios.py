@@ -55,3 +55,13 @@ def upgrade():
             RETURN NEW;
         END $$
     """)
+    op.execute("""
+        CREATE TRIGGER anime_studio_sync AFTER INSERT OR UPDATE OF studios ON anime
+        FOR EACH ROW EXECUTE FUNCTION sync_anime_studios()
+    """)
+    op.execute("""
+        SELECT ensure_studio(label) FROM (
+            SELECT min(btrim(s)) AS label FROM anime CROSS JOIN LATERAL unnest(studios) s
+            WHERE btrim(s) <> '' GROUP BY lower(btrim(s)) ORDER BY label
+        ) names
+    """)
