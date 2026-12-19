@@ -80,3 +80,8 @@ def upgrade():
         UNION ALL SELECT anime_id,id,title FROM anime_titles
     """)
     op.execute("CREATE INDEX ix_search_folded ON search_names USING gin (folded gin_trgm_ops) WITH (fastupdate=off)")
+    op.execute("ANALYZE search_names")
+
+
+def downgrade():
+    op.execute("DELETE FROM source_state WHERE source IN ('anixart','dreamcast')")
