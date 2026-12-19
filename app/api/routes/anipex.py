@@ -48,8 +48,9 @@ async def batch(request: Request, body: BatchRequest, session: Session):
             group[value.anime_id].append(value)
         groups.append(group)
     ids, titles = groups
+    sections = await load_sections(session, keys)
     result = BatchResponse(
-        items=[anime_detail(rows[k], ids[k], titles[k]) for k in keys if k in rows],
+        items=[enrich_detail(anime_detail(rows[k], ids[k], titles[k]), sections[k]) for k in keys if k in rows],
         missing_ids=[k for k in keys if k not in rows],
         meta=local_meta(),
     )
