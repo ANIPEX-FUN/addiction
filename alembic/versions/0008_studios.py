@@ -25,3 +25,33 @@ def upgrade():
         )
     """)
     op.execute("CREATE INDEX ix_studio_credits ON anime_studios(studio_id, anime_id)")
+    op.execute("""
+        CREATE FUNCTION ensure_studio(label text) RETURNS bigint LANGUAGE plpgsql AS $$
+        DECLARE
+            sid bigint;
+            base text := trim(both '-' from regexp_replace(lower(label), '[^a-z0-9]+', '-', 'g'));
+            candidate text := coalesce(nullif(base, ''), 'studio-' || md5(lower(label)));
+        BEGIN
+            LOOP
+                SELECT id INTO sid FROM studios WHERE lower(name) = lower(label);
+                IF FOUND THEN RETURN sid; END IF;
+                INSERT INTO studios(name, slug) VALUES (label, candidate)
+                    ON CONFLICT DO NOTHING RETURNING id INTO sid;
+                IF FOUND THEN RETURN sid; END IF;
+                candidate := candidate || '-' || left(md5(lower(label)), 10);
+            END LOOP;
+        END $$
+    """)
+    op.execute("""
+        CREATE FUNCTION sync_anime_studios() RETURNS trigger LANGUAGE plpgsql AS $$
+        BEGIN
+            IF TG_OP = 'UPDATE' AND OLD.studios IS NOT DISTINCT FROM NEW.studios THEN RETURN NEW; END IF;
+            DELETE FROM anime_studios WHERE anime_id = NEW.id;
+            INSERT INTO anime_studios
+                SELECT NEW.id, ensure_studio(label) FROM (
+                    SELECT DISTINCT btrim(s) AS label FROM unnest(NEW.studios) s
+                    WHERE btrim(s) <> '' ORDER BY label
+                ) names ON CONFLICT DO NOTHING;
+            RETURN NEW;
+        END $$
+    """)
