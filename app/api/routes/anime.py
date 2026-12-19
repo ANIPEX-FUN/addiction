@@ -25,8 +25,9 @@ from app.core.errors import AppError
 from app.core.redis import Cache
 from app.domain.adaptive import ARCHIVE, DAILY, interval
 from app.domain.freshness import assess_freshness, get_freshness, utcnow
-from app.domain.models import Anime, AnimeSection
+from app.domain.models import Anime
 from app.domain.playback import playback_ids, playback_seasons
+from app.domain.profiles import enrich_detail, load_sections, profiles
 from app.domain.refresh import supports, sync_anime_request
 from app.domain.repositories import (
     get_anime,
