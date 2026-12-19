@@ -24,3 +24,4 @@ def upgrade():
             PRIMARY KEY (anime_id, studio_id)
         )
     """)
+    op.execute("CREATE INDEX ix_studio_credits ON anime_studios(studio_id, anime_id)")
