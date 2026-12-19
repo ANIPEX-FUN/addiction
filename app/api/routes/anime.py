@@ -6,13 +6,14 @@ from fastapi import APIRouter, Depends, Path, Query, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import get_app_settings, get_cache, verify_api_key
-from app.api.responses import payload_with_meta
+from app.api.responses import api_response, payload_with_meta
 from app.api.schemas.common import AnimeEnvelope, EpisodeListResponse, TranslationListResponse
 from app.api.services.freshness import (
     cache_ttl_for,
     cached_response,
     enqueue_refresh,
     get_cached,
+    local_meta,
     make_meta,
     pending_response,
     share_miss,
