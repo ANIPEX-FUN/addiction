@@ -72,3 +72,11 @@ def upgrade():
         CREATE TRIGGER search_alias AFTER INSERT OR DELETE OR UPDATE OF anime_id,title ON anime_titles
         FOR EACH ROW EXECUTE FUNCTION sync_search_alias()
     """)
+    op.execute("""
+        INSERT INTO search_names(anime_id,slot,name)
+        SELECT a.id, -pos, title FROM anime a CROSS JOIN LATERAL
+            unnest(ARRAY[a.title_ru,a.title_en,a.title_jp,a.slug]) WITH ORDINALITY AS t(title,pos)
+            WHERE title IS NOT NULL
+        UNION ALL SELECT anime_id,id,title FROM anime_titles
+    """)
+    op.execute("CREATE INDEX ix_search_folded ON search_names USING gin (folded gin_trgm_ops) WITH (fastupdate=off)")
