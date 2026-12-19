@@ -133,7 +133,7 @@ class SectionResponse(BaseModel):
 
 
 async def request_mal_score(session, anime_id):
-    job = dict(kind="sync_section", source="shikimori", payload={"anime_id": anime_id, "section": "mal_score"})
+    job = dict(kind="sync_section", source="jikan", payload={"anime_id": anime_id, "section": "mal_score"})
     recent = await session.scalar(
         select(Job.id)
         .where(
@@ -177,7 +177,8 @@ def endpoint(name):
                     ],
                     meta=local_meta(job_id=job_id, refresh_queued=job_id is not None),
                 )
-            return dict(items=anime_detail(anime, [], [])[field], meta=local_meta())
+            sections = await load_sections(session, [anime.id])
+            return dict(items=enrich_detail(anime_detail(anime, [], []), sections[anime.id])[field], meta=local_meta())
         section = {"characters": "cast" if "mal" in ids else "roles", "staff": "roles", "watch-order": "franchise"}.get(
             name, name
         )
