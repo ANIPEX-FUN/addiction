@@ -146,6 +146,20 @@ async def anime_by_external(
     return await _serve_anime(request, session, cache, settings, anime, preferred_source=source_norm)
 
 
+@router.get("/{anime_ref}/metadata", summary="Метаданные по источникам")
+async def title_metadata(request: Request, anime_ref: str, session: AsyncSession = Depends(get_session)):
+    anime = await get_anime(session, anime_ref)
+    if not anime:
+        raise AppError(404, "not_found", "Anime not found")
+    groups = await load_sections(session, [anime.id])
+    sources = {
+        source: {"fetched_at": record.fetched_at, "data": record.data}
+        for source, record in profiles(groups[anime.id]).items()
+    }
+    meta = local_meta(sources=list(sources))
+    return api_response(request, payload_with_meta({"anime_id": anime.id, "sources": sources}, meta), meta=meta)
+
+
 @router.get("/{anime_ref}", response_model=AnimeEnvelope, summary="Карточка аниме")
 async def anime_detail_view(
     request: Request,
@@ -158,7 +172,7 @@ async def anime_detail_view(
     if not ref:
         raise AppError(400, "bad_arguments", "anime_ref must not be blank")
     if ref.isdecimal():
-        cached_resp = get_cached(request, cache, await cache.get_json(f"anime:{int(ref)}", scope=request.scope))
+        cached_resp = get_cached(request, cache, await cache.get_json(f"anime:rich:{int(ref)}", scope=request.scope))
         if cached_resp is not None:
             return cached_resp
 
