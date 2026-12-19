@@ -107,24 +107,11 @@ async def _serve_anime(
     meta = make_meta(state, snapshot, job_id=job_id, refresh_queued=refresh_queued)
     titles = await get_titles(session, anime.id)
     item = anime_detail(anime, external_ids, titles)
-    sections = {
-        row.section: row.data["items"]
-        for row in await session.scalars(
-            select(AnimeSection).where(AnimeSection.anime_id == anime.id, AnimeSection.section.in_(("cast", "roles")))
-        )
-    }
-    item["characters"] = sections.get("cast")
-    item["seiyuu"] = None
-    item["staff"] = None
-    if "roles" in sections:
-        item["staff"] = [r for r in sections["roles"] if r["kind"] == "person"]
-        if "cast" not in sections:
-            item["characters"] = [r for r in sections["roles"] if r["kind"] == "character"]
-    if "cast" in sections:
-        item["seiyuu"] = list({v["id"]: v for c in sections["cast"] for v in c["seiyuu"]}.values())
+    sections = await load_sections(session, [anime.id])
+    enrich_detail(item, sections[anime.id])
     payload = payload_with_meta({"item": item}, meta)
     ttl = cache_ttl_for(state, snapshot, settings)
-    return await cached_response(request, cache, cache_key, payload, meta, ttl)
+    return await cached_response(request, cache, cache_key, payload, meta, min(ttl, 120))
 
 
 @router.get(
