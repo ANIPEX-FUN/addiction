@@ -64,3 +64,11 @@ def upgrade():
             RETURN NULL;
         END $$
     """)
+    op.execute("""
+        CREATE TRIGGER search_main AFTER INSERT OR UPDATE OF title_ru,title_en,title_jp,slug ON anime
+        FOR EACH ROW EXECUTE FUNCTION sync_search_main()
+    """)
+    op.execute("""
+        CREATE TRIGGER search_alias AFTER INSERT OR DELETE OR UPDATE OF anime_id,title ON anime_titles
+        FOR EACH ROW EXECUTE FUNCTION sync_search_alias()
+    """)
