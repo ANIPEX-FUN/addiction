@@ -26,3 +26,16 @@ def upgrade():
         "я": "ya",
     }.items():
         expr = f"replace({expr}, '{char}', '{roman}')"
+    op.execute(f"""
+        CREATE FUNCTION search_key(value text) RETURNS text LANGUAGE sql IMMUTABLE STRICT PARALLEL SAFE AS $$
+            SELECT regexp_replace(translate({expr},'абвгдеёзийклмнопрстуфыэьъ','abvgdeezijklmnoprstufye'),
+                                  '[^[:alnum:]]+', '', 'g')
+        $$
+    """)
+    op.execute("""
+        CREATE TABLE search_names (
+            anime_id bigint NOT NULL REFERENCES anime(id) ON DELETE CASCADE,
+            slot bigint NOT NULL, name text NOT NULL, folded text GENERATED ALWAYS AS (search_key(name)) STORED,
+            PRIMARY KEY (anime_id, slot)
+        )
+    """)
