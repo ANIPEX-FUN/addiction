@@ -85,3 +85,5 @@ def upgrade():
 
 def downgrade():
     op.execute("DELETE FROM source_state WHERE source IN ('anixart','dreamcast')")
+    op.execute("DROP TRIGGER search_alias ON anime_titles")
+    op.execute("DROP TRIGGER search_main ON anime")
