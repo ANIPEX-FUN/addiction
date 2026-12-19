@@ -21,7 +21,8 @@ from app.core.config import Settings
 from app.core.db import get_session
 from app.core.errors import AppError
 from app.core.redis import Cache
-from app.domain.refresh import REMOTE_SEARCH_SOURCES, pick_source
+from app.domain.models import SourceState
+from app.domain.refresh import REMOTE_SEARCH_SOURCES
 from app.domain.repositories import search_anime
 from app.domain.serializers import list_items
 
@@ -33,7 +34,8 @@ async def search(
     request: Request,
     q: str = Query(..., min_length=1, max_length=100, description="Название аниме или его часть"),
     limit: int = Query(20, ge=1, le=100),
-    offset: int = Query(0, ge=0, le=10_000),
+    expand: bool = False,
+    offset: int = Query(0, ge=0, le=1_000_000),
     kind: str | None = Query(None, max_length=32),
     status: str | None = Query(None, max_length=32),
     year: int | None = Query(None, ge=1900, le=2100),
