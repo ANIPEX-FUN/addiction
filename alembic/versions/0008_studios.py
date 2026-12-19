@@ -76,3 +76,5 @@ def downgrade():
     op.execute("DROP TRIGGER anime_studio_sync ON anime")
     op.execute("DROP FUNCTION sync_anime_studios()")
     op.execute("DROP FUNCTION ensure_studio(text)")
+    op.drop_table("anime_studios")
+    op.drop_table("studios")
