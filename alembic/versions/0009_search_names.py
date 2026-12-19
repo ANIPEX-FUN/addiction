@@ -13,3 +13,16 @@ def upgrade():
         INSERT INTO source_state(source,rate_limit_rps,burst,concurrency)
         VALUES ('anixart',0.4,1,1),('dreamcast',0.25,1,1) ON CONFLICT DO NOTHING
     """)
+    # The same function normalizes stored names and bound query strings.
+    expr = "lower(normalize(value, NFKC))"
+    for char, roman in {
+        "ж": "zh",
+        "х": "kh",
+        "ц": "ts",
+        "ч": "ch",
+        "ш": "sh",
+        "щ": "shch",
+        "ю": "yu",
+        "я": "ya",
+    }.items():
+        expr = f"replace({expr}, '{char}', '{roman}')"
