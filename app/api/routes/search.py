@@ -81,12 +81,30 @@ async def search(
         )
         job_id: int | None = None
         refresh_queued = False
-        if total == 0 and (not source_norm or source_norm in REMOTE_SEARCH_SOURCES):
-            remote_source = pick_source(
-                "remote_search",
-                source_norm,
-                REMOTE_SEARCH_SOURCES,
-                "shikimori",
+        discover = not total or (expand and total < 10 and len(query) >= 4)
+        cooldown = f"discovery:{key_digest}"
+        if (
+            discover
+            and not offset
+            and (not source_norm or source_norm in REMOTE_SEARCH_SOURCES)
+            and not await cache.get_json(cooldown)
+        ):
+            targets = (
+                (source_norm,)
+                if source_norm
+                else ("shikimori", *(s for s in REMOTE_SEARCH_SOURCES if s != "shikimori"))
+            )
+            if not source_norm and len(query) < 3:
+                targets = ("shikimori",)
+            active = set(
+                await session.scalars(
+                    select(SourceState.source).where(
+                        SourceState.source.in_(targets),
+                        SourceState.enabled,
+                        or_(SourceState.circuit_open_until.is_(None), SourceState.circuit_open_until <= func.now()),
+                        or_(SourceState.source != "kodik", SourceState.token_checked_at.is_not(None)),
+                    )
+                )
             )
             job_payload = {
                 "query": query,
