@@ -35,3 +35,5 @@ class StudioItem(BaseModel):
 class StudioDetail(StudioItem):
     mal_id: int | None
     description: str | None
+    description_language: str | None
+    established: date | None
