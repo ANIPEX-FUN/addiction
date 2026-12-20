@@ -26,3 +26,5 @@ Session = Annotated[AsyncSession, Depends(get_session)]
 
 class StudioItem(BaseModel):
     id: int
+    slug: str
+    name: str
