@@ -70,6 +70,13 @@ class AnimeListItem(BaseModel):
 
 
 class AnimeDetail(AnimeListItem):
+    metadata_sources: list[str] = Field(default_factory=list)
+    source_material: str | None = None
+    tags: list[str] = Field(default_factory=list)
+    descriptions_by_source: dict[str,str] = Field(default_factory=dict)
+    posters_by_source: dict[str,str] = Field(default_factory=dict)
+    dubbing_team: list[dict] = Field(default_factory=list)
+    related_titles: list[dict] = Field(default_factory=list)
     characters: list[dict] | None = None
     staff: list[dict] | None = None
     seiyuu: list[dict] | None = None
