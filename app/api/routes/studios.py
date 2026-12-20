@@ -90,3 +90,10 @@ async def directory(
     )
     result = StudioDirectory(items=[item(row) for row in rows], total=total, page=page, limit=limit, meta=local_meta())
     return api_response(request, result.model_dump(), meta=result.meta)
+
+
+async def lookup(session, slug):
+    stmt = credits().add_columns(
+        Studio.mal_id, Studio.description, Studio.description_ru, Studio.established, Studio.website
+    )
+    row = (await session.execute(stmt.where(Studio.slug == slug.lower()))).one_or_none()
