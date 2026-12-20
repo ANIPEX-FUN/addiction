@@ -47,3 +47,27 @@ class StudioDirectory(BaseModel):
     page: int
     limit: int
     meta: Meta
+
+
+def credits():
+    return (
+        select(
+            Studio.id,
+            Studio.slug,
+            Studio.name,
+            Studio.logo.is_not(None).label("has_logo"),
+            func.count().label("anime_count"),
+        )
+        .join(AnimeStudio, AnimeStudio.studio_id == Studio.id)
+        .group_by(Studio.id)
+    )
+
+
+def item(row):
+    return StudioItem(
+        id=row.id,
+        slug=row.slug,
+        name=row.name,
+        anime_count=row.anime_count,
+        logo=f"/api/v2/studios/{row.slug}/logo" if row.has_logo else None,
+    )
