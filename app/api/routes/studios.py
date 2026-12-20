@@ -127,3 +127,23 @@ async def logo(session: Session, slug: str):
     if not data:
         raise AppError(404, "not_found", "Studio logo not found")
     return Response(data, media_type="image/webp", headers={"Cache-Control": "public, max-age=86400"})
+
+
+@router.get("/{slug}/anime", response_model=CatalogResponse, summary="Фильмография студии")
+async def filmography(
+    request: Request,
+    session: Session,
+    slug: str,
+    exclusive: bool = Query(False, description="Исключить совместные работы"),
+    genres: str | None = None,
+    types: str | None = None,
+    status: str | None = None,
+    year_from: int | None = Query(None, ge=1900, le=2100),
+    year_to: int | None = Query(None, ge=1900, le=2100),
+    sort: SortKey = "popular",
+    page: int = Query(1, ge=1, le=100000),
+    limit: int = Query(20, ge=1, le=100),
+):
+    if year_from and year_to and year_from > year_to:
+        raise AppError(400, "bad_arguments", "year_from must not be greater than year_to")
+    studio = await lookup(session, slug)
