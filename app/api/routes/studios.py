@@ -97,3 +97,6 @@ async def lookup(session, slug):
         Studio.mal_id, Studio.description, Studio.description_ru, Studio.established, Studio.website
     )
     row = (await session.execute(stmt.where(Studio.slug == slug.lower()))).one_or_none()
+    if not row:
+        raise AppError(404, "not_found", "Studio not found")
+    return row
