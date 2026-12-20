@@ -161,3 +161,10 @@ async def filmography(
         limit=limit,
     )
     meta = local_meta()
+    payload = payload_with_meta(
+        dict(
+            items=await list_items(session, rows, include_short_description=True), total=total, page=page, limit=limit
+        ),
+        meta,
+    )
+    return api_response(request, payload, meta=meta)
