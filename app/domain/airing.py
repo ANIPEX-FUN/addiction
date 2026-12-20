@@ -38,3 +38,8 @@ def apply_airing(anime: Anime, source: str, data: dict, today: date) -> None:
     if data.get("status") and accepts("status"):
         anime.status = data["status"]
         owners["status"] = source
+
+    # Season labels can refer to January despite a December premiere.
+    premiere = as_date(info.get("aired_on"))
+    if premiere:
+        anime.year = premiere.year
