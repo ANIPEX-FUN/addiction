@@ -28,3 +28,5 @@ class StudioItem(BaseModel):
     id: int
     slug: str
     name: str
+    logo: str | None
+    anime_count: int
