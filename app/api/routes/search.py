@@ -140,9 +140,9 @@ async def search(
             },
             meta,
         )
-        if total > 0:
+        if total > 0 and not refresh_queued:
             ttl = cache_ttl_for("fresh", None, settings, now=None)
-            await cache.set_json(cache_key, payload, ttl)
+            await cache.set_json(cache_key, payload, min(ttl, 10) if discover else ttl)
         return payload
 
     payload = await cache.coalesce(cache_key, load)
