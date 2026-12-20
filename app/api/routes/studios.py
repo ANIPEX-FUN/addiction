@@ -71,3 +71,16 @@ def item(row):
         anime_count=row.anime_count,
         logo=f"/api/v2/studios/{row.slug}/logo" if row.has_logo else None,
     )
+
+
+@router.get("", response_model=StudioDirectory, summary="Студии производства")
+async def directory(
+    request: Request,
+    session: Session,
+    q: str = Query("", max_length=150),
+    page: int = Query(1, ge=1, le=100000),
+    limit: int = Query(20, ge=1, le=100),
+):
+    stmt = credits()
+    if q.strip():
+        stmt = stmt.where(Studio.name.icontains(q.strip(), autoescape=True))
