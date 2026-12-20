@@ -114,3 +114,13 @@ async def detail(request: Request, session: Session, slug: str):
         website=row.website,
         meta=local_meta(),
     )
+    return api_response(request, result.model_dump(), meta=result.meta)
+
+
+@router.get("/{slug}/logo", response_class=Response, responses={200: {"content": {"image/webp": {}}}})
+async def logo(session: Session, slug: str):
+    data = await session.scalar(
+        select(Studio.logo).where(
+            Studio.slug == slug.lower(), select(AnimeStudio.anime_id).where(AnimeStudio.studio_id == Studio.id).exists()
+        )
+    )
