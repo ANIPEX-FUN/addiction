@@ -84,3 +84,7 @@ async def directory(
     stmt = credits()
     if q.strip():
         stmt = stmt.where(Studio.name.icontains(q.strip(), autoescape=True))
+    total = await session.scalar(select(func.count()).select_from(stmt.subquery()))
+    rows = await session.execute(
+        stmt.order_by(func.lower(Studio.name), Studio.id).offset((page - 1) * limit).limit(limit)
+    )
