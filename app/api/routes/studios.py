@@ -45,3 +45,5 @@ class StudioDirectory(BaseModel):
     items: list[StudioItem]
     total: int
     page: int
+    limit: int
+    meta: Meta
