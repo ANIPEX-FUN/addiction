@@ -29,3 +29,6 @@ def apply_airing(anime: Anime, source: str, data: dict, today: date) -> None:
     if start and accepts("aired_on"):
         info["aired_on"] = start.isoformat()
         owners["aired_on"] = source
+    if end and accepts("released_on"):
+        anime.released_on = end
+        owners["released_on"] = source
