@@ -21,3 +21,8 @@ from app.domain.repositories import catalog_anime
 from app.domain.serializers import list_items
 
 router = APIRouter(prefix="/studios", tags=["Studios"], dependencies=[Depends(verify_api_key)])
+Session = Annotated[AsyncSession, Depends(get_session)]
+
+
+class StudioItem(BaseModel):
+    id: int
