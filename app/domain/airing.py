@@ -47,3 +47,7 @@ def apply_airing(anime: Anime, source: str, data: dict, today: date) -> None:
         anime.status = "anons"
     elif anime.status in ("released", "finished") and anime.released_on and anime.released_on > today:
         anime.status = "ongoing" if premiere or info.get("episodes_aired") else "anons"
+    if owners:
+        info["airing_sources"] = owners
+    if info != anime.info:
+        anime.info = info
