@@ -124,3 +124,6 @@ async def logo(session: Session, slug: str):
             Studio.slug == slug.lower(), select(AnimeStudio.anime_id).where(AnimeStudio.studio_id == Studio.id).exists()
         )
     )
+    if not data:
+        raise AppError(404, "not_found", "Studio logo not found")
+    return Response(data, media_type="image/webp", headers={"Cache-Control": "public, max-age=86400"})
