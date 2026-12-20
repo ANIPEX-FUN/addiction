@@ -88,3 +88,5 @@ async def directory(
     rows = await session.execute(
         stmt.order_by(func.lower(Studio.name), Studio.id).offset((page - 1) * limit).limit(limit)
     )
+    result = StudioDirectory(items=[item(row) for row in rows], total=total, page=page, limit=limit, meta=local_meta())
+    return api_response(request, result.model_dump(), meta=result.meta)
