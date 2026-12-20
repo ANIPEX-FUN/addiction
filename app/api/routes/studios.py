@@ -147,3 +147,17 @@ async def filmography(
     if year_from and year_to and year_from > year_to:
         raise AppError(400, "bad_arguments", "year_from must not be greater than year_to")
     studio = await lookup(session, slug)
+    rows, total = await catalog_anime(
+        session,
+        studio_id=studio.id,
+        exclusive=exclusive,
+        genres=parse_csv(genres),
+        types=[s.lower() for s in parse_csv(types)],
+        status=status,
+        year_from=year_from,
+        year_to=year_to,
+        sort=sort,
+        page=page,
+        limit=limit,
+    )
+    meta = local_meta()
