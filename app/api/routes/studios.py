@@ -37,3 +37,4 @@ class StudioDetail(StudioItem):
     description: str | None
     description_language: str | None
     established: date | None
+    website: str | None
