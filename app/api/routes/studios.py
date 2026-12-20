@@ -18,3 +18,6 @@ from app.core.errors import AppError
 from app.domain.models import AnimeStudio, Studio
 from app.domain.refresh import parse_csv
 from app.domain.repositories import catalog_anime
+from app.domain.serializers import list_items
+
+router = APIRouter(prefix="/studios", tags=["Studios"], dependencies=[Depends(verify_api_key)])
