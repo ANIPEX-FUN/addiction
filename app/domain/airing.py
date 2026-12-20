@@ -24,3 +24,5 @@ def apply_airing(anime: Anime, source: str, data: dict, today: date) -> None:
         return PRIORITY.get(source, 0) >= PRIORITY.get(owners.get(field), 0)
 
     start = as_date(data.get("aired_on"))
+    end = as_date(data.get("released_on"))
+    year = data.get("year")
