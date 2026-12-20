@@ -38,3 +38,8 @@ class StudioDetail(StudioItem):
     description_language: str | None
     established: date | None
     website: str | None
+    meta: Meta
+
+
+class StudioDirectory(BaseModel):
+    items: list[StudioItem]
