@@ -78,7 +78,10 @@ class Settings(BaseSettings):
     scheduler_max_queue_depth: int = Field(default=500, ge=1, le=1_000_000)
 
     proxy: str = ""
+    profile_sync_enabled: bool = False
     tmdb_token: str = Field(default="", repr=False)
+    studio_translate_url: str = ""
+    studio_translate_key: str = Field(default="", repr=False)
     anilib_token: str = Field(default="", repr=False)
     alloha_token: str = Field(default="", repr=False)
     aniboom_allowed_origin: str = ""
