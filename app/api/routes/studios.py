@@ -30,3 +30,8 @@ class StudioItem(BaseModel):
     name: str
     logo: str | None
     anime_count: int
+
+
+class StudioDetail(StudioItem):
+    mal_id: int | None
+    description: str | None
