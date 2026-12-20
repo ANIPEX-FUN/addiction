@@ -32,3 +32,6 @@ def apply_airing(anime: Anime, source: str, data: dict, today: date) -> None:
     if end and accepts("released_on"):
         anime.released_on = end
         owners["released_on"] = source
+    if type(year) is int and 0 < year < 32768 and accepts("year"):
+        anime.year = year
+        owners["year"] = source
