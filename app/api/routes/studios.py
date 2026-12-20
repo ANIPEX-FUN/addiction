@@ -100,3 +100,17 @@ async def lookup(session, slug):
     if not row:
         raise AppError(404, "not_found", "Studio not found")
     return row
+
+
+@router.get("/{slug}", response_model=StudioDetail, summary="Карточка студии")
+async def detail(request: Request, session: Session, slug: str):
+    row = await lookup(session, slug)
+    result = StudioDetail(
+        **item(row).model_dump(),
+        mal_id=row.mal_id,
+        description=row.description_ru or row.description,
+        description_language="ru" if row.description_ru else "en" if row.description else None,
+        established=row.established,
+        website=row.website,
+        meta=local_meta(),
+    )
