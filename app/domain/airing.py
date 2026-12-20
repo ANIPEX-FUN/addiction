@@ -19,3 +19,8 @@ def as_date(value):
 def apply_airing(anime: Anime, source: str, data: dict, today: date) -> None:
     info = dict(anime.info or {})
     owners = dict(info.get("airing_sources") or {})
+
+    def accepts(field):
+        return PRIORITY.get(source, 0) >= PRIORITY.get(owners.get(field), 0)
+
+    start = as_date(data.get("aired_on"))
