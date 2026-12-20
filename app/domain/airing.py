@@ -35,3 +35,6 @@ def apply_airing(anime: Anime, source: str, data: dict, today: date) -> None:
     if type(year) is int and 0 < year < 32768 and accepts("year"):
         anime.year = year
         owners["year"] = source
+    if data.get("status") and accepts("status"):
+        anime.status = data["status"]
+        owners["status"] = source
