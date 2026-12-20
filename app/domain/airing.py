@@ -14,3 +14,8 @@ def as_date(value):
         return date.fromisoformat(value)
     except (TypeError, ValueError):
         return None
+
+
+def apply_airing(anime: Anime, source: str, data: dict, today: date) -> None:
+    info = dict(anime.info or {})
+    owners = dict(info.get("airing_sources") or {})
