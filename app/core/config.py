@@ -64,6 +64,7 @@ class Settings(BaseSettings):
     upstream_breaker_max_cooldown_s: float = Field(default=120.0, ge=1.0, le=3600.0)
     upstream_user_agent: str = "Addiction0.1"
     aniliberty_base_url: str = "https://aniliberty.top/api/v1"
+    jikan_base_url: str = "https://api.jikan.moe"
     shikimori_base_url: str = "https://shikimori.io"
     raw_snapshot_ttl_days: int = Field(default=30, ge=1, le=3650)
 
