@@ -249,7 +249,7 @@ async def search_anime(
     stmt = (
         select(Anime, func.count().over())
         .where(*conditions)
-        .order_by(exact_rank, similarity_expr.desc(), Anime.score.desc().nullslast(), Anime.id)
+        .order_by(ranked.c.tier, ranked.c.relevance.desc(), Anime.score.desc().nullslast(), Anime.id)
         .limit(limit)
         .offset(offset)
     )
@@ -278,6 +278,8 @@ async def catalog_anime(
     episodes_min=None,
     episodes_max=None,
     studio=None,
+    studio_id: int | None = None,
+    exclusive: bool = False,
     translation=None,
     has_video=None,
     exclude_genres=(),
