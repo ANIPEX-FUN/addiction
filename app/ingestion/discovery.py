@@ -87,3 +87,5 @@ def normalize(source, row):
     if source == "anilist":
         names = row.get("title") or {}
         en = names.get("romaji") or names.get("english")
+        native = names.get("native")
+        aliases = [names.get("english"), *(row.get("synonyms") or [])]
