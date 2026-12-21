@@ -42,3 +42,6 @@ async def fetch(client, source, q, token=""):
             headers={"Authorization": "Bearer " + token, "Referer": "https://v3.animelib.org/"},
             secret=token,
         )
+        return [r for r in data["data"] if r.get("model") == "anime"]
+    if source == "anilist":
+        data = await request("POST", "/", json_body={"query": QUERY, "variables": {"q": q}})
