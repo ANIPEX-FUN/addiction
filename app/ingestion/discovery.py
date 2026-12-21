@@ -101,3 +101,6 @@ def normalize(source, row):
         or row.get("dateissue")
         or str(row.get("releaseDate") or "")[:4]
     )
+    year = int(year) if str(year).isdigit() and 1900 <= int(year) <= 2100 else None
+    if not (en or ru or native):
+        return None
