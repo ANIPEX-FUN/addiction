@@ -171,53 +171,62 @@ async def search_anime(
     query = q.strip()
     if not query:
         return [], 0
-    q_lower = query.lower()
-    pattern = f"%{_escape_like(query)}%"
-
-    title_similarity = (
-        select(func.coalesce(func.max(func.similarity(AnimeTitle.title, query)), 0.0))
-        .where(AnimeTitle.anime_id == Anime.id)
-        .correlate(Anime)
-        .scalar_subquery()
-    )
-    similarity_expr = func.greatest(
-        func.coalesce(func.similarity(Anime.title_ru, query), 0.0),
-        func.coalesce(func.similarity(Anime.title_en, query), 0.0),
-        func.coalesce(func.similarity(Anime.title_jp, query), 0.0),
-        title_similarity,
-    )
-
-    direct_match = or_(
-        Anime.title_ru.ilike(pattern, escape="\\"),
-        Anime.title_en.ilike(pattern, escape="\\"),
-        Anime.title_jp.ilike(pattern, escape="\\"),
-        Anime.slug.ilike(pattern, escape="\\"),
-    )
-    title_match = exists(
-        select(AnimeTitle.id).where(
-            AnimeTitle.anime_id == Anime.id,
-            AnimeTitle.title.ilike(pattern, escape="\\"),
+    # Settings are scoped to this transaction and reset when returned to the pool.
+    await session.execute(text("SET LOCAL statement_timeout = 0"))
+    await session.execute(text("SET LOCAL jit = off"))
+    await session.execute(text("SET LOCAL random_page_cost = 1.1"))
+    await session.execute(text("SET LOCAL plan_cache_mode = force_custom_plan"))
+    folded = await session.scalar(select(func.search_key(query)))
+    if not folded:
+        return [], 0
+    # A shared prefix alone (e.g. "magicheskaya") is weak evidence for a long
+    # title. Short misspellings have fewer trigrams to spare.
+    if len(folded) >= 6:
+        await session.execute(text("SET LOCAL pg_trgm.similarity_threshold = 0.40"))
+    # Aggregate aliases before fetching the much wider anime rows. Punctuation,
+    # spaces and transliteration are normalized in the indexed column.
+    fuzzy = "OR folded % :q" if len(folded) >= 4 else ""
+    # Keep explicit source and metadata filters authoritative. Otherwise map
+    # secondary rows only to a single unambiguous Shikimori work of the same year.
+    combine = not (source or kind or status or year is not None)
+    canonical = """
+        , candidates AS MATERIALIZED (
+            SELECT m.anime_id, a.year, a.kind, n.folded,
+                EXISTS(SELECT 1 FROM anime_external_ids e
+                       WHERE e.anime_id = m.anime_id AND e.source = 'shikimori') AS primary_id
+            FROM matches m JOIN anime a ON a.id = m.anime_id
+            JOIN search_names n ON n.anime_id = m.anime_id AND n.slot IN (-1,-2,-3)
+            WHERE a.year IS NOT NULL AND length(n.folded) >= 4
+        ), equivalents AS (
+            SELECT s.anime_id, min(p.anime_id) AS canonical_id
+            FROM candidates s JOIN candidates p USING (year,folded)
+            WHERE NOT s.primary_id AND p.primary_id
+              AND (s.kind IS NULL OR p.kind IS NULL OR p.kind=s.kind)
+            GROUP BY s.anime_id HAVING count(DISTINCT p.anime_id)=1
         )
+        SELECT coalesce(e.canonical_id,m.anime_id) AS anime_id,
+               min(m.tier) AS tier, max(m.relevance) AS relevance
+        FROM matches m LEFT JOIN equivalents e USING(anime_id)
+        GROUP BY coalesce(e.canonical_id,m.anime_id)
+    """ if combine else "SELECT * FROM matches"
+    ranked = (
+        text(f"""
+            WITH matches AS MATERIALIZED (
+            SELECT anime_id, min(CASE WHEN lower(name) = lower(:original) THEN 0
+                WHEN folded = :q THEN 1 WHEN folded LIKE :prefix THEN 2
+                WHEN folded LIKE :part THEN 3 ELSE 4 END) AS tier,
+                max(similarity(folded, :q)) AS relevance
+            FROM search_names
+            WHERE folded LIKE :part {fuzzy}
+            GROUP BY anime_id
+            ) {canonical}
+        """)
+        .bindparams(original=query, q=folded, prefix=folded + "%", part="%" + folded + "%")
+        .columns(anime_id=BigInteger, tier=Integer, relevance=Float)
+        .cte("ranked")
+        .prefix_with("MATERIALIZED")
     )
-    # Preselect with GIN before ranking. The connection threshold matches
-    # the exact similarity cutoff below (the % operator is inclusive).
-    names = (Anime.title_ru, Anime.title_en, Anime.title_jp)
-    candidates = (
-        select(Anime.id)
-        .where(or_(direct_match, *(name.bool_op("%")(query) for name in names)))
-        .union_all(
-            select(AnimeTitle.anime_id).where(
-                or_(AnimeTitle.title.ilike(pattern, escape="\\"), AnimeTitle.title.bool_op("%")(query))
-            )
-        )
-    )
-    # Materialize small index matches before evaluating correlated title
-    # scores. Count the filtered set in the same snapshot as the page.
-    matched = candidates.cte("matched").prefix_with("MATERIALIZED")
-    conditions: list[Any] = [
-        Anime.id.in_(select(matched.c.id)),
-        or_(direct_match, title_match, similarity_expr > 0.25),
-    ]
+    conditions: list[Any] = [Anime.id == ranked.c.anime_id]
 
     if kind:
         conditions.append(Anime.kind == kind)
