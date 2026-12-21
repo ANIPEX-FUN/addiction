@@ -31,3 +31,5 @@ def enrich_detail(item, sections):
     records = profiles(sections)
     data = {name: row.data for name, row in records.items()}
     shiki = data.get("shikimori", {})
+    ani = data.get("anilist", {})
+    item["metadata_sources"] = list(data)
