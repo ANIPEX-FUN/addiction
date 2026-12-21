@@ -43,3 +43,5 @@ def enrich_detail(item, sections):
         )
     item["posters_by_source"] = {name: d["poster_url"] for name, d in data.items() if d.get("poster_url")}
     item["dubbing_team"] = data.get("aniliberty", {}).get("dubbing_team", [])
+    item["related_titles"] = shiki.get("related") or ani.get("related") or []
+    roles = sections["roles"].data.get("items", []) if "roles" in sections else []
