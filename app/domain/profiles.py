@@ -58,3 +58,6 @@ def enrich_detail(item, sections):
         list({v["id"]: v for c in (cast or ani.get("characters") or []) for v in c.get("seiyuu") or []}.values())
         or None
     )
+    for field, key in (("screenshots", "original"), ("trailers", "url")):
+        result = list(item.get(field) or [])
+        seen = {entry.get(key) for entry in result if isinstance(entry, dict)}
