@@ -54,3 +54,11 @@ async def fetch(client, source, q, token=""):
         data = await request(
             "POST", "/search/releases/0", headers={"API-Version": "v2"}, json_body={"query": q, "searchBy": 0}
         )
+    else:
+        data = await request(
+            "POST",
+            "/",
+            headers={"X-Requested-With": "XMLHttpRequest", "Referer": HOSTS[source] + "/"},
+            form={"search": q, "pageNumber": 1, "pageSize": 16},
+        )
+    return data["releases"]
