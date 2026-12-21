@@ -232,6 +232,8 @@ async def search_anime(
         conditions.append(Anime.kind == kind)
     if status:
         conditions.append(Anime.status == status)
+        if status in ("released", "finished"):
+            conditions.extend(_completed_by_today())
     if year is not None:
         conditions.append(Anime.year == year)
     if source:
@@ -243,17 +245,6 @@ async def search_anime(
                 )
             )
         )
-
-    exact_ru = func.lower(func.coalesce(Anime.title_ru, "")) == q_lower
-    exact_en = func.lower(func.coalesce(Anime.title_en, "")) == q_lower
-    exact_slug = func.lower(func.coalesce(Anime.slug, "")) == q_lower
-    exact_title = exists(
-        select(AnimeTitle.id).where(
-            AnimeTitle.anime_id == Anime.id,
-            func.lower(AnimeTitle.title) == q_lower,
-        )
-    )
-    exact_rank = case((or_(exact_ru, exact_en, exact_slug, exact_title), 0), else_=1)
 
     stmt = (
         select(Anime, func.count().over())
