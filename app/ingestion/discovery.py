@@ -74,3 +74,5 @@ def normalize(source, row):
     mal = row.get("idMal") or row.get("mal_id")
     if mal:
         refs.append(NormalizedExternalId("mal", str(mal)))
+    ru = row.get("title_ru") or row.get("russian")
+    en = row.get("title_original") or row.get("original")
