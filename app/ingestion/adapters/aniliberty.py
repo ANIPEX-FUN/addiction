@@ -92,9 +92,13 @@ def _normalize_status(release: dict[str, Any], episodes: list[Any]) -> str | Non
         return "anons"
     if release.get("is_ongoing"):
         return "ongoing"
-    if release.get("is_in_production") and not episodes:
+    published = [dt for ep in episodes if (dt := parse_datetime(ep.get("published_at")))]
+    if any(dt <= now for dt in published):
+        return "released"
+    if published or release.get("is_in_production"):
         return "anons"
-    return "released"
+    # A catalog snippet without episodes cannot establish that airing has finished.
+    return None
 
 
 def _normalize_external_ids(release: dict[str, Any]) -> list[NormalizedExternalId]:
