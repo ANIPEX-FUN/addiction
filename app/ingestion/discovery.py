@@ -33,3 +33,12 @@ async def fetch(client, source, q, token=""):
 
     if source == "anilib":
         token = token.removeprefix("Bearer ").strip()
+        if not token:
+            return []
+        data = await request(
+            "GET",
+            "/api/anime",
+            params={"q": q, "fields[]": "releaseDate", "site_id[]": [1, 3]},
+            headers={"Authorization": "Bearer " + token, "Referer": "https://v3.animelib.org/"},
+            secret=token,
+        )
