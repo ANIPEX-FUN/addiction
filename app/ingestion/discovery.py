@@ -81,3 +81,6 @@ def normalize(source, row):
     poster = None
     if source == "anilib":
         en, ru = row.get("eng_name") or row.get("name"), row.get("rus_name")
+        aliases = [row.get("name")]
+        if str(row.get("anilist_id") or "").isdigit() and int(row["anilist_id"]) > 0:
+            refs.append(NormalizedExternalId("anilist", str(row["anilist_id"])))
