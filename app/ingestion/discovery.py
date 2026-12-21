@@ -62,3 +62,9 @@ async def fetch(client, source, q, token=""):
             form={"search": q, "pageNumber": 1, "pageSize": 16},
         )
     return data["releases"]
+
+
+def normalize(source, row):
+    if row.get("is_deleted"):
+        return None
+    rid = row.get("mal_id" if source == "jikan" else "id")
