@@ -251,7 +251,7 @@ def normalize_list_item(
     if not isinstance(item, dict) or clean_int(item.get("id")) is None:
         raise InvalidPayloadError("Shikimori list item must be an object with numeric id")
     fields = _common_fields(item)
-    if year_override is not None:
+    if year_override is not None and not fields.get("year"):
         fields["year"] = int(year_override)
     if season_override is not None:
         fields["season"] = season_override
