@@ -19,10 +19,12 @@ from app.domain.genres import TREE, variants
 from app.domain.models import (
     Anime,
     AnimeExternalId,
+    AnimeStudio,
     AnimeTitle,
     Episode,
     ScheduleEntry,
     SourceState,
+    Studio,
     Translation,
     UpdateEntry,
     VideoSource,
