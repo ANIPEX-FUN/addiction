@@ -11,3 +11,12 @@ from app.ingestion.mirror import (
     NormalizedTitle,
     upsert_anime_bundle,
 )
+from app.ingestion.resilience import ResilientClient
+
+HOSTS = {
+    "anilib": "https://api.cdnlibs.org",
+    "anilist": "https://graphql.anilist.co",
+    "jikan": "https://api.jikan.moe",
+    "anixart": "https://api-s.anixsekai.com",
+    "dreamcast": "https://dreamerscast.com",
+}
