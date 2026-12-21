@@ -33,3 +33,5 @@ def enrich_detail(item, sections):
     shiki = data.get("shikimori", {})
     ani = data.get("anilist", {})
     item["metadata_sources"] = list(data)
+    item["source_material"] = ani.get("source_material") or data.get("jikan", {}).get("source_material")
+    item["tags"] = ani.get("tags", [])
