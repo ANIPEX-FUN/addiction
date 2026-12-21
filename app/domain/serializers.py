@@ -40,7 +40,9 @@ def anime_list_item(anime: Anime) -> dict[str, Any]:
         ),
         default=None,
     )
-    if anime.status in ("released", "finished") and anime.episodes_total:
+    if anime.status == "anons":
+        aired = 0
+    elif anime.status in ("released", "finished") and anime.episodes_total:
         aired = anime.episodes_total
     return {
         "id": anime.id,
