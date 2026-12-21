@@ -45,3 +45,6 @@ async def fetch(client, source, q, token=""):
         return [r for r in data["data"] if r.get("model") == "anime"]
     if source == "anilist":
         data = await request("POST", "/", json_body={"query": QUERY, "variables": {"q": q}})
+        if data.get("errors"):
+            raise InvalidPayloadError("AniList search failed")
+        return data["data"]["Page"]["media"]
