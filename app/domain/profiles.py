@@ -47,3 +47,14 @@ def enrich_detail(item, sections):
     roles = sections["roles"].data.get("items", []) if "roles" in sections else []
     cast = sections["cast"].data.get("items", []) if "cast" in sections else []
     item["staff"] = [p for p in roles if p.get("kind") == "person"] or shiki.get("staff") or ani.get("staff") or None
+    item["characters"] = (
+        cast
+        or ani.get("characters")
+        or [p for p in roles if p.get("kind") == "character"]
+        or shiki.get("characters")
+        or None
+    )
+    item["seiyuu"] = (
+        list({v["id"]: v for c in (cast or ani.get("characters") or []) for v in c.get("seiyuu") or []}.values())
+        or None
+    )
