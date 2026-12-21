@@ -68,3 +68,6 @@ def normalize(source, row):
     if row.get("is_deleted"):
         return None
     rid = row.get("mal_id" if source == "jikan" else "id")
+    if not str(rid).isdigit() or int(rid) <= 0:
+        return None
+    refs = [NormalizedExternalId(source, str(rid))]
