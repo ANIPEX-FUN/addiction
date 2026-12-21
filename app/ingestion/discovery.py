@@ -20,3 +20,12 @@ HOSTS = {
     "anixart": "https://api-s.anixsekai.com",
     "dreamcast": "https://dreamerscast.com",
 }
+QUERY = """query ($q:String!) {Page(perPage:25) {
+ media(type:ANIME,search:$q) {id idMal title{romaji english native} synonyms
+ startDate{year} format episodes coverImage{large}}
+}}"""
+
+
+async def fetch(client, source, q, token=""):
+    async def request(method, path, **kwargs):
+        result = await client.request_json(method, path, operation="remote_search", **kwargs)
