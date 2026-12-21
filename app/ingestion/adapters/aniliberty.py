@@ -86,7 +86,10 @@ def _normalize_season(value: Any) -> str | None:
     return lowered if lowered in SEASONS else None
 
 
-def _normalize_status(release: dict[str, Any], episodes: list[Any]) -> str:
+def _normalize_status(release: dict[str, Any], episodes: list[Any]) -> str | None:
+    now = datetime.now(UTC)
+    if (clean_int(release.get("year")) or 0) > now.year:
+        return "anons"
     if release.get("is_ongoing"):
         return "ongoing"
     if release.get("is_in_production") and not episodes:
