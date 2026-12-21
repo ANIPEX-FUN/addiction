@@ -94,3 +94,10 @@ def normalize(source, row):
         en = row.get("title")
         native = row.get("title_japanese")
         aliases = [t.get("title") for t in row.get("titles") or []]
+        poster = ((row.get("images") or {}).get("jpg") or {}).get("image_url")
+    year = (
+        (row.get("startDate") or {}).get("year")
+        or row.get("year")
+        or row.get("dateissue")
+        or str(row.get("releaseDate") or "")[:4]
+    )
