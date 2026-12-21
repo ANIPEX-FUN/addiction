@@ -76,3 +76,5 @@ def normalize(source, row):
         refs.append(NormalizedExternalId("mal", str(mal)))
     ru = row.get("title_ru") or row.get("russian")
     en = row.get("title_original") or row.get("original")
+    native = None
+    aliases = []
