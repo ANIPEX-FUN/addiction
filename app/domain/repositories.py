@@ -288,6 +288,8 @@ async def catalog_anime(
     limit: int = 20,
 ) -> tuple[list[Anime], int]:
     conditions: list[Any] = []
+    if status and status.lower() in ("released", "finished"):
+        conditions.extend(_completed_by_today())
     for column, value in (
         (Anime.status, status),
         (func.coalesce(Anime.info["country"].astext, Anime.info["origin"].astext), country),
@@ -300,14 +302,15 @@ async def catalog_anime(
             conditions.append(column >= lo)
         if hi is not None:
             conditions.append(column <= hi)
-    if studio:
-        conditions.append(
-            exists(
-                select(1)
-                .select_from(func.unnest(Anime.studios).alias("s"))
-                .where(func.lower(literal_column("s")) == studio.strip().lower())
+    if studio_id is not None or studio:
+        selected = studio_id
+        if selected is None:
+            selected = select(Studio.id).where(func.lower(Studio.name) == studio.strip().lower()).scalar_subquery()
+        conditions.append(Anime.id.in_(select(AnimeStudio.anime_id).where(AnimeStudio.studio_id == selected)))
+        if exclusive:
+            conditions.append(
+                ~exists(select(1).where(AnimeStudio.anime_id == Anime.id, AnimeStudio.studio_id != selected))
             )
-        )
     if exclude_genres:
         conditions.append(
             ~exists(
