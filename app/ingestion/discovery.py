@@ -84,3 +84,6 @@ def normalize(source, row):
         aliases = [row.get("name")]
         if str(row.get("anilist_id") or "").isdigit() and int(row["anilist_id"]) > 0:
             refs.append(NormalizedExternalId("anilist", str(row["anilist_id"])))
+    if source == "anilist":
+        names = row.get("title") or {}
+        en = names.get("romaji") or names.get("english")
