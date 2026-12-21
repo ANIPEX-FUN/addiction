@@ -78,3 +78,6 @@ def normalize(source, row):
     en = row.get("title_original") or row.get("original")
     native = None
     aliases = []
+    poster = None
+    if source == "anilib":
+        en, ru = row.get("eng_name") or row.get("name"), row.get("rus_name")
