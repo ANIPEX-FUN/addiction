@@ -48,3 +48,9 @@ async def fetch(client, source, q, token=""):
         if data.get("errors"):
             raise InvalidPayloadError("AniList search failed")
         return data["data"]["Page"]["media"]
+    if source == "jikan":
+        return (await request("GET", "/v4/anime", params={"q": q, "limit": 25}))["data"]
+    if source == "anixart":
+        data = await request(
+            "POST", "/search/releases/0", headers={"API-Version": "v2"}, json_body={"query": q, "searchBy": 0}
+        )
