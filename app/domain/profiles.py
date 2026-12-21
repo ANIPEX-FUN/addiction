@@ -66,3 +66,5 @@ def enrich_detail(item, sections):
                 if entry.get(key) and entry[key] not in seen:
                     seen.add(entry[key])
                     result.append(entry)
+        item[field] = result
+    return item
