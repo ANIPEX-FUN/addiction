@@ -35,3 +35,9 @@ def enrich_detail(item, sections):
     item["metadata_sources"] = list(data)
     item["source_material"] = ani.get("source_material") or data.get("jikan", {}).get("source_material")
     item["tags"] = ani.get("tags", [])
+    item["descriptions_by_source"] = {name: d["description"] for name, d in data.items() if d.get("description")}
+    if not item.get("description"):
+        item["description"] = next(
+            (d["description"] for d in data.values() if d.get("language") == "ru" and d.get("description")),
+            ani.get("description") or data.get("jikan", {}).get("description"),
+        )
