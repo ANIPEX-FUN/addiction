@@ -89,3 +89,6 @@ def normalize(source, row):
         en = names.get("romaji") or names.get("english")
         native = names.get("native")
         aliases = [names.get("english"), *(row.get("synonyms") or [])]
+        poster = (row.get("coverImage") or {}).get("large")
+    if source == "jikan":
+        en = row.get("title")
