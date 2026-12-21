@@ -29,3 +29,7 @@ QUERY = """query ($q:String!) {Page(perPage:25) {
 async def fetch(client, source, q, token=""):
     async def request(method, path, **kwargs):
         result = await client.request_json(method, path, operation="remote_search", **kwargs)
+        return result.payload
+
+    if source == "anilib":
+        token = token.removeprefix("Bearer ").strip()
