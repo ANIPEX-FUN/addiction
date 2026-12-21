@@ -61,3 +61,8 @@ def enrich_detail(item, sections):
     for field, key in (("screenshots", "original"), ("trailers", "url")):
         result = list(item.get(field) or [])
         seen = {entry.get(key) for entry in result if isinstance(entry, dict)}
+        for d in data.values():
+            for entry in d.get(field) or []:
+                if entry.get(key) and entry[key] not in seen:
+                    seen.add(entry[key])
+                    result.append(entry)
