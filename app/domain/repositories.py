@@ -33,10 +33,6 @@ from app.domain.models import (
 CATALOG_SORTS = ("popular", "score", "year", "updated", "title")
 
 
-def _escape_like(value: str) -> str:
-    return value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
-
-
 async def get_anime(session: AsyncSession, ref: int | str) -> Anime | None:
     if isinstance(ref, int) or (isinstance(ref, str) and ref.isdigit()):
         return await session.get(Anime, int(ref))
@@ -149,6 +145,16 @@ async def get_streams(
     )
     rows = (await session.execute(stmt)).all()
     return [(row[0], row[1]) for row in rows]
+
+
+def _completed_by_today():
+    # Filter before counting and slicing even for historical or imported rows.
+    today = utcnow().date()
+    return (
+        or_(Anime.year.is_(None), Anime.year <= today.year),
+        or_(Anime.released_on.is_(None), Anime.released_on <= today),
+        func.coalesce(Anime.info["aired_on"].astext, "") <= today.isoformat(),
+    )
 
 
 async def search_anime(
