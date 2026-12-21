@@ -71,3 +71,6 @@ def normalize(source, row):
     if not str(rid).isdigit() or int(rid) <= 0:
         return None
     refs = [NormalizedExternalId(source, str(rid))]
+    mal = row.get("idMal") or row.get("mal_id")
+    if mal:
+        refs.append(NormalizedExternalId("mal", str(mal)))
