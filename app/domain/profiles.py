@@ -45,3 +45,5 @@ def enrich_detail(item, sections):
     item["dubbing_team"] = data.get("aniliberty", {}).get("dubbing_team", [])
     item["related_titles"] = shiki.get("related") or ani.get("related") or []
     roles = sections["roles"].data.get("items", []) if "roles" in sections else []
+    cast = sections["cast"].data.get("items", []) if "cast" in sections else []
+    item["staff"] = [p for p in roles if p.get("kind") == "person"] or shiki.get("staff") or ani.get("staff") or None
