@@ -104,3 +104,5 @@ def normalize(source, row):
     year = int(year) if str(year).isdigit() and 1900 <= int(year) <= 2100 else None
     if not (en or ru or native):
         return None
+    kind = str(row.get("format") or row.get("type") or "").lower()
+    fields = dict(title_ru=ru, title_en=en, title_jp=native, year=year, poster_url=poster)
