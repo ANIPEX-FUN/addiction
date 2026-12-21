@@ -17,3 +17,15 @@ async def load_sections(session, ids):
         for row in await session.scalars(stmt):
             groups[row.anime_id][row.section] = row
     return groups
+
+
+def profiles(sections):
+    return {
+        key.removeprefix("profile:"): row
+        for key, row in sorted(sections.items())
+        if key.startswith("profile:") and row.data
+    }
+
+
+def enrich_detail(item, sections):
+    records = profiles(sections)
