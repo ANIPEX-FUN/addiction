@@ -10,7 +10,7 @@ from collections.abc import Iterable, Sequence
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import case, exists, func, literal_column, or_, select, text
+from sqlalchemy import BigInteger, Float, Integer, exists, func, literal_column, or_, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import ALL_SOURCES
