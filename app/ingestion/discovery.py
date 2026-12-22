@@ -181,3 +181,8 @@ async def discover(context, job):
 
     async def work(adapter, session):
         rows = await fetch(adapter, source, job.payload["query"], context.settings.anilib_token)
+        bundles = [b for row in rows if (b := normalize(source, row))]
+        for bundle in sorted(
+            bundles, key=lambda b: b.anime.fields.get("title_en") or b.anime.fields.get("title_ru") or ""
+        ):
+            await merge_result(session, bundle)
