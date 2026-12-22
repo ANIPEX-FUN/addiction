@@ -16,6 +16,7 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.domain.adaptive import interval
+from app.domain.airing import apply_airing
 from app.domain.freshness import ensure_utc, utcnow
 from app.domain.genres import normalize
 from app.domain.models import (
