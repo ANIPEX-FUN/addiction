@@ -4,7 +4,7 @@ from datetime import datetime
 
 from app.domain.freshness import ensure_utc, utcnow
 
-# Сезоны в зеркале нормализуются в англоязычные метки, как в Shikimori/AniLiberty:
+# Сезоны в каталоге нормализуются в англоязычные метки, как в Shikimori/AniLiberty:
 # winter (декабрь–февраль), spring (март–май), summer (июнь–август), autumn (сентябрь–ноябрь).
 # Декабрь относится к зимнему сезону следующего года: декабрь 2026 → winter 2027.
 SEASON_LABELS: dict[int, str] = {

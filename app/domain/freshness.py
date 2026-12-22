@@ -63,14 +63,14 @@ def assess_freshness(
     """Решает, что делать с запросом.
 
     - fresh: отдать 200 и не ставить refresh;
-    - stale: отдать 200 из зеркала и поставить refresh в фон;
+    - stale: отдать 200 и поставить refresh в фон;
     - expired: данные старше stale_until — 202 + job;
     - absent: данных нет — 202 + job (или 404, если источник подтвердил отсутствие).
     """
     if not has_data:
         return "absent"
     if snapshot is None:
-        # Запись в зеркале есть, но метаданных свежести нет (например, после
+        # Запись в каталоге есть, но метаданных свежести нет (например, после
         # ручного импорта). Считаем stale и просим воркер обновить.
         return "stale"
     current = ensure_utc(now) if now is not None else utcnow()

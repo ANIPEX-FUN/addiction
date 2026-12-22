@@ -27,7 +27,7 @@ from app.domain.serializers import anime_list_item
 router = APIRouter(prefix="/search", tags=["Search"], dependencies=[Depends(verify_api_key)])
 
 
-@router.get("", response_model=SearchResponse, summary="Локальный поиск по зеркалу")
+@router.get("", response_model=SearchResponse, summary="Поиск по каталогу аниме")
 async def search(
     request: Request,
     q: str = Query(..., min_length=1, max_length=100, description="Название аниме или его часть"),

@@ -1,4 +1,4 @@
-"""Нормализованные сущности-кандидаты и запись зеркала в PostgreSQL.
+"""Нормализованные сущности-кандидаты и запись данных в PostgreSQL.
 
 Все функции принимают ``AsyncSession`` и не коммитят транзакцию: коммит делает
 handler очереди после успешной записи ``raw_snapshots`` + сущностей +
@@ -33,7 +33,7 @@ from app.domain.models import (
 from app.ingestion.contracts import RawSnapshotRecord
 from app.ingestion.streams import Stream, save_streams
 
-# Политика свежести (plan.md, раздел 6.3).
+# Политика свежести (architecture.md, раздел 6.3).
 STALE_ANIME = timedelta(days=14)
 STALE_EPISODES = timedelta(days=7)
 STALE_TRANSLATIONS = timedelta(days=7)

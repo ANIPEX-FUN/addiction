@@ -33,7 +33,7 @@ router = APIRouter(prefix="/catalog", tags=["Catalog"], dependencies=[Depends(ve
 SortKey = Literal["popular", "score", "year", "updated", "title"]
 
 
-@router.get("", response_model=CatalogResponse, summary="Каталог аниме из зеркала")
+@router.get("", response_model=CatalogResponse, summary="Каталог аниме")
 async def catalog(
     request: Request,
     genres: str | None = Query(None, description="Жанры через запятую; тайтл должен содержать все"),
@@ -116,7 +116,7 @@ async def filters(
     return await cached_response(request, cache, cache_key, payload, meta, ttl_s=300)
 
 
-@router.get("/random", response_model=RandomResponse, summary="Случайные тайтлы из зеркала")
+@router.get("/random", response_model=RandomResponse, summary="Случайные тайтлы")
 async def random_catalog(
     request: Request,
     limit: int = Query(10, ge=1, le=100),

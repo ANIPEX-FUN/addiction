@@ -143,8 +143,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         title=f"{resolved_settings.app_name} API",
         version=__version__,
         description=(
-            "Mirror-first API метаданных аниме. API читает только PostgreSQL/Redis "
-            "и никогда не обращается к внешним источникам в пользовательском запросе."
+            "Сервис каталога аниме. Поиск тайтлов, расписание релизов, "
+            "эпизоды, переводы и ссылки на потоки."
         ),
         lifespan=lifespan,
         docs_url="/docs",
@@ -152,7 +152,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         openapi_url="/openapi.json",
         openapi_tags=[
             {"name": "System", "description": "Health, readiness, метрики и информация о сервисе"},
-            {"name": "Search", "description": "Локальный поиск по зеркалу"},
+            {"name": "Search", "description": "Поиск по каталогу аниме"},
             {"name": "Anime", "description": "Карточки, эпизоды и переводы"},
             {"name": "Streams", "description": "Потоки эпизодов (embed и прямые ссылки с TTL)"},
             {"name": "Schedule & Updates", "description": "Расписание, обновления и сезон"},

@@ -1,7 +1,7 @@
 [project]
 name = "addiction"
 version = "0.1.0"
-description = "Addiction v2 — mirror-first anime metadata API (FastAPI + PostgreSQL + Redis + background workers)"
+description = "Addiction v2 — independent anime catalog and metadata API (FastAPI + PostgreSQL + Redis + background workers)"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115",

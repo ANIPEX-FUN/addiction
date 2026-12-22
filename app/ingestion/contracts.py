@@ -108,7 +108,7 @@ def content_hash(raw_bytes: bytes) -> str:
 
 @runtime_checkable
 class SourceAdapter(Protocol):
-    """Минимальный контракт адаптера источника (plan.md, раздел 6.1)."""
+    """Минимальный контракт адаптера источника (architecture.md, раздел 6.1)."""
 
     source: str
 

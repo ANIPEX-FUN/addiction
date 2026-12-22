@@ -53,7 +53,7 @@ class Settings(BaseSettings):
     worker_poll_interval_s: float = Field(default=0.5, ge=0.05, le=10.0)
     sources: str = ",".join(ALL_SOURCES)
 
-    # Ingestion / resilience (Этап 1). HTTP-шаг 2–5 с, операция 15–20 с.
+    # Ingestion / resilience. HTTP-шаг 2–5 с, операция 15–20 с.
     upstream_http_timeout_s: float = Field(default=4.0, ge=1.0, le=10.0)
     upstream_operation_timeout_s: float = Field(default=20.0, ge=1.0, le=60.0)
     upstream_max_attempts: int = Field(default=3, ge=1, le=10)
@@ -67,7 +67,7 @@ class Settings(BaseSettings):
     shikimori_base_url: str = "https://shikimori.io"
     raw_snapshot_ttl_days: int = Field(default=30, ge=1, le=3650)
 
-    # Scheduler (Этап 1): периодические задачи с jitter.
+    # Scheduler: периодические задачи с jitter.
     scheduler_tick_s: float = Field(default=0.5, ge=0.05, le=10.0)
     scheduler_schedule_interval_s: float = Field(default=600.0, ge=1.0, le=86_400)
     scheduler_updates_interval_s: float = Field(default=720.0, ge=1.0, le=86_400)

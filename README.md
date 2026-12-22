@@ -2,9 +2,9 @@
 
 # Addiction v2
 
-**API метаданных аниме для Anipex** собирает каталог, расписание, эпизоды и переводы из AniLiberty, Shikimori, AnimeGO и Kodik. FastAPI отвечает из PostgreSQL и Redis. Фоновые воркеры обновляют данные независимо от пользовательских запросов.
+**Addiction — самостоятельный сервис для работы с каталогом аниме.** Через единый API можно найти тайтл, получить карточку, узнать расписание выхода серий и выбрать озвучку или субтитры.
 
-[Быстрый старт](#быстрый-старт) · [Эндпоинты](#эндпоинты) · [Настройка](#переменные-окружения) · [Архитектура](plan.md) · [Эксплуатация](deploy/RUNBOOK.md)
+[Быстрый старт](#быстрый-старт) · [Эндпоинты](#эндпоинты) · [Настройка](#переменные-окружения) · [Архитектура](architecture.md) · [Эксплуатация](deploy/RUNBOOK.md)
 
 ## Снимок Grafana
 
@@ -19,19 +19,16 @@
 
 </details>
 
-## Состояние проекта
+## Возможности API
 
-- **API `/api/v2`**: поиск, карточки, эпизоды, переводы, потоки, расписание, обновления, сезон, каталог, фильтры, random, задачи, источники, admin refresh.
-- **Freshness-семантика**: `200 fresh`, `200 stale` + фоновая refresh-задача, `202 Accepted` + `Location: /api/v2/jobs/{id}` при отсутствии/истечении данных.
-- **PostgreSQL-схема** (Alembic до `0003_search`): нормализованное зеркало, `raw_snapshots`, `data_freshness`, `jobs` с partial unique index, `source_state`.
-- **Очередь на PostgreSQL**: enqueue с дедупликацией активных задач, claim `FOR UPDATE SKIP LOCKED`, retry с backoff+jitter, recovery зависших задач.
-- **Redis hot cache**: `orjson`, короткие таймауты, circuit breaker, fail-open на PostgreSQL.
-- **Воркеры и scheduler**: отдельные процессы, heartbeat, `/metrics` на порту 9101, advisory lock для scheduler. Подключены AniLiberty, Shikimori, AnimeGO, Kodik и отдельный worker-links.
-- **Prometheus + Grafana** (profile `monitoring`), JSON-логи с `request_id`.
-- **Docker Compose / Kiri Runtime**: API изолирован во внутренней сети без выхода в интернет.
-- **Этап 2** прошёл 77 тестов (40 unit и 37 integration). Результаты нагрузочной проверки и ограничения приведены в [плане](plan.md#10-дорожная-карта). Первичная загрузка продолжается в фоне после запуска API.
+| Задача | Что возвращает сервис |
+| --- | --- |
+| Найти аниме | Результаты поиска, каталог с фильтрами и случайные тайтлы |
+| Изучить тайтл | Карточку, список эпизодов и доступные переводы |
+| Следить за релизами | Расписание, сезонные подборки и последние обновления |
+| Открыть эпизод | Доступные потоки и срок действия прямых ссылок |
 
-**Этап 3** развернут в Kiri. Прошли 79 тестов и короткие прогоны на 500 и 1 000 RPS с повышенной квотой генератора. Условия и результаты указаны в [плане](plan.md#10-дорожная-карта).
+FastAPI читает данные из PostgreSQL и Redis. Воркеры обновляют каталог в фоне. Если данных ещё нет, API возвращает `202 Accepted` и ссылку на задачу в заголовке `Location`.
 
 ## Локальная эксплуатация
 
@@ -138,7 +135,7 @@ docker run --rm --network addictioncheck_backend -e ADDICTION_TEST_DATABASE_URL=
 docker compose -p addictioncheck down -v
 ```
 
-Интеграционные тесты применяют миграции Alembic, наполняют зеркало тестовыми данными и проверяют API (`fresh`/`stale`/`202`/`304`, стримы, каталог, расписание, поиск, admin/API-key), очередь (`enqueue`/dedup/claim/retry/dead/recovery), Redis fail-open, worker-цикл и advisory lock scheduler.
+Интеграционные тесты применяют миграции Alembic, наполняют базу тестовыми данными и проверяют API (`fresh`/`stale`/`202`/`304`, стримы, каталог, расписание, поиск, admin/API-key), очередь (`enqueue`/dedup/claim/retry/dead/recovery), Redis fail-open, worker-цикл и advisory lock scheduler.
 
 ## Структура
 
@@ -148,14 +145,14 @@ app/
   core/                   # config, db, redis, logging, metrics, errors
   api/                    # deps, responses, schemas, services, routes
   domain/                 # models, repositories, freshness, serializers, refresh, season
-  ingestion/              # contracts, adapters, resilience, mirror
+  ingestion/              # адаптеры, обработка ошибок и запись данных
   workers/                # queue, registry, handlers, periodic, scheduler, metrics server
 alembic/                  # env.py + versions/0001_initial.py
 deploy/                   # prometheus.yml, grafana provisioning + dashboard
 tests/                    # unit + integration
 ```
 
-## Ядро зеркала
+## Хранение и обновление данных
 
 `app/ingestion/contracts.py` определяет `SourceAdapter.fetch_anime/search/schedule`. `RawResult` содержит данные операции и список снимков HTTP-ответов. Для AniLiberty и Shikimori используются прямые JSON-запросы через `httpx.AsyncClient`. Клиент создаётся в воркере. Синхронный AnilibertyAPI и сессия библиотеки парсеров не нужны.
 
@@ -175,9 +172,9 @@ tests/                    # unit + integration
 docker run --rm -i --network addiction_backend -e ANIME_ID=1 -e QUERY=Dark grafana/k6:0.54.0 run -q - < tests/load/mirror.js
 ```
 
-Сценарий также принимает переменные `BASE_URL` (с завершающим `/api/v2/`), `RPS`, `DURATION` и `P99` в миллисекундах. На Этапе 1 в Kiri на трёх горячих ключах при работающих воркерах за 60 с выполнены 6000 итераций без ошибок. p99 поиска составил 32,27 мс, карточки 9,70 мс, расписания 10,94 мс. Замер без кэша проводился отдельно при 10 RPS. На Этапе 2 с работающими воркерами и OTLP при 100 RPS за 60 с все 6 000 итераций прошли без ошибок и пропусков. p99 поиска составил 42,98 мс, карточки 25,02 мс, расписания 22,59 мс.
+Сценарий также принимает переменные `BASE_URL` (с завершающим `/api/v2/`), `RPS`, `DURATION` и `P99` в миллисекундах. Результаты для 500 и 1 000 RPS приведены в [описании нагрузочных тестов](architecture.md#10-нагрузочные-тесты).
 
-## Потоки и источники Этапа 2
+## Потоки и источники
 
 Примените `alembic upgrade head` перед обновлением процессов. В Compose это делает сервис migrate. Идентификатор AnimeGO — полный slug релиза (до 512 символов), у Kodik — идентификатор материала. Для поиска в Kodik также можно передать числовой Shikimori ID воркеру. AnimeGO разбирает HTML каталога, расписания и фрагменты плеера. Если для дня нет точного времени, используется 12:00 UTC. Расписание Kodik ограничено первой выборкой онгоингов с next_episode_at.
 
@@ -205,11 +202,11 @@ GET потоков выдаёт только действительные ссы
 docker run --rm -i --network addiction_backend -e STALE_ID=28 -e EXPIRED_ID=32 grafana/k6:0.54.0 run - < tests/load/chaos.js
 ```
 
-Сценарий чередует карточки при 100 RPS в течение 30 с. Проверяет статус, заголовки, p99 < 400 мс и отсутствие пропущенных итераций. Для сравнения с работающим Redis повторите на тех же карточках после запуска Redis. Результаты и границы замеров записаны в плане.
+Сценарий чередует карточки при 100 RPS в течение 30 с. Проверяет статус, заголовки, p99 < 400 мс и отсутствие пропущенных итераций. Для сравнения с работающим Redis повторите на тех же карточках после запуска Redis.
 
-## Guardrail-ы
+## Ограничения сервиса
 
 - API не импортирует `anime_parsers_ru`, `aiohttp`, `requests` и не обращается к внешним сайтам.
 - `upstream_calls_from_api_total` должен быть `0`.
 - API-контейнер подключён только к internal-сети `backend`.
-- Видеофайлы не зеркалируются; прямые ссылки отдаются только до `expires_at`.
+- Сервис не хранит видеофайлы. Прямые ссылки отдаются только до `expires_at`.

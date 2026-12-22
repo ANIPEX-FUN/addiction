@@ -1,4 +1,4 @@
-"""SQLAlchemy-модели зеркала Addiction v2.
+"""SQLAlchemy-модели каталога Addiction v2.
 
 Схема соответствует начальной миграции alembic/versions/0001_initial.py.
 """
