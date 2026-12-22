@@ -150,3 +150,6 @@ async def merge_result(session, bundle):
         )
         if len(matches) > 1:
             return
+        known.update(matches)
+    if known:
+        anime_id = known.pop()
