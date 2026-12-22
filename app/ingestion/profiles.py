@@ -11,3 +11,5 @@ from sqlalchemy.dialects.postgresql import insert
 from app.domain.airing import apply_airing
 from app.domain.freshness import utcnow
 from app.domain.genres import media_tags
+from app.domain.models import Anime, AnimeExternalId, AnimeSection, AnimeTitle
+from app.domain.ratings import distribution_total
