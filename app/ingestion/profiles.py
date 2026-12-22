@@ -83,3 +83,17 @@ def from_anilist(m):
                 ],
             )
         )
+    staff = [
+        dict(kind="person", anilist_id=e["node"]["id"], name=e["node"]["name"]["full"], roles=[e["role"]])
+        for e in (m.get("staff") or {}).get("edges", [])
+    ]
+    related = [
+        dict(
+            anilist_id=e["node"]["id"],
+            mal_id=e["node"].get("idMal"),
+            type=e["node"]["type"],
+            title=e["node"]["title"]["romaji"],
+            relation=e["relationType"],
+        )
+        for e in (m.get("relations") or {}).get("edges", [])
+    ]
