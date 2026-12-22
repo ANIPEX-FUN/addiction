@@ -140,3 +140,17 @@ def from_anilist(m):
 
 def from_shiki(m):
     staff = []
+    characters = []
+    for field, kind, items in (("personRoles", "person", staff), ("characterRoles", "character", characters)):
+        for edge in m.get(field) or []:
+            if node := edge.get(kind):
+                items.append(
+                    dict(
+                        kind=kind,
+                        shikimori_id=int(node["id"]),
+                        name=node.get("name"),
+                        russian=node.get("russian"),
+                        roles=edge.get("rolesEn") or [],
+                        roles_ru=edge.get("rolesRu") or [],
+                    )
+                )
