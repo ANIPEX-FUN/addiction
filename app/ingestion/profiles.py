@@ -257,3 +257,6 @@ async def save_profile(session, anime_id, source, data, refs=None, fetched_at=No
             continue
         if key == "description" and data.get("language") != "ru":
             continue
+        if key in {"episodes_total", "episode_duration", "year"} and (type(value) is not int or not 0 < value < 32768):
+            continue
+        setattr(anime, key, value)
