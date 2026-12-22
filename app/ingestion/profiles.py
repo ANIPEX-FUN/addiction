@@ -219,3 +219,8 @@ async def save_profile(session, anime_id, source, data, refs=None, fetched_at=No
         return False
     section = "profile:" + source
     previous = await session.get(AnimeSection, (anime_id, section))
+    if previous and previous.fetched_at >= now:
+        return False
+    for provider, ref in sorted((refs or {}).items()):
+        if not ref or not str(ref).isdigit() or int(ref) <= 0:
+            continue
