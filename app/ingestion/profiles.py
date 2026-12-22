@@ -27,3 +27,9 @@ SCALARS = (
     "episodes_total",
     "episode_duration",
 )
+INFO = ("country", "rating", "aired_on", "backdrop_url", "franchise", "screenshots", "trailers", "episodes_aired")
+
+
+def clean(value):
+    if not isinstance(value, str):
+        return None
