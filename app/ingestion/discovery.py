@@ -106,3 +106,10 @@ def normalize(source, row):
         return None
     kind = str(row.get("format") or row.get("type") or "").lower()
     fields = dict(title_ru=ru, title_en=en, title_jp=native, year=year, poster_url=poster)
+    if kind in {"tv", "movie", "ona", "ova", "special", "music", "tv_special"}:
+        fields["kind"] = kind
+    titles = [
+        NormalizedTitle(s.strip(), lang, "synonym")
+        for s, lang in [(ru, "ru"), (en, "en"), (native, "ja"), *((a, "und") for a in aliases)]
+        if isinstance(s, str) and s.strip()
+    ]
