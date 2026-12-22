@@ -82,3 +82,15 @@ async def test_intervals_and_worker(app, seeded):
         assert interval(anime, now.date()) == DAILY
         anime.released_on -= timedelta(days=1)
         assert interval(anime, now.date()) == ARCHIVE
+
+
+async def test_refresh_only_overdue_source(app, client, seeded):
+    anime_id = seeded["anime1"]
+    async with app.state.session_factory.begin() as session:
+        await set_anime_freshness(session, anime_id=anime_id, source="aniliberty", now=utcnow() - timedelta(days=8))
+    response = await client.get("/api/v2/anime/by-external/shikimori/52991")
+    assert response.status_code == 200
+    assert response.json()["meta"]["freshness"] == "stale"
+    async with app.state.session_factory() as session:
+        jobs = list(await session.scalars(select(Job).where(Job.kind == "sync_anime")))
+        assert [j.source for j in jobs] == ["aniliberty"]

@@ -134,6 +134,7 @@ def _common_fields(item: dict[str, Any]) -> dict[str, Any]:
     if isinstance(image, dict):
         poster = clean_text(image.get("original")) or clean_text(image.get("preview")) or clean_text(image.get("x96"))
     fields["poster_url"] = absolute_url(poster, SITE_URL)
+    fields["info"] = shiki_info(item)
     return fields
 
 
@@ -163,7 +164,10 @@ def _titles(item: dict[str, Any]) -> list[NormalizedTitle]:
 def _external_ids(item: dict[str, Any]) -> list[NormalizedExternalId]:
     external_id = _external_id(item)
     url = absolute_url(clean_text(item.get("url")), SITE_URL)
-    return [NormalizedExternalId(source=SOURCE, external_id=external_id, id_type="id", url=url)]
+    ids = [NormalizedExternalId(source=SOURCE, external_id=external_id, id_type="id", url=url)]
+    if item.get("myanimelist_id"):
+        ids.append(NormalizedExternalId("mal", str(item["myanimelist_id"]), "id"))
+    return ids
 
 
 def _synthetic_episodes(item: dict[str, Any], *, aired_on: date | None) -> list[NormalizedEpisode]:
@@ -446,3 +450,27 @@ __all__ = [
     "search_matches",
     "season_param",
 ]
+
+
+def shiki_info(item):
+    image = item.get("image") or {}
+    fields = {
+        "aired_on": item.get("aired_on"),
+        "rating": item.get("rating"),
+        "franchise": item.get("franchise"),
+        "episodes_aired": clean_int(item.get("episodes_aired")),
+        "poster_original_url": absolute_url(image.get("original"), SITE_URL),
+        "score_shikimori": item.get("score"),
+    }
+    if "next_episode_at" in item:
+        fields["next_episode_at"] = item.get("next_episode_at") or ""
+    if "screenshots" in item or "description" in item:
+        fields["screenshots"] = [
+            {key: absolute_url(shot.get(key), SITE_URL) for key in ("original", "preview")}
+            for shot in item.get("screenshots") or []
+        ]
+    if "videos" in item or "description" in item:
+        fields["trailers"] = [v for v in item.get("videos") or [] if v.get("kind") in ("pv", "trailer", "teaser", "cm")]
+    if "rates_scores_stats" in item or "description" in item:
+        fields["score_stats"] = item.get("rates_scores_stats") or []
+    return fields

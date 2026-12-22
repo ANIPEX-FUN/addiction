@@ -26,7 +26,7 @@ from app.domain.freshness import assess_freshness, ensure_utc, get_freshness, ut
 from app.domain.refresh import pick_source
 from app.domain.repositories import get_schedule, get_updates, season_anime
 from app.domain.season import current_season
-from app.domain.serializers import anime_list_item, schedule_out, update_out
+from app.domain.serializers import list_items, schedule_out, update_out
 
 router = APIRouter(tags=["Schedule & Updates"], dependencies=[Depends(verify_api_key)])
 
@@ -189,7 +189,7 @@ async def season_current(
     payload = {
         "year": year,
         "season": season_name,
-        "items": [anime_list_item(anime) for anime in items],
+        "items": await list_items(session, items),
         "meta": meta.model_dump(),
     }
     ttl = cache_ttl_for(state, snapshot, settings)

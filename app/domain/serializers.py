@@ -23,7 +23,27 @@ def _score(value: Any) -> float | None:
     return float(value)
 
 
+def external_out(ext):
+    return dict(source=ext.source, external_id=ext.external_id, id_type=ext.id_type, url=ext.url)
+
+
 def anime_list_item(anime: Anime) -> dict[str, Any]:
+    info = anime.info or {}
+    scores = {
+        k[6:]: float(v)
+        for k, v in info.items()
+        if k.startswith("score_") and k != "score_stats" and str(v).replace(".", "", 1).isdigit() and float(v) > 0
+    }
+    aired = max(
+        (
+            int(info[k])
+            for k in ("episodes_aired", "liberty_aired", "kodik_aired")
+            if isinstance(info.get(k), (float, int)) and float(info[k]).is_integer()
+        ),
+        default=None,
+    )
+    if anime.status in ("released", "finished") and anime.episodes_total:
+        aired = anime.episodes_total
     return {
         "id": anime.id,
         "slug": anime.slug,
@@ -35,6 +55,13 @@ def anime_list_item(anime: Anime) -> dict[str, Any]:
         "year": anime.year,
         "season": anime.season,
         "episodes_total": anime.episodes_total,
+        "episodes_aired": aired,
+        "country": info.get("country") or info.get("origin"),
+        "scores_by_source": scores,
+        "released_on": anime.released_on.isoformat() if anime.released_on else None,
+        "poster_original_url": info.get("poster_original_url") or info.get("liberty_poster"),
+        "next_episode_at": info.get("next_episode_at") or None,
+        **{k: info.get(k) for k in ("aired_on", "rating", "backdrop_url")},
         "score": _score(anime.score),
         "poster_url": anime.poster_url,
         "genres": list(anime.genres or []),
@@ -47,6 +74,13 @@ def anime_detail(
     titles: Iterable[AnimeTitle],
 ) -> dict[str, Any]:
     item = anime_list_item(anime)
+    info = anime.info or {}
+    item["screenshots"] = info.get("screenshots") or [
+        {"original": url} for url in info.get("kodik_screenshots") or [] if isinstance(url, str)
+    ]
+    item["trailers"] = info.get("trailers", [])
+    item["score_stats"] = info.get("score_stats", [])
+    item["franchise"] = info.get("franchise")
     item.update(
         {
             "episode_duration": anime.episode_duration,
@@ -75,6 +109,7 @@ def episode_out(episode: Episode) -> dict[str, Any]:
         "title": episode.title,
         "air_date": episode.air_date.isoformat() if isinstance(episode.air_date, date) else episode.air_date,
         "is_released": bool(episode.is_released),
+        **(episode.info or {}),
     }
 
 
@@ -185,3 +220,55 @@ def source_out(state: SourceState, *, now: datetime, queue: Any | None = None) -
         "running": queue.running if queue is not None else 0,
         "queue_age_seconds": queue.age_seconds if queue is not None else None,
     }
+
+
+async def list_items(session, items):
+    from collections import defaultdict
+
+    from sqlalchemy import select
+
+    if not items:
+        return []
+    ids = defaultdict(list)
+    query = (
+        select(AnimeExternalId).where(AnimeExternalId.anime_id.in_([a.id for a in items])).order_by(AnimeExternalId.id)
+    )
+    for ext in await session.scalars(query):
+        ids[ext.anime_id].append(external_out(ext))
+    return [dict(anime_list_item(a), external_ids=ids[a.id]) for a in items]
+
+
+async def episode_items(session, anime, episodes):
+    from collections import defaultdict
+
+    from sqlalchemy import select
+
+    by_episode = defaultdict(dict)
+    streams = defaultdict(list)
+    stmt = (
+        select(VideoSource.episode_id, VideoSource.quality, VideoSource.timecodes, Translation)
+        .outerjoin(Translation, Translation.id == VideoSource.translation_id)
+        .where(VideoSource.anime_id == anime.id, VideoSource.state == "ready")
+        .order_by(Translation.id)
+    )
+    for episode_id, quality, codes, tr in await session.execute(stmt):
+        streams[episode_id].append((quality, codes))
+        if tr:
+            by_episode[episode_id][tr.id] = translation_out(tr)
+    result = []
+    for ep in episodes:
+        item = episode_out(ep)
+        for key in ("is_blocked_by_geo", "is_blocked_by_copyrights"):
+            item.setdefault(key, (anime.info or {}).get(key))
+        for key in ("duration", "description", "preview_url", "opening", "ending", "recap"):
+            item.setdefault(key, None)
+        qualities = set(item.get("available_qualities", []))
+        for quality, codes in streams[ep.id]:
+            if quality:
+                qualities.add(quality)
+            for key in ("opening", "ending", "recap"):
+                item[key] = item[key] or (codes or {}).get(key)
+        item["available_qualities"] = sorted(qualities)
+        item["available_translations"] = list(by_episode[ep.id].values())
+        result.append(item)
+    return result

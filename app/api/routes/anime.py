@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import Any
 
 from fastapi import APIRouter, Depends, Path, Query, Request
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import get_app_settings, get_cache, verify_api_key
@@ -24,7 +25,7 @@ from app.core.errors import AppError
 from app.core.redis import Cache
 from app.domain.adaptive import ARCHIVE, DAILY, interval
 from app.domain.freshness import assess_freshness, get_freshness, utcnow
-from app.domain.models import Anime
+from app.domain.models import Anime, AnimeSection
 from app.domain.refresh import supports, sync_anime_request
 from app.domain.repositories import (
     get_anime,
@@ -34,7 +35,7 @@ from app.domain.repositories import (
     get_titles,
     get_translations,
 )
-from app.domain.serializers import anime_detail, episode_out, translation_out
+from app.domain.serializers import anime_detail, episode_items, translation_out
 
 router = APIRouter(prefix="/anime", tags=["Anime"], dependencies=[Depends(verify_api_key)])
 
@@ -103,7 +104,23 @@ async def _serve_anime(
 
     meta = make_meta(state, snapshot, job_id=job_id, refresh_queued=refresh_queued)
     titles = await get_titles(session, anime.id)
-    payload = payload_with_meta({"item": anime_detail(anime, external_ids, titles)}, meta)
+    item = anime_detail(anime, external_ids, titles)
+    sections = {
+        row.section: row.data["items"]
+        for row in await session.scalars(
+            select(AnimeSection).where(AnimeSection.anime_id == anime.id, AnimeSection.section.in_(("cast", "roles")))
+        )
+    }
+    item["characters"] = sections.get("cast")
+    item["seiyuu"] = None
+    item["staff"] = None
+    if "roles" in sections:
+        item["staff"] = [r for r in sections["roles"] if r["kind"] == "person"]
+        if "cast" not in sections:
+            item["characters"] = [r for r in sections["roles"] if r["kind"] == "character"]
+    if "cast" in sections:
+        item["seiyuu"] = list({v["id"]: v for c in sections["cast"] for v in c["seiyuu"]}.values())
+    payload = payload_with_meta({"item": item}, meta)
     ttl = cache_ttl_for(state, snapshot, settings)
     return await cached_response(request, cache, cache_key, payload, meta, ttl)
 
@@ -202,7 +219,7 @@ async def anime_episodes(
     if state in ("fresh", "stale"):
         cached = await cache.get_json(cache_key)
         cached_resp = get_cached(request, cache, cached)
-        if cached_resp is not None:
+        if cached_resp is not None and cached_resp.headers.get("X-Data-Freshness") == state:
             return cached_resp
 
     external_ids = await get_external_ids(session, anime_id)
@@ -229,7 +246,7 @@ async def anime_episodes(
         refresh_queued = job_id is not None
 
     meta = make_meta(state, snapshot, job_id=job_id, refresh_queued=refresh_queued)
-    payload = payload_with_meta({"items": [episode_out(episode) for episode in episodes]}, meta)
+    payload = payload_with_meta({"items": await episode_items(session, anime, episodes)}, meta)
     ttl = cache_ttl_for(state, snapshot, settings)
     return await cached_response(request, cache, cache_key, payload, meta, ttl)
 
@@ -264,7 +281,7 @@ async def anime_translations(
     if state in ("fresh", "stale"):
         cached = await cache.get_json(cache_key)
         cached_resp = get_cached(request, cache, cached)
-        if cached_resp is not None:
+        if cached_resp is not None and cached_resp.headers.get("X-Data-Freshness") == state:
             return cached_resp
 
     external_ids = await get_external_ids(session, anime_id)

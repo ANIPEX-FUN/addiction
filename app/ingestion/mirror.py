@@ -97,6 +97,7 @@ class NormalizedEpisode:
     air_date: date | None = None
     is_released: bool = False
     season: int = 1
+    info: dict = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -303,6 +304,8 @@ async def upsert_anime_bundle(
                 anime.updated_at = current
                 await session.flush()
     assert anime_id is not None
+    if info := normalized.fields.get("info"):
+        await merge_info(session, anime_id, info)
 
     for ext in external_ids:
         existing = await session.scalar(
@@ -367,6 +370,7 @@ async def upsert_anime_bundle(
                 "number": ep.number,
                 "title": ep.title,
                 "air_date": ep.air_date,
+                "info": ep.info,
                 "is_released": bool(ep.is_released),
                 "created_at": current,
                 "updated_at": current,
@@ -377,6 +381,7 @@ async def upsert_anime_bundle(
         stmt = stmt.on_conflict_do_update(
             index_elements=["anime_id", "season", "number"],
             set_={
+                "info": Episode.info.op("||")(stmt.excluded.info),
                 "title": func.coalesce(stmt.excluded.title, Episode.title),
                 "air_date": func.coalesce(Episode.air_date, stmt.excluded.air_date)
                 if bundle.source == "shikimori"
@@ -576,3 +581,16 @@ __all__ = [
     "upsert_updates",
     "write_raw_snapshots",
 ]
+
+
+async def merge_info(session, anime_id, info):
+    # PostgreSQL merges the current row under the write lock. Keep unrelated
+    # provider fields even when catalog/detail jobs finish concurrently.
+    patch = {k: v for k, v in info.items() if v is not None}
+    if patch:
+        await session.execute(
+            update(Anime)
+            .where(Anime.id == anime_id)
+            .values(info=Anime.info.op("||")(patch), updated_at=Anime.updated_at)
+            .execution_options(synchronize_session=False)
+        )

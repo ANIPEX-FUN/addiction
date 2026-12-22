@@ -249,11 +249,70 @@ async def catalog_anime(
     seasons: Sequence[str] | None = None,
     year_from: int | None = None,
     year_to: int | None = None,
+    status=None,
+    country=None,
+    rating=None,
+    score_min=None,
+    score_max=None,
+    episodes_min=None,
+    episodes_max=None,
+    studio=None,
+    translation=None,
+    has_video=None,
+    exclude_genres=(),
     sort: str = "popular",
     page: int = 1,
     limit: int = 20,
 ) -> tuple[list[Anime], int]:
     conditions: list[Any] = []
+    for column, value in (
+        (Anime.status, status),
+        (func.coalesce(Anime.info["country"].astext, Anime.info["origin"].astext), country),
+        (Anime.info["rating"].astext, rating),
+    ):
+        if value:
+            conditions.append(func.lower(column) == value.strip().lower())
+    for column, lo, hi in ((Anime.score, score_min, score_max), (Anime.episodes_total, episodes_min, episodes_max)):
+        if lo is not None:
+            conditions.append(column >= lo)
+        if hi is not None:
+            conditions.append(column <= hi)
+    if studio:
+        conditions.append(
+            exists(
+                select(1)
+                .select_from(func.unnest(Anime.studios).alias("s"))
+                .where(func.lower(literal_column("s")) == studio.strip().lower())
+            )
+        )
+    if exclude_genres:
+        conditions.append(
+            ~exists(
+                select(1)
+                .select_from(func.unnest(Anime.genres).alias("g"))
+                .where(func.lower(literal_column("g")).in_([g.lower() for g in exclude_genres]))
+            )
+        )
+    if translation:
+        conditions.append(
+            exists(
+                select(1).where(
+                    Translation.anime_id == Anime.id, func.lower(Translation.name) == translation.strip().lower()
+                )
+            )
+        )
+    if has_video is not None:
+        video = exists(
+            select(1).where(
+                VideoSource.anime_id == Anime.id,
+                VideoSource.state == "ready",
+                or_(
+                    VideoSource.expires_at > func.now(),
+                    (VideoSource.kind == "embed") & VideoSource.expires_at.is_(None),
+                ),
+            )
+        )
+        conditions.append(video if has_video else ~video)
     if genres:
         # Жанры в источниках приходят в разном регистре ("Drama"/"drama"),
         # поэтому матчим без учёта регистра: тайтл должен содержать каждый жанр.

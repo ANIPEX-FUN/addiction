@@ -43,6 +43,7 @@ DEFAULT_PRIORITY: dict[str, int] = {
     "sync_anime": PRIORITY_USER,
     "refresh_kodik_token": PRIORITY_USER,
     "validate_token": PRIORITY_USER,
+    "sync_section": 25,
     "remote_search": 30,
     "sync_schedule": PRIORITY_SCHEDULE,
     "sync_updates": PRIORITY_SCHEDULE,
@@ -56,7 +57,16 @@ SOURCE_JOB_KINDS: dict[str, frozenset[str]] = {
         {"sync_catalog", "sync_anime", "sync_schedule", "sync_updates", "sync_season", "remote_search", "backfill"}
     ),
     "shikimori": frozenset(
-        {"sync_catalog", "sync_anime", "sync_schedule", "sync_updates", "sync_season", "remote_search", "backfill"}
+        {
+            "sync_section",
+            "sync_catalog",
+            "sync_anime",
+            "sync_schedule",
+            "sync_updates",
+            "sync_season",
+            "remote_search",
+            "backfill",
+        }
     ),
     "animego": frozenset({"sync_updates", "sync_anime", "sync_schedule", "remote_search", "backfill"}),
     "kodik": frozenset(

@@ -52,6 +52,16 @@ class AnimeListItem(BaseModel):
     status: str | None = None
     year: int | None = None
     season: str | None = None
+    episodes_aired: int | None = None
+    external_ids: list[ExternalIdOut] = Field(default_factory=list)
+    rating: str | None = None
+    country: str | None = None
+    aired_on: str | None = None
+    released_on: str | None = None
+    next_episode_at: datetime | None = None
+    backdrop_url: str | None = None
+    poster_original_url: str | None = None
+    scores_by_source: dict[str, float] = Field(default_factory=dict)
     episodes_total: int | None = None
     score: float | None = None
     poster_url: str | None = None
@@ -59,10 +69,16 @@ class AnimeListItem(BaseModel):
 
 
 class AnimeDetail(AnimeListItem):
+    characters: list[dict] | None = None
+    staff: list[dict] | None = None
+    seiyuu: list[dict] | None = None
     episode_duration: int | None = None
     description: str | None = None
     studios: list[str] = Field(default_factory=list)
-    external_ids: list[ExternalIdOut] = Field(default_factory=list)
+    screenshots: list[dict] = Field(default_factory=list)
+    trailers: list[dict] = Field(default_factory=list)
+    score_stats: list[dict] = Field(default_factory=list)
+    franchise: str | None = None
     titles: list[str] = Field(default_factory=list)
 
 
@@ -80,6 +96,16 @@ class EpisodeOut(BaseModel):
     title: str | None = None
     air_date: str | None = None
     is_released: bool
+    duration: int | None = None
+    preview_url: str | None = None
+    description: str | None = None
+    opening: dict | None = None
+    ending: dict | None = None
+    recap: dict | None = None
+    available_qualities: list[int] = Field(default_factory=list)
+    available_translations: list[TranslationOut] = Field(default_factory=list)
+    is_blocked_by_geo: bool | None = None
+    is_blocked_by_copyrights: bool | None = None
 
 
 class EpisodeListResponse(BaseModel):

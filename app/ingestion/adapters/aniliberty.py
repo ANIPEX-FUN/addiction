@@ -143,6 +143,7 @@ def _episode_from_payload(episode: dict[str, Any]) -> NormalizedEpisode | None:
         number=ordinal,
         title=title,
         air_date=published_at.date() if published_at is not None else None,
+        info=episode_info(episode),
         is_released=published_at is not None,
     )
 
@@ -224,6 +225,7 @@ def normalize_release(
         "season": _normalize_season((release.get("season") or {}).get("value")),
         "episodes_total": clean_int(release.get("episodes_total")),
         "episode_duration": clean_int(release.get("average_duration_of_episode")),
+        "info": liberty_info(release),
         "score": score_decimal(rating.get("average")),
         "description": clean_text(release.get("description")),
         "poster_url": absolute_url(clean_text(poster.get("src")) or clean_text(poster.get("preview")), SITE_URL),
@@ -539,3 +541,36 @@ __all__ = [
     "release_title",
     "search_matches",
 ]
+
+
+def liberty_info(item):
+    covers = item.get("background_covers") or []
+    return {
+        "score_aniliberty": (item.get("rating") or {}).get("average"),
+        "backdrop_url": absolute_url(covers[0].get("preview"), SITE_URL) if covers else None,
+        "liberty_poster": absolute_url((item.get("poster") or {}).get("src"), SITE_URL),
+        "liberty_aired": max(
+            (e.get("ordinal") or 0 for e in item.get("episodes") or [] if e.get("published_at")), default=None
+        ),
+        **{k: item.get(k) for k in ("is_blocked_by_geo", "is_blocked_by_copyrights")},
+    }
+
+
+def episode_info(ep):
+    result = {
+        k: ep[k]
+        for k in (
+            "duration",
+            "description",
+            "opening",
+            "ending",
+            "recap",
+            "is_blocked_by_geo",
+            "is_blocked_by_copyrights",
+        )
+        if ep.get(k) is not None
+    }
+    if preview := (ep.get("preview") or {}).get("src"):
+        result["preview_url"] = absolute_url(preview, SITE_URL)
+    result["available_qualities"] = [q for q in (480, 720, 1080) if ep.get(f"hls_{q}")]
+    return result

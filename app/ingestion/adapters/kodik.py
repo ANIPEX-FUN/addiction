@@ -116,6 +116,7 @@ def normalize(payload, detail=False):
         data = first.get("material_data") or {}
         title = first["title"]
         fields = dict(
+            info=kodik_info(data),
             title_ru=title,
             title_en=first.get("title_orig"),
             year=clean_int(first.get("year")),
@@ -163,3 +164,13 @@ def normalize(payload, detail=False):
             bundle.episodes = [NormalizedEpisode(n, season=s, is_released=True) for s, n in sorted(episodes)]
         bundles.append(bundle)
     return bundles
+
+
+def kodik_info(data):
+    countries = data.get("countries") or []
+    return {
+        "country": countries[0] if countries else None,
+        "kodik_aired": clean_int(data.get("episodes_aired")),
+        "score_kinopoisk": data.get("kinopoisk_rating"),
+        "kodik_screenshots": data.get("screenshots"),
+    }

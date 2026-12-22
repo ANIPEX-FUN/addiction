@@ -52,6 +52,7 @@ from app.ingestion.mirror import (
     upsert_updates,
     write_raw_snapshots,
 )
+from app.ingestion.sections import sync_section
 from app.workers.registry import WorkerContext, register
 
 logger = logging.getLogger("addiction.handlers")
@@ -670,6 +671,7 @@ DEFAULT_HANDLERS: dict[str, dict[str, Callable[[WorkerContext, Job], Awaitable[N
         "backfill": handle_aniliberty_backfill,
     },
     "shikimori": {
+        "sync_section": sync_section,
         "sync_anime": handle_shikimori_sync_anime,
         "sync_catalog": handle_shikimori_sync_catalog,
         "sync_schedule": handle_shikimori_sync_schedule,

@@ -42,9 +42,7 @@ class Base(DeclarativeBase):
 
 
 class TimestampMixin:
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), nullable=False, server_default=func.now()
-    )
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now()
     )
@@ -67,6 +65,7 @@ class Anime(TimestampMixin, Base):
     title_jp: Mapped[str | None] = mapped_column(Text, nullable=True)
     kind: Mapped[str | None] = mapped_column(String(32), nullable=True)
     status: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    info: Mapped[dict] = mapped_column(JSONB, default=dict, server_default=text("'{}'::jsonb"))
     released_on: Mapped[date | None] = mapped_column(Date, nullable=True)
     year: Mapped[int | None] = mapped_column(Integer, nullable=True)
     season: Mapped[str | None] = mapped_column(String(16), nullable=True)
@@ -92,9 +91,7 @@ class AnimeExternalId(TimestampMixin, Base):
     )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
-    anime_id: Mapped[int] = mapped_column(
-        BigInteger, ForeignKey("anime.id", ondelete="CASCADE"), nullable=False
-    )
+    anime_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("anime.id", ondelete="CASCADE"), nullable=False)
     source: Mapped[str] = mapped_column(String(32), nullable=False)
     external_id: Mapped[str] = mapped_column(String(512), nullable=False)
     id_type: Mapped[str] = mapped_column(String(32), nullable=False, server_default="source", default="source")
@@ -115,9 +112,7 @@ class AnimeTitle(TimestampMixin, Base):
     )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
-    anime_id: Mapped[int] = mapped_column(
-        BigInteger, ForeignKey("anime.id", ondelete="CASCADE"), nullable=False
-    )
+    anime_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("anime.id", ondelete="CASCADE"), nullable=False)
     title: Mapped[str] = mapped_column(Text, nullable=False)
     lang: Mapped[str] = mapped_column(String(8), nullable=False, server_default="ru", default="ru")
     kind: Mapped[str] = mapped_column(String(16), nullable=False, server_default="main", default="main")
@@ -125,18 +120,15 @@ class AnimeTitle(TimestampMixin, Base):
 
 class Episode(TimestampMixin, Base):
     __tablename__ = "episodes"
-    __table_args__ = (
-        UniqueConstraint("anime_id", "season", "number", name="uq_episodes_anime_season_number"),
-    )
+    __table_args__ = (UniqueConstraint("anime_id", "season", "number", name="uq_episodes_anime_season_number"),)
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
-    anime_id: Mapped[int] = mapped_column(
-        BigInteger, ForeignKey("anime.id", ondelete="CASCADE"), nullable=False
-    )
+    anime_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("anime.id", ondelete="CASCADE"), nullable=False)
     season: Mapped[int] = mapped_column(Integer, nullable=False, server_default="1", default=1)
     number: Mapped[int] = mapped_column(Integer, nullable=False)
     title: Mapped[str | None] = mapped_column(Text, nullable=True)
     air_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    info: Mapped[dict] = mapped_column(JSONB, default=dict, server_default=text("'{}'::jsonb"))
     is_released: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false", default=False)
 
 
@@ -148,9 +140,7 @@ class Translation(TimestampMixin, Base):
     )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
-    anime_id: Mapped[int] = mapped_column(
-        BigInteger, ForeignKey("anime.id", ondelete="CASCADE"), nullable=False
-    )
+    anime_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("anime.id", ondelete="CASCADE"), nullable=False)
     source: Mapped[str] = mapped_column(String(32), nullable=False)
     translation_id: Mapped[str] = mapped_column(String(128), nullable=False)
     name: Mapped[str | None] = mapped_column(Text, nullable=True)
@@ -171,9 +161,7 @@ class VideoSource(TimestampMixin, Base):
     )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
-    anime_id: Mapped[int] = mapped_column(
-        BigInteger, ForeignKey("anime.id", ondelete="CASCADE"), nullable=False
-    )
+    anime_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("anime.id", ondelete="CASCADE"), nullable=False)
     episode_id: Mapped[int | None] = mapped_column(
         BigInteger, ForeignKey("episodes.id", ondelete="CASCADE"), nullable=True
     )
@@ -208,9 +196,7 @@ class RawSnapshot(Base):
     payload: Mapped[object] = mapped_column(JSONB, nullable=False)
     payload_bytes: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0", default=0)
     content_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
-    fetched_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), nullable=False, server_default=func.now()
-    )
+    fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
     expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
@@ -252,7 +238,7 @@ class Job(TimestampMixin, Base):
     )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
-    traceparent: Mapped[str|None]=mapped_column(String(55),nullable=True)
+    traceparent: Mapped[str | None] = mapped_column(String(55), nullable=True)
     job_key: Mapped[str] = mapped_column(String(200), nullable=False)
     source: Mapped[str] = mapped_column(String(32), nullable=False)
     kind: Mapped[str] = mapped_column(String(64), nullable=False)
@@ -261,9 +247,7 @@ class Job(TimestampMixin, Base):
     state: Mapped[str] = mapped_column(String(16), nullable=False, server_default="queued", default="queued")
     attempts: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0", default=0)
     max_attempts: Mapped[int] = mapped_column(Integer, nullable=False, server_default="5", default=5)
-    not_before: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), nullable=False, server_default=func.now()
-    )
+    not_before: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
     locked_by: Mapped[str | None] = mapped_column(String(128), nullable=True)
     locked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     last_error: Mapped[str | None] = mapped_column(Text, nullable=True)
@@ -272,17 +256,13 @@ class Job(TimestampMixin, Base):
 class ScheduleEntry(TimestampMixin, Base):
     __tablename__ = "schedule_entries"
     __table_args__ = (
-        UniqueConstraint(
-            "source", "external_id", "air_at", "episode_number", name="uq_schedule_entries_identity"
-        ),
+        UniqueConstraint("source", "external_id", "air_at", "episode_number", name="uq_schedule_entries_identity"),
         Index("ix_schedule_entries_air_at", "air_at"),
         Index("ix_schedule_entries_anime_id", "anime_id"),
     )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
-    anime_id: Mapped[int | None] = mapped_column(
-        BigInteger, ForeignKey("anime.id", ondelete="SET NULL"), nullable=True
-    )
+    anime_id: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("anime.id", ondelete="SET NULL"), nullable=True)
     source: Mapped[str] = mapped_column(String(32), nullable=False)
     external_id: Mapped[str] = mapped_column(String(512), nullable=False)
     title: Mapped[str | None] = mapped_column(Text, nullable=True)
@@ -299,18 +279,14 @@ class UpdateEntry(Base):
     )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
-    anime_id: Mapped[int | None] = mapped_column(
-        BigInteger, ForeignKey("anime.id", ondelete="SET NULL"), nullable=True
-    )
+    anime_id: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("anime.id", ondelete="SET NULL"), nullable=True)
     source: Mapped[str] = mapped_column(String(32), nullable=False)
     external_id: Mapped[str] = mapped_column(String(512), nullable=False)
     kind: Mapped[str] = mapped_column(String(32), nullable=False)
     title: Mapped[str | None] = mapped_column(Text, nullable=True)
     url: Mapped[str | None] = mapped_column(Text, nullable=True)
     published_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), nullable=False, server_default=func.now()
-    )
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
 
 
 class SourceState(Base):
@@ -318,9 +294,7 @@ class SourceState(Base):
 
     source: Mapped[str] = mapped_column(String(32), primary_key=True)
     enabled: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="true", default=True)
-    rate_limit_rps: Mapped[float] = mapped_column(
-        Numeric(6, 2), nullable=False, server_default="1.0", default=1.0
-    )
+    rate_limit_rps: Mapped[float] = mapped_column(Numeric(6, 2), nullable=False, server_default="1.0", default=1.0)
     burst: Mapped[int] = mapped_column(Integer, nullable=False, server_default="1", default=1)
     concurrency: Mapped[int] = mapped_column(Integer, nullable=False, server_default="1", default=1)
     circuit_open_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
@@ -331,3 +305,11 @@ class SourceState(Base):
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now()
     )
+
+
+class AnimeSection(Base):
+    __tablename__ = "anime_sections"
+    anime_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("anime.id", ondelete="CASCADE"), primary_key=True)
+    section: Mapped[str] = mapped_column(String(32), primary_key=True)
+    data: Mapped[dict] = mapped_column(JSONB)
+    fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

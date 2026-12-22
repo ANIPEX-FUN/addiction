@@ -22,7 +22,7 @@ from app.core.errors import AppError
 from app.core.redis import Cache
 from app.domain.refresh import REMOTE_SEARCH_SOURCES, pick_source
 from app.domain.repositories import search_anime
-from app.domain.serializers import anime_list_item
+from app.domain.serializers import list_items
 
 router = APIRouter(prefix="/search", tags=["Search"], dependencies=[Depends(verify_api_key)])
 
@@ -105,7 +105,7 @@ async def search(
         meta = local_meta(job_id=job_id, refresh_queued=refresh_queued)
         payload = payload_with_meta(
             {
-                "items": [anime_list_item(anime) for anime in items],
+                "items": await list_items(session, items),
                 "total": total,
                 "limit": limit,
                 "offset": offset,

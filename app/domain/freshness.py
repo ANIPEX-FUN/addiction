@@ -29,9 +29,9 @@ class FreshnessSnapshot:
     fetched_at: datetime
     fresh_until: datetime
     stale_until: datetime | None
-    due_sources: tuple[str, ...] = ()
     sources: tuple[str, ...] = ()
     last_error: str | None = None
+    due_sources: tuple[str, ...] = ()
 
 
 def combine_freshness(rows: Iterable[DataFreshness]) -> FreshnessSnapshot | None:

@@ -116,6 +116,7 @@ async def try_enqueue_refresh(
     payload: dict[str, Any] | None = None,
     priority: int | None = None,
     max_queue_depth: int | None = None,
+    max_attempts: int = 5,
 ) -> int | None:
     """Фоновая постановка задачи, которая не должна ломать успешный ответ.
 
@@ -136,7 +137,7 @@ async def try_enqueue_refresh(
                 if full is not None:
                     ADMISSION_TOTAL.labels("queue_shed").inc()
                     return None
-            ref = await enqueue(session, kind, source, payload or {}, priority=priority)
+            ref = await enqueue(session, kind, source, payload or {}, priority=priority, max_attempts=max_attempts)
         await session.commit()
     except SQLAlchemyError as exc:
         logger.warning(
