@@ -69,3 +69,17 @@ def from_anilist(m):
             )
         ]
     characters = []
+    for edge in (m.get("characters") or {}).get("edges", []):
+        node = edge["node"]
+        characters.append(
+            dict(
+                anilist_id=node["id"],
+                name=node["name"]["full"],
+                role=edge.get("role"),
+                image_url=(node.get("image") or {}).get("large"),
+                seiyuu=[
+                    dict(id=v["id"], name=v["name"]["full"], image_url=(v.get("image") or {}).get("large"))
+                    for v in edge.get("voiceActors") or []
+                ],
+            )
+        )
