@@ -160,3 +160,5 @@ async def merge_result(session, bundle):
             return
         anchor = refs[0]
         item.external_ids.append(NormalizedExternalId(anchor.source, anchor.external_id, anchor.id_type))
+        anime = await session.get(Anime, anime_id)
+        item.fields = {k: v for k, v in fields.items() if not getattr(anime, k)}
