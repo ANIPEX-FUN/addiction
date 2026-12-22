@@ -243,3 +243,6 @@ async def save_profile(session, anime_id, source, data, refs=None, fetched_at=No
             )
             await session.execute(stmt.on_conflict_do_nothing())
     data = compact(data)
+    if previous:
+        previous.data = {**previous.data, **data}
+        previous.fetched_at = now
