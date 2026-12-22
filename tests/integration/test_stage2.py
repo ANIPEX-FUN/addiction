@@ -10,7 +10,18 @@ from sqlalchemy import func, select, update
 
 from app.core.metrics import REGISTRY
 from app.domain.freshness import utcnow
-from app.domain.models import Job, RawSnapshot, ScheduleEntry, SourceState, Translation, UpdateEntry, VideoSource
+from app.domain.models import (
+    Anime,
+    AnimeExternalId,
+    Episode,
+    Job,
+    RawSnapshot,
+    ScheduleEntry,
+    SourceState,
+    Translation,
+    UpdateEntry,
+    VideoSource,
+)
 from app.ingestion.adapters.kodik import TokenRejected
 from app.ingestion.contracts import UpstreamError
 from app.ingestion.resilience import reset_runtimes
@@ -85,9 +96,15 @@ async def test_kodik_credentials_and_links(app, invoke, client):
         update={"kodik_token": token, "secret_key": Fernet.generate_key().decode()}
     )
 
+    pages = []
+
     def respond(req):
         assert token not in str(req.url) and parse_qs(req.content.decode())["token"] == [token]
         data = json.loads(fixture("kodik.json"))
+        form = parse_qs(req.content.decode())
+        if "with_episodes" in form:
+            pages.append(form.get("next", [None])[0])
+            data["results"] = data["results"][1:] if "next" in form else data["results"][:1]
         data["next_page"] = "https://kodik-api.com/list?token=" + token.replace("+", "%2B") + "&next=abc"
         data["results"][0]["material_data"]["next_episode_at"] = (utcnow() + timedelta(hours=2)).isoformat()
         return httpx.Response(200, json=data)
@@ -103,6 +120,7 @@ async def test_kodik_credentials_and_links(app, invoke, client):
     ):
         await invoke("kodik", kind, respond, settings, external_id="52991", query="frieren", number=1)
     async with app.state.session_factory() as session:
+        assert pages == [None, "abc", None, "abc"]
         state = await session.get(SourceState, "kodik")
         assert state.token_checked_at and token not in state.token
         assert Fernet(settings.secret_key.encode()).decrypt(state.token.encode()).decode() == token
@@ -201,3 +219,126 @@ async def test_search_sheds_background_work(make_client):
     assert (await client.get("/api/v2/search?q=abc")).json()["meta"]["job_id"]
     second = await client.get("/api/v2/search?q=def")
     assert second.status_code == 200 and not second.json()["meta"]["job_id"]
+
+
+async def test_linked_players_and_partial_failure(app, client, invoke):
+    slug = "example-3261"
+
+    def respond(req):
+        if "releases" in req.url.path:
+            return httpx.Response(404)
+        if req.url.path.startswith("/anime/"):
+            page = b'<script type="application/ld+json">{"@type":"TVSeries","name":"Example","alternateName":"Example Season 2","datePublished":"2025-01-01"}</script>'
+            return httpx.Response(200, content=page)
+        data = json.loads(fixture("agp.json" if req.url.path == "/player/3261" else "agv.json"))
+        data["data"]["content"] = data["data"]["content"].replace("kodik", "aniboom", 1)
+        return httpx.Response(200, json=data)
+
+    await invoke("animego", "sync_anime", respond, external_id=slug)
+    async with app.state.session_factory.begin() as session:
+        ag = await session.get(Anime, 1)
+        session.add(Anime(id=2, title_en="Example 2", year=ag.year))
+        await session.flush()
+        session.add(AnimeExternalId(anime_id=2, source="aniliberty", external_id="123"))
+        ep = Episode(anime_id=2, season=2, number=2)
+        session.add(ep)
+        await session.flush()
+        session.add(
+            VideoSource(
+                anime_id=2,
+                episode_id=ep.id,
+                source="kodik",
+                kind="embed",
+                state="ready",
+                stream_key="test",
+                url="https://example.invalid/video",
+            )
+        )
+    await invoke("links", "resolve_stream", respond, anime_id=2, season=2, number=2)
+    url = "/api/v2/anime/2/episodes/2/streams?season=2"
+    for path in (url, "/api/v2/anime/1/episodes/2/streams"):
+        response = await client.get(path)
+        assert response.status_code == 200
+        items = response.json()["items"]
+        assert {item["source"] for item in items} == {"kodik", "animego"}
+        assert {item["provider"] for item in items} == {"kodik", "aniboom"}
+    translation = next(item["translation"]["id"] for item in items if item["source"] == "animego")
+    players = await client.get("/api/v2/anime/2/episodes/2/players?season=2")
+    assert players.status_code == 200
+    aniboom = next(item["translation"] for item in items if item["provider"] == "aniboom")
+    kodik = next(item["translation"] for item in items if item["provider"] == "kodik" and item["translation"])
+    assert [
+        {"provider": p["provider"], "translations": [{k: t[k] for k in ("id", "name")} for t in p["translations"]]}
+        for p in players.json()["items"]
+    ] == [
+        {"provider": "aniboom", "translations": [{"id": aniboom["id"], "name": aniboom["name"]}]},
+        {"provider": "kodik", "translations": [{"id": kodik["id"], "name": "AniDUB"}]},
+    ]
+    filtered = await client.get(url + "&provider=AniBoom")
+    assert filtered.status_code == 200
+    assert filtered.json()["items"] == [item for item in items if item["provider"] == "aniboom"]
+    selected = await client.get(url + f"&source=animego&provider=kodik&translation_id={kodik['id']}")
+    assert selected.status_code == 200
+    assert [(item["provider"], item["translation"]["id"]) for item in selected.json()["items"]] == [
+        ("kodik", kodik["id"])
+    ]
+    mismatch = await client.get(url + f"&provider=kodik&translation_id={aniboom['id']}")
+    assert mismatch.status_code == 202
+    await invoke("links", "resolve_stream", respond, anime_id=2, number=2, season=2, translation_id=translation)
+    assert len((await client.get(url + f"&translation_id={translation}")).json()["items"]) == 1
+    async with app.state.session_factory.begin() as session:
+        session.add(Anime(id=3, title_en="Example 2", year=ag.year))
+    assert [item["source"] for item in (await client.get(url)).json()["items"]] == ["kodik"]
+    players = await client.get("/api/v2/anime/2/episodes/2/players?season=2")
+    assert players.json()["items"] == [{"provider": "kodik", "translations": []}]
+
+
+async def test_selected_kodik_partner_stream(app, client, seeded, invoke):
+    settings = app.state.settings.model_copy(
+        update={"playback_resolver_url": "https://partner.invalid/resolve", "playback_resolver_token": "private"}
+    )
+    anime_id = seeded["anime1"]
+    tid = seeded["translation1"]
+    request = {"anime_id": anime_id, "episode_number": 3, "translation_id": tid, "provider": "Kodik", "quality": 720}
+    pending = await client.post("/api/v2/streams/resolve", json=request)
+    assert pending.status_code == 202 and pending.headers["Retry-After"]
+    job = (await client.get(pending.headers["Location"])).json()["item"]
+    assert job["payload"]["provider"] == "kodik"
+
+    def respond(req):
+        assert req.url.host == "partner.invalid" and req.headers["authorization"] == "Bearer private"
+        (item,) = json.loads(req.content)["items"]
+        assert item["number"] == 3 and item["translation_id"] == tid and item["quality"] == 720
+        assert item["external_translation_id"] == "tr-1"
+        return httpx.Response(
+            200,
+            json={
+                "items": [
+                    {
+                        "id": item["id"],
+                        "streams": [
+                            {"quality": 720, "kind": "hls", "url": "https://cdn.invalid/3.m3u8"},
+                            {"quality": 480, "kind": "mp4", "url": "https://cdn.invalid/3.mp4"},
+                        ],
+                    }
+                ]
+            },
+        )
+
+    await invoke("links", "resolve_stream", respond, settings, **job["payload"])
+    base = f"/api/v2/anime/{anime_id}/episodes/3"
+    response = await client.get(f"{base}/streams?provider=kodik&translation_id={tid}")
+    assert "private" not in response.text
+    items = response.json()["items"]
+    assert sorted(x["kind"] for x in items) == ["embed", "hls"]
+    assert next(x for x in items if x["kind"] == "hls")["expires_at"]
+    assert (await client.get(base + "/players")).json()["items"][0]["translations"][0]["qualities"] == [720]
+
+    def revoke(req):
+        (item,) = json.loads(req.content)["items"]
+        return httpx.Response(200, json={"items": [{"id": item["id"], "streams": []}]})
+
+    await invoke("links", "resolve_stream", revoke, settings, **job["payload"])
+    fallback = (await client.get(f"{base}/streams?provider=kodik&translation_id={tid}")).json()
+    assert fallback["embed_only"] is True
+    assert [item["kind"] for item in fallback["items"]] == ["embed"]

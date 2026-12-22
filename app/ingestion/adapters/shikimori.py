@@ -32,7 +32,6 @@ from app.ingestion.mirror import (
     NormalizedScheduleEntry,
     NormalizedTitle,
     NormalizedUpdate,
-    score_decimal,
 )
 from app.ingestion.resilience import ResilientClient
 
@@ -128,7 +127,6 @@ def _common_fields(item: dict[str, Any]) -> dict[str, Any]:
         "season": season,
         "episodes_total": (clean_int(item.get("episodes")) or None),
         "episode_duration": (clean_int(item.get("duration")) or None),
-        "score": score_decimal(item.get("score")),
     }
     poster = None
     if isinstance(image, dict):

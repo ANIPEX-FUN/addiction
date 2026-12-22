@@ -61,6 +61,7 @@ class AnimeListItem(BaseModel):
     next_episode_at: datetime | None = None
     backdrop_url: str | None = None
     poster_original_url: str | None = None
+    votes_by_source: dict[str, int] = Field(default_factory=dict)
     scores_by_source: dict[str, float] = Field(default_factory=dict)
     episodes_total: int | None = None
     score: float | None = None
@@ -141,6 +142,7 @@ class StreamTranslation(BaseModel):
 
 
 class StreamOut(BaseModel):
+    provider: str
     id: int
     source: str
     kind: str
@@ -154,15 +156,37 @@ class StreamOut(BaseModel):
 
 
 class StreamsResponse(BaseModel):
+    embed_only: bool
     items: list[StreamOut]
     meta: Meta
 
 
+class PlayerTranslation(BaseModel):
+    source: str
+    type: str | None
+    modes: list[str]
+    qualities: list[int]
+    embed_only: bool
+    id: int
+    name: str | None
+
+
+class EpisodePlayer(BaseModel):
+    provider: str
+    translations: list[PlayerTranslation]
+
+
+class PlayersResponse(BaseModel):
+    items: list[EpisodePlayer]
+    meta: Meta
+
+
 class ResolveStreamRequest(BaseModel):
+    provider: str | None = Field(default=None, max_length=40, pattern=r"\S")
     anime_id: int = Field(gt=0)
     episode_number: int = Field(ge=0)
     season: int = Field(default=1, ge=0)
-    translation_id: int | None = Field(default=None, gt=0)
+    translation_id: int | None = Field(default=None, gt=0, description="Internal translation.id from players")
     source: str | None = Field(default=None, max_length=32)
     quality: int | None = Field(default=None, ge=0, le=4320)
 
@@ -173,8 +197,12 @@ class ResolveStreamResponse(BaseModel):
     meta: Meta
 
 
+class AnimePreview(AnimeListItem):
+    short_description: str | None = Field(max_length=200)
+
+
 class SearchResponse(BaseModel):
-    items: list[AnimeListItem]
+    items: list[AnimePreview]
     total: int
     limit: int
     offset: int
@@ -182,7 +210,7 @@ class SearchResponse(BaseModel):
 
 
 class CatalogResponse(BaseModel):
-    items: list[AnimeListItem]
+    items: list[AnimePreview]
     total: int
     page: int
     limit: int
@@ -190,6 +218,7 @@ class CatalogResponse(BaseModel):
 
 
 class CatalogFiltersResponse(BaseModel):
+    genre_tree: dict[str,dict[str,list[str]]]
     genres: list[str]
     studios: list[str]
     kinds: list[str]

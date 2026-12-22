@@ -162,10 +162,17 @@ def endpoint(name):
                     payload={"anime_id": anime_id, "external_id": ids["shikimori"]},
                 )
             if name == "statistics":
-                scores = anime_list_item(anime)["scores_by_source"]
+                item = anime_list_item(anime)
                 job_id = await request_mal_score(session, anime_id) if "mal" in ids else None
                 return dict(
-                    items=[dict(score_stats=info.get(field, []), scores_by_source=scores)],
+                    items=[
+                        dict(
+                            score_stats=info.get(field, []),
+                            score=item["score"],
+                            scores_by_source=item["scores_by_source"],
+                            votes_by_source=item["votes_by_source"],
+                        )
+                    ],
                     meta=local_meta(job_id=job_id, refresh_queued=job_id is not None),
                 )
             return dict(items=anime_detail(anime, [], [])[field], meta=local_meta())

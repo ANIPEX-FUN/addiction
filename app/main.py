@@ -14,7 +14,7 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from app import __version__
 from app.api.hot import HotMetadata
-from app.api.routes import admin, anime, anipex, catalog, jobs, schedule, search, sources, streams, system
+from app.api.routes import admin, alloha, anime, anipex, catalog, jobs, schedule, search, sources, streams, system
 from app.core.admission import Admission, Quota
 from app.core.config import Settings, get_settings
 from app.core.db import check_db, dispose_db, init_db
@@ -195,6 +195,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(search.router, prefix="/api/v2")
     app.include_router(anipex.router, prefix="/api/v2")
     app.include_router(anime.router, prefix="/api/v2")
+    app.include_router(alloha.router, prefix="/api/v2")
     app.include_router(streams.router, prefix="/api/v2")
     app.include_router(schedule.router, prefix="/api/v2")
     app.include_router(catalog.router, prefix="/api/v2")

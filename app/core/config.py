@@ -77,6 +77,13 @@ class Settings(BaseSettings):
     scheduler_max_queue_depth: int = Field(default=500, ge=1, le=1_000_000)
 
     proxy: str = ""
+    tmdb_token: str = Field(default="", repr=False)
+    anilib_token: str = Field(default="", repr=False)
+    alloha_token: str = Field(default="", repr=False)
+    aniboom_allowed_origin: str = ""
+    playback_resolver_url: str = ""
+    playback_resolver_token: str = Field(default="", repr=False)
+    extra_players: bool = False
     kodik_token: str = Field(default="", repr=False)
     kodik_token_file: str = ""
     rate_limit_rps: float = Field(default=120, ge=0)

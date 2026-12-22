@@ -19,7 +19,7 @@ from app.ingestion.mirror import (
     NormalizedUpdate,
 )
 from app.ingestion.resilience import ResilientClient
-from app.ingestion.streams import Stream
+from app.ingestion.streams import episode_media
 
 BASE = "https://animego.me"
 PATH = re.compile(r"/anime/([a-z0-9-]+-\d+)(?:#.*)?$")
@@ -134,19 +134,16 @@ def detail(payload):
     number = payload["number"]
     for x in fragment(payload["videos"]).select("[data-player]"):
         tid = x.get("data-translation-id") or x.get("data-ptranslation")
-        provider = x.get("data-provider-slug", "")
+        provider = (
+            (x.get("data-provider-slug") or x.get("data-provider-title") or x.get("data-provider") or "")
+            .strip()
+            .lower()
+        )
         if tid:
             translations[tid] = NormalizedTranslation(tid, x.get("data-translation-title") or tid, player="animego")
         url = x["data-player"]
-        kind = next(
-            (
-                k
-                for ext, k in ((".m3u8", "hls"), (".mpd", "dash"), (".mp4", "mp4"))
-                if url.partition("?")[0].endswith(ext)
-            ),
-            "embed",
-        )
-        bundle.streams.append(Stream(number, url, tid, kind=kind, provider=provider))
+        record = {kind: x.get(f"data-{kind}") for kind in ("hls", "mp4", "dash")}
+        bundle.streams.extend(episode_media(number, 1, tid, record, provider, url))
     bundle.translations = list(translations.values())
     bundle.replace_translations = False
     return bundle
@@ -183,7 +180,7 @@ class AnimeGoAdapter(ResilientClient):
         selected = doc.select_one("[data-episode].active") or doc.select_one("[data-episode]")
         current = int(selected["data-episode-number"]) if selected else 1
         videos = player
-        if number is not None and number != current:
+        if number is not None and (number != current or (selected and not doc.select_one("[data-player]"))):
             target = doc.select_one(f'[data-episode-number="{int(number)}"]')
             if not target or not target.get("data-episode", "").isdigit():
                 raise InvalidPayloadError("episode missing")

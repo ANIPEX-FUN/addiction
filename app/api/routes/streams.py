@@ -7,9 +7,15 @@ from fastapi import APIRouter, Depends, Path, Query, Request
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.deps import get_cache, verify_api_key
+from app.api.deps import verify_api_key
 from app.api.responses import api_response, payload_with_meta, route_label
-from app.api.schemas.common import ResolveStreamRequest, ResolveStreamResponse, StreamsResponse
+from app.api.schemas.common import (
+    PendingResponse,
+    PlayersResponse,
+    ResolveStreamRequest,
+    ResolveStreamResponse,
+    StreamsResponse,
+)
 from app.api.services.freshness import (
     enqueue_refresh,
     local_meta,
@@ -19,10 +25,10 @@ from app.api.services.freshness import (
 from app.core.db import get_session
 from app.core.errors import AppError
 from app.core.metrics import PENDING_RESPONSES_TOTAL
-from app.core.redis import Cache
 from app.domain.freshness import utcnow
-from app.domain.models import Anime, Job
-from app.domain.repositories import get_episode, get_streams
+from app.domain.models import Anime, Episode, Job
+from app.domain.playback import playback_ids, playback_seasons
+from app.domain.repositories import get_streams
 from app.domain.serializers import stream_out
 from app.workers.queue import job_key_for
 
@@ -31,17 +37,67 @@ router = APIRouter(tags=["Streams"], dependencies=[Depends(verify_api_key)])
 DIRECT_KINDS = ("hls", "mp4", "dash")
 
 
+def _player_items(rows, provider: str | None = None):
+    items = [stream_out(video, translation) for video, translation in rows]
+    if provider is not None:
+        selected = provider.strip().casefold()
+        items = [item for item in items if item["provider"].strip().casefold() == selected]
+    # AnimeGO embeds the same Kodik episode with its own query parameters.
+    # Filter only cross-source copies after applying the requested filters.
+    def identity(item):
+        tr = item["translation"] or {}
+        return (item["url"].partition("?")[0], tr.get("name"), tr.get("type"))
+
+    native = {identity(item) for item in items if item["source"] == "kodik" and item["kind"] == "embed"}
+    return [
+        item
+        for item in items
+        if not (
+            item["source"] == "animego"
+            and item["provider"] == "kodik"
+            and item["kind"] == "embed"
+            and identity(item) in native
+        )
+    ]
+
+
+def _group_players(items):
+    players = {}
+    for item in items:
+        translations = players.setdefault(item["provider"], {})
+        tr = item["translation"]
+        if tr is not None:
+            entry = translations.setdefault(
+                tr["id"],
+                {**{k: tr[k] for k in ("id", "name", "type", "source")}, "modes": [], "qualities": []},
+            )
+            entry["modes"] = sorted(set(entry["modes"]) | {item["kind"]})
+            if item["quality"]:
+                entry["qualities"] = sorted(set(entry["qualities"]) | {item["quality"]}, reverse=True)
+            entry["embed_only"] = entry["modes"] == ["embed"]
+    return [
+        {
+            "provider": provider,
+            "translations": sorted(translations.values(), key=lambda tr: ((tr["name"] or "").casefold(), tr["id"])),
+        }
+        for provider, translations in sorted(players.items())
+    ]
+
+
 def _resolve_payload(
     *,
     anime_id: int,
     season: int,
     number: int,
+    provider: str | None = None,
     episode_id: int | None = None,
     translation_id: int | None = None,
     source: str | None = None,
     quality: int | None = None,
 ) -> dict[str, Any]:
     payload: dict[str, Any] = {"anime_id": anime_id, "season": season, "number": number}
+    if provider:
+        payload["provider"] = provider.strip().casefold()
     if episode_id is not None:
         payload["episode_id"] = episode_id
     if translation_id is not None:
@@ -54,6 +110,22 @@ def _resolve_payload(
 
 
 @router.get(
+    "/anime/{anime_id}/episodes/{number}/players",
+    response_model=PlayersResponse,
+    responses={202: {"model": PendingResponse}},
+    summary="Плееры серии с доступными озвучками и субтитрами",
+)
+async def episode_players(
+    request: Request,
+    anime_id: int = Path(..., gt=0),
+    number: int = Path(..., ge=0),
+    season: int = Query(1, ge=0),
+    session: AsyncSession = Depends(get_session),
+) -> Any:
+    return await _episode_response(request, session, anime_id, number, season, group_players=True)
+
+
+@router.get(
     "/anime/{anime_id}/episodes/{number}/streams",
     response_model=StreamsResponse,
     summary="Потоки эпизода: embed и прямые ссылки с TTL",
@@ -63,13 +135,38 @@ async def episode_streams(
     anime_id: int = Path(..., gt=0),
     number: int = Path(..., ge=0),
     season: int = Query(1, ge=0),
-    translation_id: int | None = Query(None, gt=0),
+    translation_id: int | None = Query(None, gt=0, description="Internal translation.id from players"),
     source: str | None = Query(None, max_length=32),
+    provider: str | None = Query(None, max_length=40, pattern=r"\S", description="Плеер из items[].provider в /players"),
     quality: int | None = Query(None, ge=0, le=4320),
     session: AsyncSession = Depends(get_session),
-    cache: Cache = Depends(get_cache),
 ) -> Any:
-    _ = cache  # streams не кэшируются в Redis: у прямых ссылок свой TTL
+    return await _episode_response(
+        request,
+        session,
+        anime_id,
+        number,
+        season,
+        translation_id=translation_id,
+        source=source,
+        provider=provider,
+        quality=quality,
+    )
+
+
+async def _episode_response(
+    request: Request,
+    session: AsyncSession,
+    anime_id: int,
+    number: int,
+    season: int,
+    *,
+    group_players: bool = False,
+    provider: str | None = None,
+    translation_id: int | None = None,
+    source: str | None = None,
+    quality: int | None = None,
+) -> Any:
     anime = await session.get(Anime, anime_id)
     if anime is None:
         return await pending_response(
@@ -81,17 +178,25 @@ async def episode_streams(
         )
 
     source_norm = source.strip().lower() if source else None
-    episode = await get_episode(session, anime_id, season, number)
+    ids = await playback_ids(session, anime)
+    seasons = await playback_seasons(session, ids, season)
+    episodes = list(
+        await session.scalars(
+            select(Episode).where(Episode.anime_id.in_(ids), Episode.number == number, Episode.season.in_(seasons))
+        )
+    )
+    episode = next((e for e in episodes if e.anime_id == anime_id and e.season == season), None)
     base_payload = _resolve_payload(
         anime_id=anime_id,
         season=season,
         number=number,
+        provider=provider,
         episode_id=episode.id if episode is not None else None,
         translation_id=translation_id,
         source=source_norm,
         quality=quality,
     )
-    if episode is None:
+    if not episodes:
         return await pending_response(
             request,
             session,
@@ -102,13 +207,14 @@ async def episode_streams(
 
     rows = await get_streams(
         session,
-        anime_id=anime_id,
-        episode_id=episode.id,
+        anime_ids=ids,
+        episode_ids=[e.id for e in episodes],
         translation_id=translation_id,
         source=source_norm,
         quality=quality,
     )
-    if not rows:
+    items = _player_items(rows, provider)
+    if not items:
         return await pending_response(
             request,
             session,
@@ -117,13 +223,13 @@ async def episode_streams(
             payload=base_payload,
         )
 
-    items = [stream_out(video, translation) for video, translation in rows]
-    sources = sorted({video.source for video, _ in rows})
-    has_direct = any(video.kind in DIRECT_KINDS for video, _ in rows)
+    sources = sorted({item["source"] for item in items})
+    has_direct = any(item["kind"] in DIRECT_KINDS for item in items)
 
     job_id: int | None = None
     refresh_queued = False
-    if not has_direct and not await session.scalar(
+    unfiltered = not source_norm and provider is None and translation_id is None
+    if (not has_direct or unfiltered) and not await session.scalar(
         select(Job.id)
         .where(
             Job.job_key == job_key_for("resolve_stream", "links", base_payload),
@@ -132,12 +238,12 @@ async def episode_streams(
         )
         .limit(1)
     ):
-        # embed-ссылки уже можно показывать; прямые потоки резолвим в фоне.
         job_id = await try_enqueue_refresh(session, kind="resolve_stream", source="links", payload=base_payload)
         refresh_queued = job_id is not None
 
     meta = local_meta(sources=sources, job_id=job_id, refresh_queued=refresh_queued)
-    payload = payload_with_meta({"items": items}, meta)
+    data = {"items": _group_players(items)} if group_players else {"items": items, "embed_only": not has_direct}
+    payload = payload_with_meta(data, meta)
     return api_response(request, payload, meta=meta, headers={"Cache-Control": "no-store"})
 
 
@@ -165,6 +271,7 @@ async def resolve_streams(
         number=body.episode_number,
         translation_id=body.translation_id,
         source=source_norm,
+        provider=body.provider,
         quality=body.quality,
     )
     job_id = await enqueue_refresh(session, kind="resolve_stream", source="links", payload=payload_job)

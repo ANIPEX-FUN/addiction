@@ -26,6 +26,7 @@ from app.core.redis import Cache
 from app.domain.adaptive import ARCHIVE, DAILY, interval
 from app.domain.freshness import assess_freshness, get_freshness, utcnow
 from app.domain.models import Anime, AnimeSection
+from app.domain.playback import playback_ids, playback_seasons
 from app.domain.refresh import supports, sync_anime_request
 from app.domain.repositories import (
     get_anime,
@@ -212,9 +213,11 @@ async def anime_episodes(
         )
 
     snapshot = await _detail_snapshot(session, cache, anime, "episodes")
-    episodes = await get_episodes(session, anime_id, season=season)
+    ids = await playback_ids(session, anime)
+    seasons = await playback_seasons(session, ids, 1)
+    episodes = await get_episodes(session, ids, season=season)
     state = assess_freshness(snapshot, has_data=bool(episodes) or snapshot is not None)
-    cache_key = f"episodes:{anime_id}:{season if season is not None else 'all'}"
+    cache_key = f"episodes:{ids}:{season if season is not None else 'all'}"
 
     if state in ("fresh", "stale"):
         cached = await cache.get_json(cache_key)
@@ -246,7 +249,7 @@ async def anime_episodes(
         refresh_queued = job_id is not None
 
     meta = make_meta(state, snapshot, job_id=job_id, refresh_queued=refresh_queued)
-    payload = payload_with_meta({"items": await episode_items(session, anime, episodes)}, meta)
+    payload = payload_with_meta({"items": await episode_items(session, anime, episodes, ids, seasons)}, meta)
     ttl = cache_ttl_for(state, snapshot, settings)
     return await cached_response(request, cache, cache_key, payload, meta, ttl)
 
@@ -274,9 +277,10 @@ async def anime_translations(
         )
 
     snapshot = await _detail_snapshot(session, cache, anime, "translations")
-    translations = await get_translations(session, anime_id)
+    ids = await playback_ids(session, anime)
+    translations = await get_translations(session, ids)
     state = assess_freshness(snapshot, has_data=bool(translations) or snapshot is not None)
-    cache_key = f"translations:{anime_id}"
+    cache_key = f"translations:{ids}"
 
     if state in ("fresh", "stale"):
         cached = await cache.get_json(cache_key)

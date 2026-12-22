@@ -4,6 +4,10 @@ import httpx
 from sqlalchemy import event, select, update
 
 from app.domain.models import Anime, AnimeExternalId, Job, RawSnapshot
+from app.ingestion.adapters.aniliberty import liberty_info
+from app.ingestion.adapters.kodik import kodik_info
+from app.ingestion.adapters.shikimori import shiki_info
+from app.ingestion.mirror import merge_info
 from app.workers.handlers import DEFAULT_HANDLERS
 from app.workers.registry import WorkerContext
 
@@ -77,7 +81,7 @@ async def test_section_queue_and_cast(app, client, seeded):
 
     def respond(req):
         if req.url.host == "api.jikan.moe":
-            return httpx.Response(200, json={"data": {"mal_id": 52991, "score": 9.21}})
+            return httpx.Response(200, json={"data": {"mal_id": 52991, "score": 9.21, "scored_by": 300}})
         if req.method == "POST":
             return httpx.Response(
                 200,
@@ -86,6 +90,7 @@ async def test_section_queue_and_cast(app, client, seeded):
                         "Media": {
                             "id": 154587,
                             "averageScore": 90,
+                            "stats": {"scoreDistribution": [{"amount": 70}, {"amount": 30}]},
                             "characters": {
                                 "edges": [
                                     {
@@ -132,7 +137,9 @@ async def test_section_queue_and_cast(app, client, seeded):
             assert result[0]["seiyuu"][0]["name"] == "Voice"
     async with factory() as session:
         await session.execute(
-            update(Anime).where(Anime.id == aid).values(info={"score_stats": [{"name": 10, "value": 20}]})
+            update(Anime)
+            .where(Anime.id == aid)
+            .values(info=Anime.info.op("||")({"score_stats": [{"name": 10, "value": 20}]}))
         )
         await session.commit()
     first = (await client.get(base + "statistics")).json()
@@ -143,6 +150,25 @@ async def test_section_queue_and_cast(app, client, seeded):
     await DEFAULT_HANDLERS["shikimori"][job.kind](ctx, job)
     stats = (await client.get(base + "statistics")).json()
     assert stats["items"][0]["scores_by_source"]["mal"] == 9.21
+    assert stats["items"][0]["votes_by_source"] == {"mal": 300, "anilist": 100, "shikimori": 20}
+    assert stats["items"][0]["score"] == 9.16
     assert not stats["meta"]["refresh_queued"]
     async with factory() as session:
         assert set(await session.scalars(select(RawSnapshot.source))) == {"shikimori", "anilist", "jikan"}
+
+
+async def test_anipex_catalog_score(app, client, seeded):
+    patches = [
+        shiki_info({"score": "9", "rates_scores_stats": [{"name": 9, "value": 100}]}),
+        liberty_info({"rating": {"average": 6, "votes": 50}}),
+        kodik_info({"kinopoisk_rating": 8, "kinopoisk_votes": "250"}),
+    ]
+    async with app.state.session_factory.begin() as session:
+        for key, updates in (("anime1", patches), ("anime2", reversed(patches))):
+            for patch in updates:
+                await merge_info(session, seeded[key], patch)
+    result = (await client.get("/api/v2/catalog?score_min=8&score_max=8")).json()
+    assert {item["id"] for item in result["items"]} == {seeded["anime1"], seeded["anime2"]}
+    for item in result["items"]:
+        assert item["score"] == 8
+        assert item["votes_by_source"] == {"shikimori": 100, "aniliberty": 50, "kinopoisk": 250}

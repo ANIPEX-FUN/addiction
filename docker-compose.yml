@@ -7,6 +7,9 @@ name: addiction
 
 x-app-env: &app-env
   ADDICTION_ENVIRONMENT: production
+  ADDICTION_TMDB_TOKEN: ""
+  ADDICTION_ANILIB_TOKEN: ""
+  ADDICTION_ALLOHA_TOKEN: ""
   ADDICTION_KODIK_TOKEN: ""
   ADDICTION_KODIK_TOKEN_FILE: ""
   ADDICTION_SECRET_KEY: ""
@@ -157,12 +160,36 @@ services:
       <<: *app-env
       ADDICTION_DB_STATEMENT_TIMEOUT_MS: 6000
       ADDICTION_KODIK_TOKEN: "${ADDICTION_KODIK_TOKEN:-}"
-      ADDICTION_KODIK_TOKEN_FILE: "${ADDICTION_KODIK_TOKEN_FILE:-}"
+      ADDICTION_KODIK_TOKEN_FILE: "${ADDICTION_KODIK_TOKEN_FILE:-${ADDICTION_KODIK_FILE:+/run/secrets/kodik}}"
       ADDICTION_SECRET_KEY: "${ADDICTION_SECRET_KEY:-}"
+    volumes:
+      # Compose требует источник даже без токена. В этом случае воркер не читает файл.
+      - type: bind
+        source: "${ADDICTION_KODIK_FILE:-./deploy/kodik.empty}"
+        target: /run/secrets/kodik
+        read_only: true
+        bind:
+          create_host_path: false
     command: ["python", "-m", "app.workers.main", "--source", "kodik"]
+
+  worker-enrichment:
+    <<: *worker-base
+    environment:
+      <<: *app-env
+      ADDICTION_DB_STATEMENT_TIMEOUT_MS: 6000
+      ADDICTION_TMDB_TOKEN: "${ADDICTION_TMDB_TOKEN:-}"
+    command: ["python", "-m", "app.workers.enrichment"]
+    healthcheck:
+      disable: true
 
   worker-links:
     <<: *worker-base
+    environment:
+      <<: *app-env
+      ADDICTION_DB_STATEMENT_TIMEOUT_MS: 6000
+      ADDICTION_ANILIB_TOKEN: "${ADDICTION_ANILIB_TOKEN:-}"
+      ADDICTION_EXTRA_PLAYERS: "${ADDICTION_EXTRA_PLAYERS:-true}"
+      ADDICTION_ALLOHA_TOKEN: "${ADDICTION_ALLOHA_TOKEN:-}"
     command: ["python", "-m", "app.workers.main", "--source", "links"]
 
   postgres:

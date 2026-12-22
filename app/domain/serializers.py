@@ -15,6 +15,8 @@ from app.domain.models import (
     UpdateEntry,
     VideoSource,
 )
+from app.domain.posters import best_poster
+from app.domain.ratings import source_scores, source_votes
 
 
 def _score(value: Any) -> float | None:
@@ -29,11 +31,7 @@ def external_out(ext):
 
 def anime_list_item(anime: Anime) -> dict[str, Any]:
     info = anime.info or {}
-    scores = {
-        k[6:]: float(v)
-        for k, v in info.items()
-        if k.startswith("score_") and k != "score_stats" and str(v).replace(".", "", 1).isdigit() and float(v) > 0
-    }
+    scores = {k: float(v) for k, v in source_scores(info).items()}
     aired = max(
         (
             int(info[k])
@@ -58,12 +56,13 @@ def anime_list_item(anime: Anime) -> dict[str, Any]:
         "episodes_aired": aired,
         "country": info.get("country") or info.get("origin"),
         "scores_by_source": scores,
+        "votes_by_source": source_votes(info),
         "released_on": anime.released_on.isoformat() if anime.released_on else None,
-        "poster_original_url": info.get("poster_original_url") or info.get("liberty_poster"),
+        "poster_original_url": best_poster(info, anime.poster_url),
         "next_episode_at": info.get("next_episode_at") or None,
         **{k: info.get(k) for k in ("aired_on", "rating", "backdrop_url")},
         "score": _score(anime.score),
-        "poster_url": anime.poster_url,
+        "poster_url": best_poster(info, anime.poster_url),
         "genres": list(anime.genres or []),
     }
 
@@ -126,14 +125,23 @@ def translation_out(translation: Translation) -> dict[str, Any]:
     }
 
 
+def playback_headers(video):
+    headers = {k: v for k, v in (video.headers or {}).items() if k.lower() in {"origin", "referer", "user-agent"}}
+    if video.source == "animego" and video.stream_key.endswith(":alloha"):
+        headers.setdefault("Referer", "https://animego.me/")
+    return headers
+
+
 def stream_out(video: VideoSource, translation: Translation | None) -> dict[str, Any]:
+    provider = video.stream_key.split(":", 6)
     return {
+        "provider": (provider[6] if len(provider) == 7 else "") or video.source,
         "id": video.id,
         "source": video.source,
         "kind": video.kind,
         "quality": video.quality,
         "url": video.url,
-        "headers": video.headers or {},
+        "headers": playback_headers(video),
         "timecodes": video.timecodes,
         "translation": (
             {
@@ -162,7 +170,7 @@ def schedule_out(entry: ScheduleEntry, anime: Anime | None) -> dict[str, Any]:
         "air_at": entry.air_at,
         "episode_number": entry.episode_number,
         "anime_title": (anime.title_ru or anime.title_en or anime.title_jp) if anime is not None else None,
-        "anime_poster_url": anime.poster_url if anime is not None else None,
+        "anime_poster_url": best_poster(anime.info or {}, anime.poster_url) if anime is not None else None,
         "anime_slug": anime.slug if anime is not None else None,
     }
 
@@ -222,7 +230,15 @@ def source_out(state: SourceState, *, now: datetime, queue: Any | None = None) -
     }
 
 
-async def list_items(session, items):
+def short_description(description: str | None) -> str | None:
+    text = " ".join((description or "").split())
+    if len(text) <= 200:
+        return text or None
+    prefix = text[:200].rpartition(" ")[0] or text[:199]
+    return prefix + "…"
+
+
+async def list_items(session, items, *, include_short_description=False):
     from collections import defaultdict
 
     from sqlalchemy import select
@@ -235,10 +251,16 @@ async def list_items(session, items):
     )
     for ext in await session.scalars(query):
         ids[ext.anime_id].append(external_out(ext))
-    return [dict(anime_list_item(a), external_ids=ids[a.id]) for a in items]
+    result = []
+    for anime in items:
+        item = dict(anime_list_item(anime), external_ids=ids[anime.id])
+        if include_short_description:
+            item["short_description"] = short_description(anime.description)
+        result.append(item)
+    return result
 
 
-async def episode_items(session, anime, episodes):
+async def episode_items(session, anime, episodes, ids, seasons):
     from collections import defaultdict
 
     from sqlalchemy import select
@@ -246,29 +268,36 @@ async def episode_items(session, anime, episodes):
     by_episode = defaultdict(dict)
     streams = defaultdict(list)
     stmt = (
-        select(VideoSource.episode_id, VideoSource.quality, VideoSource.timecodes, Translation)
+        select(Episode.season, Episode.number, VideoSource.quality, VideoSource.timecodes, Translation)
+        .join(Episode, Episode.id == VideoSource.episode_id)
         .outerjoin(Translation, Translation.id == VideoSource.translation_id)
-        .where(VideoSource.anime_id == anime.id, VideoSource.state == "ready")
+        .where(VideoSource.anime_id.in_(ids), VideoSource.state == "ready")
         .order_by(Translation.id)
     )
-    for episode_id, quality, codes, tr in await session.execute(stmt):
+    for season, number, quality, codes, tr in await session.execute(stmt):
+        episode_id = (1 if season in seasons else season, number)
         streams[episode_id].append((quality, codes))
         if tr:
             by_episode[episode_id][tr.id] = translation_out(tr)
     result = []
+    seen = set()
     for ep in episodes:
+        if (ep.season, ep.number) in seen:
+            continue
+        seen.add((ep.season, ep.number))
+        episode_id = (1 if ep.season in seasons else ep.season, ep.number)
         item = episode_out(ep)
         for key in ("is_blocked_by_geo", "is_blocked_by_copyrights"):
             item.setdefault(key, (anime.info or {}).get(key))
         for key in ("duration", "description", "preview_url", "opening", "ending", "recap"):
             item.setdefault(key, None)
         qualities = set(item.get("available_qualities", []))
-        for quality, codes in streams[ep.id]:
+        for quality, codes in streams[episode_id]:
             if quality:
                 qualities.add(quality)
             for key in ("opening", "ending", "recap"):
                 item[key] = item[key] or (codes or {}).get(key)
         item["available_qualities"] = sorted(qualities)
-        item["available_translations"] = list(by_episode[ep.id].values())
+        item["available_translations"] = list(by_episode[episode_id].values())
         result.append(item)
     return result

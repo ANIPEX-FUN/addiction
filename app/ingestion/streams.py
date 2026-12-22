@@ -21,6 +21,57 @@ class Stream:
     expires_at: datetime | None = None
     timecodes: dict | None = None
     provider: str = ""
+    headers: dict[str, str] | None = None
+
+
+def episode_media(number, season, tid, record, provider="", link=None):
+    """Only consume media attached to this episode and translation."""
+    from app.ingestion.adapters._helpers import parse_datetime
+
+    extensions = {"m3u8": "hls", "mp4": "mp4", "mpd": "dash"}
+    record = record if isinstance(record, dict) else {}
+    entries = record.get("streams")
+    candidates = list(entries) if isinstance(entries, list) else []
+    for kind in extensions.values():
+        if isinstance(record.get(kind), str):
+            candidates.append({"kind": kind, "url": record[kind]})
+    fallback = {"url": link}
+    if isinstance(link, str) and link.strip():
+        candidates.insert(0, fallback)
+    for entry in candidates:
+        if not isinstance(entry, dict):
+            continue
+        url = entry.get("url")
+        if not isinstance(url, str) or not url.startswith(("https://", "//")):
+            continue
+        try:
+            parts = urlsplit(url)
+            if not parts.hostname or parts.username is not None:
+                continue
+        except ValueError:
+            continue
+        detected = extensions.get(parts.path.lower().rpartition(".")[2])
+        kind = entry.get("kind") or detected
+        if entry is fallback:
+            kind = detected or "embed"
+        elif (
+            kind not in extensions.values()
+            or (detected and detected != kind)
+            or entry.get("headers")
+            or (url == link and not detected)
+            or parts.path.lower().endswith((".html", ".htm", ".php"))
+        ):
+            continue
+        quality = entry.get("quality")
+        if quality is not None:
+            if not str(quality).isdecimal() or len(str(quality)) > 4 or not 1 <= int(quality) <= 4320:
+                continue
+            quality = int(quality)
+        raw = entry.get("expires_at")
+        until = parse_datetime(raw)
+        if raw is not None and until is None:
+            continue
+        yield Stream(number, url, tid, season, kind, quality, until, provider=provider)
 
 
 def expiry(stream, now):
@@ -87,6 +138,7 @@ async def save_streams(session, source, anime_id, streams, now):
             kind=stream.kind,
             quality=stream.quality,
             url=url,
+            headers=stream.headers or {},
             stream_key=key,
             resolved_at=now,
             expires_at=until,
@@ -101,7 +153,7 @@ async def save_streams(session, source, anime_id, streams, now):
                 index_elements=["stream_key"],
                 set_={
                     k: getattr(stmt.excluded, k)
-                    for k in ("url", "resolved_at", "expires_at", "state", "timecodes", "updated_at")
+                    for k in ("url", "headers", "resolved_at", "expires_at", "state", "timecodes", "updated_at")
                 },
                 where=VideoSource.resolved_at.is_(None) | (VideoSource.resolved_at <= now),
             )

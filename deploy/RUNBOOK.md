@@ -1,9 +1,9 @@
 # Addiction · эксплуатация в Kiri
 
-Команды выполняются в PowerShell из корня. В локальном .env переменная ADDICTION_KODIK_FILE указывает на файл секрета вне репозитория. Без токена исключите пару аргументов -f deploy/kodik-file.yml. Сохраните этот же набор файлов при последующих запусках.
+Команды выполняются в PowerShell из корня. В локальном .env переменная ADDICTION_KODIK_FILE указывает на файл секрета вне репозитория. Основной Compose автоматически подключает его к worker-kodik при каждом пересоздании. Без токена оставьте переменную пустой.
 
 ```powershell
-$stack = @('-f','docker-compose.yml','-f','deploy/local.yml','-f','deploy/kodik-file.yml','--profile','monitoring','--profile','rollout','--profile','ops')
+$stack = @('-f','docker-compose.yml','-f','deploy/local.yml','--profile','monitoring','--profile','rollout','--profile','ops')
 docker --context kiri compose @stack build
 docker --context kiri compose @stack up --no-build -d --wait
 docker --context kiri compose @stack ps

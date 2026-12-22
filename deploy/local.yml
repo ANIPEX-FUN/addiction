@@ -1,4 +1,7 @@
 services:
+  worker-links:
+    # Local host DNS may filter api.alloha.tv. Keep Docker service discovery.
+    dns: ["94.140.14.140", "1.1.1.1"]
   gateway:
     ports: ["127.0.0.1:8080:8080"]
   prometheus:

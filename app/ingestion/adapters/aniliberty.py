@@ -34,7 +34,6 @@ from app.ingestion.mirror import (
     NormalizedTitle,
     NormalizedTranslation,
     NormalizedUpdate,
-    score_decimal,
 )
 from app.ingestion.resilience import ResilientClient
 from app.ingestion.streams import Stream
@@ -212,7 +211,6 @@ def normalize_release(
         if genre
     ]
     raw_episodes = release.get("episodes") if isinstance(release.get("episodes"), list) else []
-    rating = release.get("rating") or {}
     poster = release.get("poster") or {}
 
     fields: dict[str, Any] = {
@@ -226,7 +224,6 @@ def normalize_release(
         "episodes_total": clean_int(release.get("episodes_total")),
         "episode_duration": clean_int(release.get("average_duration_of_episode")),
         "info": liberty_info(release),
-        "score": score_decimal(rating.get("average")),
         "description": clean_text(release.get("description")),
         "poster_url": absolute_url(clean_text(poster.get("src")) or clean_text(poster.get("preview")), SITE_URL),
         "genres": genres if genres else None,
@@ -546,6 +543,7 @@ __all__ = [
 def liberty_info(item):
     covers = item.get("background_covers") or []
     return {
+        "votes_aniliberty": (item.get("rating") or {}).get("votes"),
         "score_aniliberty": (item.get("rating") or {}).get("average"),
         "backdrop_url": absolute_url(covers[0].get("preview"), SITE_URL) if covers else None,
         "liberty_poster": absolute_url((item.get("poster") or {}).get("src"), SITE_URL),

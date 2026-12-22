@@ -15,6 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import ALL_SOURCES
 from app.domain.freshness import ensure_utc, utcnow
+from app.domain.genres import TREE, variants
 from app.domain.models import (
     Anime,
     AnimeExternalId,
@@ -79,11 +80,11 @@ async def get_titles(session: AsyncSession, anime_id: int) -> list[AnimeTitle]:
     return list((await session.scalars(stmt)).all())
 
 
-async def get_episodes(session: AsyncSession, anime_id: int, *, season: int | None = None) -> list[Episode]:
-    stmt = select(Episode).where(Episode.anime_id == anime_id)
+async def get_episodes(session: AsyncSession, anime_ids: list[int], *, season: int | None = None) -> list[Episode]:
+    stmt = select(Episode).where(Episode.anime_id.in_(anime_ids))
     if season is not None:
         stmt = stmt.where(Episode.season == season)
-    stmt = stmt.order_by(Episode.season, Episode.number, Episode.id)
+    stmt = stmt.order_by(Episode.season, Episode.number, (Episode.anime_id == anime_ids[0]).desc(), Episode.id)
     return list((await session.scalars(stmt)).all())
 
 
@@ -94,10 +95,10 @@ async def get_episode(session: AsyncSession, anime_id: int, season: int, number:
     return (await session.scalars(stmt)).first()
 
 
-async def get_translations(session: AsyncSession, anime_id: int) -> list[Translation]:
+async def get_translations(session: AsyncSession, anime_ids: list[int]) -> list[Translation]:
     stmt = (
         select(Translation)
-        .where(Translation.anime_id == anime_id)
+        .where(Translation.anime_id.in_(anime_ids))
         .order_by(Translation.source, Translation.name, Translation.id)
     )
     return list((await session.scalars(stmt)).all())
@@ -106,8 +107,8 @@ async def get_translations(session: AsyncSession, anime_id: int) -> list[Transla
 async def get_streams(
     session: AsyncSession,
     *,
-    anime_id: int,
-    episode_id: int,
+    anime_ids: list[int],
+    episode_ids: list[int],
     translation_id: int | None = None,
     source: str | None = None,
     quality: int | None = None,
@@ -118,20 +119,32 @@ async def get_streams(
         select(VideoSource, Translation)
         .outerjoin(Translation, VideoSource.translation_id == Translation.id)
         .where(
-            VideoSource.anime_id == anime_id,
-            VideoSource.episode_id == episode_id,
+            VideoSource.anime_id.in_(anime_ids),
+            VideoSource.episode_id.in_(episode_ids),
             VideoSource.state == "ready",
-            VideoSource.source.in_(ALL_SOURCES),
+            VideoSource.source.in_((*ALL_SOURCES, "anilib", "dreamcast", "anixart", "alloha", "animedia")),
             or_((VideoSource.kind == "embed") & VideoSource.expires_at.is_(None), VideoSource.expires_at > current),
         )
     )
     if translation_id is not None:
         stmt = stmt.where(VideoSource.translation_id == translation_id)
-    if source is not None:
+    if source in {"aksor", "cdnvideohub", "cvh", "alloha", "animedia", "sibnet", "sovetromantica", "vk", "vkvideo"}:
+        providers = {"vk", "vkvideo"} if source in ("vk", "vkvideo") else {source}
+        if source in ("cvh", "cdnvideohub"):
+            providers = {"cdnvideohub", "cvh"}
+        stmt = stmt.where(
+            or_(VideoSource.source == source, *(VideoSource.stream_key.endswith(":" + name) for name in providers))
+        )
+    elif source is not None:
         stmt = stmt.where(VideoSource.source == source)
     if quality is not None:
         stmt = stmt.where(or_(VideoSource.quality == quality, VideoSource.kind == "embed"))
-    stmt = stmt.order_by(VideoSource.kind, VideoSource.quality.desc().nullslast(), VideoSource.id)
+    stmt = stmt.order_by(
+        VideoSource.stream_key.endswith(":sibnet"),
+        VideoSource.kind,
+        VideoSource.quality.desc().nullslast(),
+        VideoSource.id,
+    )
     rows = (await session.execute(stmt)).all()
     return [(row[0], row[1]) for row in rows]
 
@@ -290,7 +303,11 @@ async def catalog_anime(
             ~exists(
                 select(1)
                 .select_from(func.unnest(Anime.genres).alias("g"))
-                .where(func.lower(literal_column("g")).in_([g.lower() for g in exclude_genres]))
+                .where(
+                    func.replace(func.lower(literal_column("g")), "ё", "е").in_(
+                        [v for g in exclude_genres for v in variants(g)]
+                    )
+                )
             )
         )
     if translation:
@@ -321,7 +338,7 @@ async def catalog_anime(
                 exists(
                     select(1)
                     .select_from(func.unnest(Anime.genres).alias("g"))
-                    .where(func.lower(literal_column("g")) == genre)
+                    .where(func.replace(func.lower(literal_column("g")), "ё", "е").in_(variants(genre)))
                 )
             )
     if types:
@@ -404,6 +421,7 @@ async def catalog_filters(session: AsyncSession) -> dict[str, Any]:
     year_min, year_max = (await session.execute(select(func.min(Anime.year), func.max(Anime.year)))).one()
     return {
         "genres": genres,
+        "genre_tree": TREE,
         "studios": studios,
         "kinds": kinds,
         "statuses": statuses,

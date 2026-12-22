@@ -9,7 +9,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
-from decimal import Decimal
 from typing import Any
 
 from sqlalchemy import and_, delete, func, or_, select, text, update
@@ -18,6 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.domain.adaptive import interval
 from app.domain.freshness import ensure_utc, utcnow
+from app.domain.genres import normalize
 from app.domain.models import (
     Anime,
     AnimeExternalId,
@@ -30,6 +30,8 @@ from app.domain.models import (
     Translation,
     UpdateEntry,
 )
+from app.domain.posters import best_poster
+from app.domain.ratings import SOURCES, anipex_score
 from app.ingestion.contracts import RawSnapshotRecord
 from app.ingestion.streams import Stream, save_streams
 
@@ -59,7 +61,6 @@ ANIME_COLUMNS: frozenset[str] = frozenset(
         "season",
         "episodes_total",
         "episode_duration",
-        "score",
         "description",
         "poster_url",
         "genres",
@@ -138,18 +139,6 @@ class AnimeBundle:
     streams: list[Stream] = field(default_factory=list)
     replace_translations: bool = True
     schedule_entries: list[NormalizedScheduleEntry] = field(default_factory=list)
-
-
-def score_decimal(value: Any) -> Decimal | None:
-    if value is None or value == "":
-        return None
-    try:
-        number = float(value)
-    except (TypeError, ValueError):
-        return None
-    if number <= 0:
-        return None
-    return Decimal(str(round(number, 2))).quantize(Decimal("0.01"))
 
 
 async def write_raw_snapshots(session: AsyncSession, snapshots: list[RawSnapshotRecord]) -> int:
@@ -278,6 +267,8 @@ async def upsert_anime_bundle(
     anime_id = await _resolve_anime_id(session, external_ids)
     fields = {key: value for key, value in normalized.fields.items() if key in ANIME_COLUMNS}
 
+    genres = fields.pop("genres", None)
+    poster = fields.pop("poster_url", None)
     if anime_id is None:
         anime = Anime(**{key: value for key, value in fields.items() if value is not None})
         session.add(anime)
@@ -304,6 +295,7 @@ async def upsert_anime_bundle(
                 anime.updated_at = current
                 await session.flush()
     assert anime_id is not None
+    await merge_catalog(session, anime_id, bundle.source, genres, poster)
     if info := normalized.fields.get("info"):
         await merge_info(session, anime_id, info)
 
@@ -574,7 +566,6 @@ __all__ = [
     "mark_source_error",
     "mark_source_success",
     "replace_schedule_entries",
-    "score_decimal",
     "set_anime_freshness",
     "set_freshness",
     "upsert_anime_bundle",
@@ -584,13 +575,61 @@ __all__ = [
 
 
 async def merge_info(session, anime_id, info):
-    # PostgreSQL merges the current row under the write lock. Keep unrelated
-    # provider fields even when catalog/detail jobs finish concurrently.
     patch = {k: v for k, v in info.items() if v is not None}
-    if patch:
+    if not patch:
+        return
+    # Serialize provider updates and read the latest committed metadata even
+    # when the session already contains this anime.
+    current = (
+        await session.execute(select(Anime.info, Anime.score).where(Anime.id == anime_id).with_for_update())
+    ).one_or_none()
+    if current is None:
+        return
+    if patch.get("score_stats") == [] and current.info.get("score_stats"):
+        patch.pop("score_stats")
+    merged = {**current.info, **patch}
+    score = anipex_score(merged) if any(f"score_{s}" in merged for s in SOURCES) else current.score
+    if merged == current.info and score == current.score:
+        return
+    await session.execute(
+        update(Anime)
+        .where(Anime.id == anime_id)
+        .values(info=merged, score=score, updated_at=utcnow() if score != current.score else Anime.updated_at)
+    )
+
+
+async def merge_catalog(session, anime_id, source, genres=None, poster=None):
+    if not genres and not poster and source != "legacy":
+        return
+    row = (
         await session.execute(
-            update(Anime)
-            .where(Anime.id == anime_id)
-            .values(info=Anime.info.op("||")(patch), updated_at=Anime.updated_at)
-            .execution_options(synchronize_session=False)
+            select(Anime.info, Anime.genres, Anime.poster_url).where(Anime.id == anime_id).with_for_update()
+        )
+    ).one()
+    info = dict(row.info or {})
+    by_source = dict(info.get("genres_by_source") or {})
+    if not by_source and row.genres:
+        by_source["legacy"] = normalize(row.genres)
+    if genres:
+        by_source[source] = normalize(genres)
+    if by_source:
+        info["genres_by_source"] = by_source
+    posters = dict(info.get("posters_by_source") or {})
+    if row.poster_url and not posters:
+        posters["legacy"] = row.poster_url
+    if poster and isinstance(poster, str) and poster.startswith("https://") and "missing_original" not in poster:
+        if (
+            poster not in posters.values()
+            and poster not in (info.get("poster_sizes") or {})
+            and info.get("poster_checked")
+        ):
+            info.pop("poster_checked")
+        posters[source] = poster
+    if posters:
+        info["posters_by_source"] = posters
+    values = normalize(g for items in by_source.values() for g in items)
+    best = best_poster(info, row.poster_url)
+    if (info, values, best) != (row.info, row.genres, row.poster_url):
+        await session.execute(
+            update(Anime).where(Anime.id == anime_id).values(info=info, genres=values, poster_url=best)
         )

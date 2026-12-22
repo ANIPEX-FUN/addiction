@@ -5,16 +5,19 @@ from dataclasses import replace
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 
+from app.domain.genres import media_tags, normalize
 from app.domain.models import AnimeExternalId, AnimeSection
+from app.domain.ratings import distribution_total
 from app.ingestion.adapters.shikimori import SITE_URL, absolute_url
 from app.ingestion.contracts import InvalidPayloadError, UpstreamError
-from app.ingestion.mirror import merge_info, write_raw_snapshots
+from app.ingestion.mirror import merge_catalog, merge_info, write_raw_snapshots
 from app.ingestion.resilience import ResilientClient
 
 CAST_QUERY = """
 query ($mal:Int!, $page:Int!) {
   Media(idMal:$mal, type:ANIME) {
-    id countryOfOrigin bannerImage averageScore
+    id countryOfOrigin bannerImage averageScore genres coverImage { extraLarge } tags { name rank isMediaSpoiler }
+    stats { scoreDistribution { amount } }
     characters(page:$page,perPage:25,sort:[ROLE,RELEVANCE]) {
       pageInfo { hasNextPage }
       edges { role node { id name { full } image { large } }
@@ -115,10 +118,22 @@ async def sync_section(context, job):
             media = result.payload.get("data") or {}
             if str(media.get("mal_id")) != external:
                 raise InvalidPayloadError("Mismatched MAL ID")
+            labels = [
+                g.get("name")
+                for field in ("genres", "themes", "demographics", "explicit_genres")
+                for g in media.get(field) or []
+            ]
+            await merge_catalog(
+                session,
+                anime_id,
+                "jikan",
+                normalize(labels, known_only=True),
+                ((media.get("images") or {}).get("jpg") or {}).get("large_image_url"),
+            )
             score = media.get("score")
             if score is not None and not (isinstance(score, (int, float)) and 0 <= score <= 10):
                 raise InvalidPayloadError("Invalid MAL score")
-            await merge_info(session, anime_id, {"score_mal": score})
+            await merge_info(session, anime_id, {"score_mal": score, "votes_mal": media.get("scored_by")})
             data = {"score": score}
         elif cast:
             result = await client.request_json(
@@ -130,6 +145,9 @@ async def sync_section(context, job):
             if result.payload.get("errors"):
                 raise UpstreamError("AniList query failed")
             media = result.payload["data"].get("Media") or {}
+            await merge_catalog(
+                session, anime_id, "anilist", media_tags(media), (media.get("coverImage") or {}).get("extraLarge")
+            )
             chars = media.get("characters") or {}
             data = dict(
                 items=[
@@ -153,6 +171,7 @@ async def sync_section(context, job):
                 dict(
                     origin=media.get("countryOfOrigin"),
                     backdrop_url=media.get("bannerImage"),
+                    votes_anilist=distribution_total((media.get("stats") or {}).get("scoreDistribution"), "amount"),
                     score_anilist=media["averageScore"] / 10 if media.get("averageScore") else None,
                 ),
             )

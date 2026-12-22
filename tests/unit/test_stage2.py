@@ -2,9 +2,11 @@ import asyncio
 from datetime import timedelta
 from pathlib import Path
 
+from app.api.routes.streams import _player_items
 from app.core.admission import Admission
 from app.core.config import Settings
 from app.domain.freshness import utcnow
+from app.domain.models import VideoSource
 from app.ingestion.adapters.animego import listing
 from app.ingestion.adapters.kodik import next_cursor
 from app.ingestion.streams import Stream, expiry
@@ -55,3 +57,22 @@ async def test_load_shedding_keeps_priority_reads():
     release.set()
     await current
     assert statuses == [503, 200, 200]
+
+
+def test_kodik_copies_keep_source_filtered_links():
+    def row(source, provider):
+        return (
+            VideoSource(
+                source=source,
+                kind="embed",
+                stream_key=f"1:2:3:{source}:embed:0:{provider}",
+                url=f"https://player.example.invalid/seria/1/hash/720p?site={source}",
+            ),
+            None,
+        )
+
+    native = row("kodik", "")
+    copy = row("animego", "kodik")
+    other = row("animego", "cvh")
+    assert [x["provider"] for x in _player_items([copy, other, native])] == ["cvh", "kodik"]
+    assert _player_items([copy])[0]["source"] == "animego"

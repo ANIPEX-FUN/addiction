@@ -239,6 +239,24 @@ async def test_pending_job_is_committed_before_202_response_starts(app, test_db_
     assert observed["job_rows_at_response_start"] == 1
 
 
+async def test_episode_players(client, seeded):
+    base = f"/api/v2/anime/{seeded['anime1']}/episodes"
+    response = await client.get(f"{base}/1/players")
+    assert response.status_code == 200
+    assert response.headers["Cache-Control"] == "no-store"
+    player, = response.json()["items"]
+    assert player["provider"] == "kodik"
+    track, = player["translations"]
+    assert track["id"] == seeded["translation1"] and track["name"] == "AniLibria"
+    assert track["modes"] == ["embed", "hls"] and track["qualities"] == [1080]
+    assert track["embed_only"] is False
+    assert track["source"] == "kodik"
+    pending = await client.get(f"{base}/2/players")
+    assert pending.status_code == 202
+    streams = await client.get(f"{base}/2/streams")
+    assert pending.headers["Location"] == streams.headers["Location"]
+
+
 async def test_episodes_translations_streams_and_resolve(app, client, seeded):
     anime1 = seeded["anime1"]
     anime2 = seeded["anime2"]
@@ -285,7 +303,7 @@ async def test_episodes_translations_streams_and_resolve(app, client, seeded):
     assert streams.status_code == 200
     stream_body = streams.json()
     assert stream_body["meta"]["freshness"] == "local"
-    assert stream_body["meta"]["job_id"] is None
+    assert stream_body["meta"]["refresh_queued"]
     kinds = [(s["kind"], s["quality"]) for s in stream_body["items"]]
     assert kinds == [("embed", None), ("hls", 1080)]
     hls = stream_body["items"][1]
@@ -293,6 +311,8 @@ async def test_episodes_translations_streams_and_resolve(app, client, seeded):
     assert hls["headers"] == {"Referer": "https://kodik.example.invalid/"}
     assert hls["translation"]["name"] == "AniLibria"
     assert hls["expires_at"] is not None
+    by_provider = await client.get(f"/api/v2/anime/{anime1}/episodes/1/streams?provider=kodik")
+    assert by_provider.json()["items"] == stream_body["items"]
 
     # эпизод 2 без потоков → 202 + задача resolve_stream.
     pending_streams = await client.get(f"/api/v2/anime/{anime1}/episodes/2/streams")
@@ -452,6 +472,8 @@ async def test_schedule_updates_season_catalog_and_sources(app, client, seeded):
     assert catalog.status_code == 200
     assert catalog.headers["X-Data-Freshness"] == "local"
     cat_body = catalog.json()
+    assert cat_body["items"][0]["short_description"] == "Эльфийка-магичка вспоминает путешествие."
+    assert cat_body["items"][1]["short_description"] is None
     assert cat_body["total"] == 4
     assert cat_body["page"] == 1
     assert cat_body["limit"] == 20
@@ -532,6 +554,7 @@ async def test_remote_search_filters_escaping_and_pending(app, client, seeded):
     assert found.status_code == 200
     assert found.headers["X-Data-Freshness"] == "local"
     found_body = found.json()
+    assert found_body["items"][0]["short_description"] == "Эльфийка-магичка вспоминает путешествие."
     assert found_body["total"] == 1
     assert found_body["items"][0]["id"] == anime1
     assert found_body["meta"]["job_id"] is None

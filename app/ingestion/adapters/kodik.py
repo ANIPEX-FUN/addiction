@@ -1,6 +1,7 @@
 """Kodik metadata API. Credentials only travel in POST bodies."""
 
 from collections import defaultdict
+from dataclasses import replace
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
@@ -19,7 +20,7 @@ from app.ingestion.mirror import (
     NormalizedTranslation,
 )
 from app.ingestion.resilience import ResilientClient
-from app.ingestion.streams import Stream
+from app.ingestion.streams import episode_media
 
 
 class TokenRejected(InvalidPayloadError):
@@ -89,7 +90,17 @@ class KodikAdapter(ResilientClient):
 
     async def fetch_anime(self, external_id):
         key = "shikimori_id" if str(external_id).isdigit() else "id"
-        return await self.call("search", "detail", with_seasons="true", with_episodes="true", **{key: external_id})
+        params = {key: external_id, "with_seasons": "true", "with_episodes": "true"}
+        result = page = await self.call("search", "detail", **params)
+        items = list(page.payload["results"])
+        snapshots = list(page.snapshots)
+        seen = set()
+        while (cursor := next_cursor(page.payload)) and cursor not in seen:
+            seen.add(cursor)
+            page = await self.call("search", "detail", **params, next=cursor)
+            items.extend(page.payload["results"])
+            snapshots.extend(page.snapshots)
+        return replace(result, payload={**result.payload, "results": items}, snapshots=snapshots)
 
     async def search(self, query, **filters):
         return await self.call("search", "search", title=query)
@@ -116,7 +127,7 @@ def normalize(payload, detail=False):
         data = first.get("material_data") or {}
         title = first["title"]
         fields = dict(
-            info=kodik_info(data),
+            info={**kodik_info(data), **kodik_ids(items)},
             title_ru=title,
             title_en=first.get("title_orig"),
             year=clean_int(first.get("year")),
@@ -150,7 +161,7 @@ def normalize(payload, detail=False):
                 )
                 seasons = item.get("seasons") or {}
                 if not seasons and item.get("type") == "anime":
-                    seasons = {"1": {"episodes": {"1": item.get("link")}}}
+                    seasons = {"1": {"episodes": {"1": item}}}
                 for season, info in seasons.items():
                     for episode, video in (info.get("episodes") or {}).items():
                         if not str(episode).isdigit() or not str(season).isdigit():
@@ -158,12 +169,20 @@ def normalize(payload, detail=False):
                         number = int(episode)
                         episodes.add((int(season), number))
                         url = video.get("link") if isinstance(video, dict) else video
-                        if url:
-                            bundle.streams.append(Stream(number, url, tid, int(season)))
+                        bundle.streams.extend(episode_media(number, int(season), tid, video, link=url))
             bundle.translations = list(translations.values())
             bundle.episodes = [NormalizedEpisode(n, season=s, is_released=True) for s, n in sorted(episodes)]
         bundles.append(bundle)
     return bundles
+
+
+def kodik_ids(items):
+    ids = {}
+    for key in ("kinopoisk_id", "imdb_id"):
+        values = {str(v[key]) for v in items if v.get(key)}
+        if len(values) == 1:
+            ids[key] = values.pop()
+    return ids
 
 
 def kodik_info(data):
@@ -171,6 +190,7 @@ def kodik_info(data):
     return {
         "country": countries[0] if countries else None,
         "kodik_aired": clean_int(data.get("episodes_aired")),
+        "votes_kinopoisk": data.get("kinopoisk_votes"),
         "score_kinopoisk": data.get("kinopoisk_rating"),
         "kodik_screenshots": data.get("screenshots"),
     }

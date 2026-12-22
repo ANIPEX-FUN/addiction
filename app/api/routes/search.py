@@ -58,7 +58,7 @@ async def search(
         "source": source_norm,
     }
     key_digest = hashlib.sha256(orjson.dumps(cache_params, option=orjson.OPT_SORT_KEYS)).hexdigest()[:24]
-    cache_key = f"search:{key_digest}"
+    cache_key = f"search:v2:{key_digest}"
     cached = await cache.get_json(cache_key, scope=request.scope)
     cached_response = get_cached(request, cache, cached)
     if cached_response is not None:
@@ -105,7 +105,7 @@ async def search(
         meta = local_meta(job_id=job_id, refresh_queued=refresh_queued)
         payload = payload_with_meta(
             {
-                "items": await list_items(session, items),
+                "items": await list_items(session, items, include_short_description=True),
                 "total": total,
                 "limit": limit,
                 "offset": offset,

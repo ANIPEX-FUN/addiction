@@ -1,15 +1,19 @@
 """Source and link resolution jobs. All writes remain in the ingestion transaction."""
 
 import asyncio
+import logging
 from dataclasses import replace
 from datetime import timedelta
 
 from sqlalchemy import select, update
 
 from app.core.metrics import KODIK_TOKEN_VALID
-from app.domain.models import AnimeExternalId, Job, SourceState, Translation
+from app.domain.models import Anime, AnimeExternalId, Job, SourceState, Translation
+from app.domain.playback import playback_ids, playback_seasons
 from app.ingestion.adapters import animego as ag
 from app.ingestion.adapters import kodik as ko
+from app.ingestion.adapters.embeds import EMBED_PROVIDERS, expand_episode
+from app.ingestion.adapters.players import PROVIDERS, resolve_extra
 from app.ingestion.contracts import InvalidPayloadError, UpstreamHTTPError
 from app.ingestion.mirror import (
     replace_schedule_entries,
@@ -152,37 +156,103 @@ async def resolve_links(ctx, job):
     payload = job.payload
     anime_id = int(payload["anime_id"])
     source = payload.get("source")
+    if source == "cvh":
+        source = "cdnvideohub"
     async with ctx.session_factory() as session:
+        anime = await session.get(Anime, anime_id)
+        if anime is None:
+            raise InvalidPayloadError("unknown anime")
+        ids = await playback_ids(session, anime)
+        seasons = await playback_seasons(session, ids, payload.get("season", 1))
         if payload.get("translation_id"):
             tr = await session.get(Translation, payload["translation_id"])
-            if not tr or tr.anime_id != anime_id or (source and tr.source != source):
+            if not tr or tr.anime_id not in ids or (source and tr.source != source):
                 raise InvalidPayloadError("translation does not belong to this anime/source")
             source = tr.source
-        ids = {
-            r.source: r.external_id
-            for r in await session.scalars(select(AnimeExternalId).where(AnimeExternalId.anime_id == anime_id))
-        }
+            ids = [tr.anime_id]
+        refs = list(await session.scalars(select(AnimeExternalId).where(AnimeExternalId.anime_id.in_(ids))))
         kodik = await session.get(SourceState, "kodik")
-        if (
-            (not source or source == "kodik")
-            and kodik
-            and kodik.enabled
-            and kodik.token_checked_at
-            and ("shikimori" in ids or "kodik" in ids)
-        ):
-            await enqueue(
-                session, "resolve_stream", "kodik", {**payload, "external_id": ids.get("shikimori") or ids["kodik"]}
-            )
-            await session.commit()
-            dispatched = True
-        else:
-            dispatched = False
-    if payload.get("season", 1) == 1:
-        for name, handler in (("aniliberty", handle_aniliberty_sync_anime), ("animego", animego_job)):
-            if name in ids and (not source or name == source):
-                await handler(
-                    replace(ctx, source=name), Job(kind="resolve_stream", payload={**payload, "external_id": ids[name]})
+        dispatched = False
+        if source in (None, "kodik") and kodik and kodik.enabled and kodik.token_checked_at:
+            targets = [r for r in refs if r.source == "shikimori"] or [r for r in refs if r.source == "kodik"]
+            for ref in targets:
+                await enqueue(
+                    session,
+                    "resolve_stream",
+                    "kodik",
+                    {
+                        **payload,
+                        "anime_id": ref.anime_id,
+                        "external_id": ref.external_id,
+                    },
                 )
                 dispatched = True
+            if dispatched:
+                await session.commit()
+
+    handlers = {"aniliberty": handle_aniliberty_sync_anime, "animego": animego_job}
+    calls = []
+    names = []
+    if 1 in seasons:
+        for ref in refs:
+            name = ref.source
+            if name in handlers and (
+                source in (None, name) or (source in EMBED_PROVIDERS | {"alloha"} and name == "animego")
+            ):
+                names.append(name)
+                calls.append(
+                    handlers[name](
+                        replace(ctx, source=name),
+                        Job(
+                            kind="resolve_stream",
+                            payload={
+                                **payload,
+                                "anime_id": ref.anime_id,
+                                "external_id": ref.external_id,
+                                "season": 1,
+                            },
+                        ),
+                    )
+                )
+    owner = next((ref for ref in refs if ref.anime_id == anime_id), None)
+    if not owner and refs and source in PROVIDERS:
+        owner = refs[0]
+        async with ctx.session_factory() as session:
+            anime = await session.get(Anime, owner.anime_id)
+    if ctx.settings.extra_players and owner and anime.year and (anime.title_ru or anime.title_en) and seasons[-1] > 0:
+        for name in PROVIDERS:
+            if name == "anilib" and not ctx.settings.anilib_token:
+                continue
+            if name != "alloha" and 1 not in seasons:
+                continue
+            embedded = name == "anixart" and source in {"aksor","sibnet", "vk", "vkvideo", "sovetromantica"}
+            if (not embedded and source not in (None, name)) or (name == "alloha" and not ctx.settings.alloha_token):
+                continue
+            names.append(name)
+            calls.append(
+                resolve_extra(ctx, name, anime, owner, int(payload["number"]), seasons[-1] if name == "alloha" else 1)
+            )
+    failures = []
+    for name, result in zip(names, await asyncio.gather(*calls, return_exceptions=True), strict=True):
+        if isinstance(result, asyncio.CancelledError):
+            raise result
+        if isinstance(result, Exception):
+            failures.append(result)
+            logging.getLogger(__name__).warning(
+                "Stream lookup failed anime=%s source=%s error=%s", anime_id, name, type(result).__name__
+            )
+        elif result is not False:
+            dispatched = True
+    if ctx.settings.playback_resolver_url or (
+        ctx.settings.extra_players and source in EMBED_PROVIDERS | {None, "animego", "anixart"}
+    ):
+        try:
+            async with asyncio.timeout(15):
+                if await expand_episode(ctx, ids, seasons, payload, source):
+                    dispatched = True
+        except TimeoutError:
+            logging.getLogger(__name__).warning("Embed lookup timed out anime=%s", anime_id)
     if not dispatched:
+        if failures:
+            raise failures[0]
         raise InvalidPayloadError("No eligible stream source for this episode")
