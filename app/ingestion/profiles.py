@@ -164,3 +164,42 @@ def from_shiki(m):
         if e.get("anime")
     ]
     start = m.get("airedOn") or {}
+    return compact(
+        dict(
+            title_ru=m.get("russian"),
+            title_en=m.get("english") or m.get("name"),
+            title_jp=m.get("japanese"),
+            aliases=strings([m.get("name"), m.get("english"), m.get("japanese"), *(m.get("synonyms") or [])]),
+            year=start.get("year"),
+            aired_on=iso(start),
+            released_on=iso(m.get("releasedOn")),
+            description=clean(m.get("description")),
+            language="ru",
+            kind=m.get("kind"),
+            status=m.get("status"),
+            rating=m.get("rating"),
+            episodes_total=m.get("episodes"),
+            episodes_aired=m.get("episodesAired"),
+            episode_duration=m.get("duration"),
+            score=m.get("score"),
+            franchise=m.get("franchise"),
+            poster_url=(m.get("poster") or {}).get("originalUrl"),
+            genres=strings(g.get("russian") or g.get("name") for g in m.get("genres") or []),
+            studios=strings(s.get("name") for s in m.get("studios") or []),
+            screenshots=[
+                dict(original=s["originalUrl"], preview=s.get("x332Url"))
+                for s in m.get("screenshots") or []
+                if s.get("originalUrl")
+            ],
+            trailers=[
+                v for v in m.get("videos") or [] if v.get("kind") in ("pv", "trailer", "teaser", "cm") and v.get("url")
+            ],
+            staff=staff,
+            characters=characters,
+            related=related,
+        )
+    )
+
+
+async def save_profile(session, anime_id, source, data, refs=None, fetched_at=None):
+    """Merge under a row lock. Never reassign a provider ID or replace a newer snapshot."""
