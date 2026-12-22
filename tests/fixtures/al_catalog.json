@@ -1,0 +1,296 @@
+{
+  "data": [
+    {
+      "id": 10329,
+      "type": {
+        "value": "TV",
+        "description": "ТВ"
+      },
+      "year": 2026,
+      "name": {
+        "main": "Некий ITEM тёмной стороны",
+        "english": "Toaru Anbu no Item",
+        "alternative": null
+      },
+      "alias": "toaru-anbu-no-item",
+      "season": {
+        "value": "autumn",
+        "description": "Осень"
+      },
+      "shikimori": {
+        "id": 61014,
+        "url": "https://shikimori.io/animes/61014",
+        "votes": 246,
+        "rating": 7.67
+      },
+      "mal": {
+        "id": 61014,
+        "url": "https://myanimelist.net/anime/61014",
+        "votes": 3817,
+        "rating": 7.36
+      },
+      "rating": {
+        "average": 8.83,
+        "votes": 65,
+        "distribution": {
+          "1": 1,
+          "2": 0,
+          "3": 1,
+          "4": 0,
+          "5": 0,
+          "6": 4,
+          "7": 4,
+          "8": 9,
+          "9": 14,
+          "10": 32
+        }
+      },
+      "poster": {
+        "src": "/storage/releases/posters/10329/HkOfY3XFdQytm3vAzpaQDoSX1vOQt1Hv.jpg",
+        "preview": "/storage/releases/posters/10329/HkOfY3XFdQytm3vAzpaQDoSX1vOQt1Hv.jpg",
+        "thumbnail": "/storage/releases/posters/10329/GG6ZlYsbbIZbMwl64lUpRSP2WfwsWRWI.jpg",
+        "optimized": {
+          "src": "/storage/releases/posters/10329/30MvQ6w8d7PgoxednzfGEZmZ2gjOMdPt.webp",
+          "preview": "/storage/releases/posters/10329/30MvQ6w8d7PgoxednzfGEZmZ2gjOMdPt.webp",
+          "thumbnail": "/storage/releases/posters/10329/Czs2Mtq0wMSVm2ibn9Wpb5ffIe3I03uA.webp"
+        }
+      },
+      "fresh_at": "2026-12-22T13:16:22+00:00",
+      "created_at": "2026-08-18T22:55:37+00:00",
+      "updated_at": "2026-12-22T11:15:05+00:00",
+      "is_ongoing": true,
+      "age_rating": {
+        "value": "R16_PLUS",
+        "label": "16+",
+        "is_adult": false,
+        "description": "Для людей, достигших возраста шестнадцати лет (16+)"
+      },
+      "publish_day": {
+        "value": 2,
+        "description": "Вторник"
+      },
+      "description": "История разворачивается в Академии-сити — городе, где сверхспособности признаны официальной наукой. Но за внешним спокойствием скрывается тёмная сторона, где выполняются секретные миссии, о которых никогда не узнает публика.\r\nВ этом подполье действует элитный отряд «ITEM». В него входят четыре девушки: Рико, которая может отслеживать сигналы способностей; Френда, специалистка по взрывчатке и ловушкам; Саяи, управляющая азотом и отвечающая за защиту; и лидер группы — Сизури, одна из семи сильнейших экстрасенсов города.\r\nДевушки живут во тьме Академии-сити и без лишних слов выполняют приказы. Их история — это встреча, дружба и тень надвигающейся трагедии, которая заставит поставить на кон всё.",
+      "notification": null,
+      "episodes_total": 11,
+      "external_player": null,
+      "is_in_production": true,
+      "is_blocked_by_geo": false,
+      "is_blocked_by_copyrights": false,
+      "is_comments_closed": false,
+      "comments_count": 14,
+      "added_in_users_favorites": 2956,
+      "average_duration_of_episode": 24,
+      "added_in_planned_collection": 322,
+      "added_in_watched_collection": 6,
+      "added_in_watching_collection": 281,
+      "added_in_postponed_collection": 22,
+      "added_in_abandoned_collection": 17,
+      "genres": [
+        {
+          "id": 22,
+          "name": "Фантастика",
+          "image": {
+            "preview": "/storage/anime/genres/images/22/a4DqRwvPzDrfgTsKTpFanDAuYGRjp0QL.jpg",
+            "thumbnail": "/storage/anime/genres/images/22/rZ6nmcNBekrw4LXslvo2eK1RYe9X4ELu.jpg",
+            "optimized": {
+              "preview": "/storage/anime/genres/images/22/J35jVQt6eBDGlrFteQinIkL715GdN1xp.webp",
+              "thumbnail": "/storage/anime/genres/images/22/JxeysBziy3sjSqOtkf9ZCW2gssPV9DRA.webp"
+            }
+          },
+          "total_releases": 274
+        },
+        {
+          "id": 14,
+          "name": "Экшен",
+          "image": {
+            "preview": "/storage/anime/genres/images/14/J9ou9G24zn52rBT56xS97d6edBtCKuhk.jpg",
+            "thumbnail": "/storage/anime/genres/images/14/CTkgLBcRUdQpGmpWo83NzYDCNt2icSg7.jpg",
+            "optimized": {
+              "preview": "/storage/anime/genres/images/14/Go3wt8lgNzQ3kYpqqsvnUgEGdsPtg1aa.webp",
+              "thumbnail": "/storage/anime/genres/images/14/e4z8TrllSofFxu7urymxIJjgX4e5xP6D.webp"
+            }
+          },
+          "total_releases": 720
+        }
+      ]
+    },
+    {
+      "id": 10321,
+      "type": {
+        "value": "TV",
+        "description": "ТВ"
+      },
+      "year": 2026,
+      "name": {
+        "main": "Ранма 1/2 (2024) 3",
+        "english": "Ranma ½ (2024) 3rd Season",
+        "alternative": null
+      },
+      "alias": "ranma-2024-3rd-season",
+      "season": {
+        "value": "autumn",
+        "description": "Осень"
+      },
+      "shikimori": {
+        "id": 63801,
+        "url": "https://shikimori.io/animes/63801",
+        "votes": 247,
+        "rating": 7.74
+      },
+      "mal": {
+        "id": 63801,
+        "url": "https://myanimelist.net/anime/63801",
+        "votes": 5928,
+        "rating": 7.87
+      },
+      "rating": {
+        "average": 9.16,
+        "votes": 85,
+        "distribution": {
+          "1": 3,
+          "2": 0,
+          "3": 0,
+          "4": 1,
+          "5": 0,
+          "6": 1,
+          "7": 5,
+          "8": 5,
+          "9": 9,
+          "10": 61
+        }
+      },
+      "poster": {
+        "src": "/storage/releases/posters/10321/vxViXQ6ZcxidCbQ1B5tvB0z2fLx6XaL0.jpg",
+        "preview": "/storage/releases/posters/10321/vxViXQ6ZcxidCbQ1B5tvB0z2fLx6XaL0.jpg",
+        "thumbnail": "/storage/releases/posters/10321/Saz2jmb97allk9zyrszI4ajYT6JJPwYG.jpg",
+        "optimized": {
+          "src": "/storage/releases/posters/10321/oXFAelElzFJlWE6IgnFUjl1OtHOrCs2y.webp",
+          "preview": "/storage/releases/posters/10321/oXFAelElzFJlWE6IgnFUjl1OtHOrCs2y.webp",
+          "thumbnail": "/storage/releases/posters/10321/jbdPD79dJiI4F5hSmh0JJMbV1TjSTEhZ.webp"
+        }
+      },
+      "fresh_at": "2026-12-22T13:06:20+00:00",
+      "created_at": "2026-08-18T22:51:40+00:00",
+      "updated_at": "2026-12-22T12:36:03+00:00",
+      "is_ongoing": false,
+      "age_rating": {
+        "value": "R16_PLUS",
+        "label": "16+",
+        "is_adult": false,
+        "description": "Для людей, достигших возраста шестнадцати лет (16+)"
+      },
+      "publish_day": {
+        "value": 3,
+        "description": "Среда"
+      },
+      "description": "Ранма Саотомэ — мастер боевых искусств, который из-за проклятия превращается в девушку от холодной воды, а горячая возвращает его в прежний облик. Отец Ранмы и глава семьи Тэндо договорились о его помолвке с одной из трёх дочерей. Выбор падает на младшую — Аканэ, которая недолюбливает парней.\r\nТеперь Ранма и Аканэ вынуждены называться женихом и невестой, хотя их отношения больше похожи на поле боя. Помимо Аканэ, на Ранму претендуют и другие девушки, а его главный соперник Рёга Хибики начинает осваивать смертоносную технику. Ранме предстоит вновь доказать, что он достоин звания сильнейшего бойца.",
+      "notification": null,
+      "episodes_total": 12,
+      "external_player": null,
+      "is_in_production": true,
+      "is_blocked_by_geo": false,
+      "is_blocked_by_copyrights": false,
+      "is_comments_closed": false,
+      "comments_count": 6,
+      "added_in_users_favorites": 1523,
+      "average_duration_of_episode": 24,
+      "added_in_planned_collection": 115,
+      "added_in_watched_collection": 30,
+      "added_in_watching_collection": 224,
+      "added_in_postponed_collection": 7,
+      "added_in_abandoned_collection": 6,
+      "genres": [
+        {
+          "id": 4,
+          "name": "Сёнен",
+          "image": {
+            "preview": "/storage/anime/genres/images/4/oAQLJ2m8Avg6WjnP8Rog5Y5jrhakGDcn.jpg",
+            "thumbnail": "/storage/anime/genres/images/4/cUHVpvCoFBu21g9jvg1i84o1sSrEcmjo.jpg",
+            "optimized": {
+              "preview": "/storage/anime/genres/images/4/O1OfljPnCHTbJBDMFGQ5gGRkoKUPqDhc.webp",
+              "thumbnail": "/storage/anime/genres/images/4/Ht1MUCZDOvpeQzqLJmFwLU8Mb7TDEI4n.webp"
+            }
+          },
+          "total_releases": 336
+        },
+        {
+          "id": 14,
+          "name": "Экшен",
+          "image": {
+            "preview": "/storage/anime/genres/images/14/J9ou9G24zn52rBT56xS97d6edBtCKuhk.jpg",
+            "thumbnail": "/storage/anime/genres/images/14/CTkgLBcRUdQpGmpWo83NzYDCNt2icSg7.jpg",
+            "optimized": {
+              "preview": "/storage/anime/genres/images/14/Go3wt8lgNzQ3kYpqqsvnUgEGdsPtg1aa.webp",
+              "thumbnail": "/storage/anime/genres/images/14/e4z8TrllSofFxu7urymxIJjgX4e5xP6D.webp"
+            }
+          },
+          "total_releases": 720
+        },
+        {
+          "id": 1,
+          "name": "Комедия",
+          "image": {
+            "preview": "/storage/anime/genres/images/1/aBe0ct683jz0oBokJwALzUzCrv7THlAY.jpg",
+            "thumbnail": "/storage/anime/genres/images/1/ZN3c3YBEaezmX2Kp3vqUOGq6peU7HEL4.jpg",
+            "optimized": {
+              "preview": "/storage/anime/genres/images/1/TbMEsc7JlXMNNctV0e0cMctK1IeBuO2J.webp",
+              "thumbnail": "/storage/anime/genres/images/1/AOzQuWl8Ctp1zBs5i5SOOQYGrUFnFe9c.webp"
+            }
+          },
+          "total_releases": 698
+        },
+        {
+          "id": 11,
+          "name": "Романтика",
+          "image": {
+            "preview": "/storage/anime/genres/images/11/ZWB3LtjtYI6EdLyQZWjnWTyInHWIPY0Z.jpg",
+            "thumbnail": "/storage/anime/genres/images/11/HobjKFE2to9435kPFL64K4shxZDjclp0.jpg",
+            "optimized": {
+              "preview": "/storage/anime/genres/images/11/FzjmzSHYvfZ1czjdIZ2f2S09n7QTzfte.webp",
+              "thumbnail": "/storage/anime/genres/images/11/gEAknFk5RqY1lsKcW3T7rcXPbqMqyQVq.webp"
+            }
+          },
+          "total_releases": 492
+        },
+        {
+          "id": 7,
+          "name": "Школа",
+          "image": {
+            "preview": "/storage/anime/genres/images/7/lfSinxFKrA5c4jeA9TOIh5no4GRxnx4k.jpg",
+            "thumbnail": "/storage/anime/genres/images/7/7TY3GWcnfeq39wYrgX22FBkI9zgmrAmn.jpg",
+            "optimized": {
+              "preview": "/storage/anime/genres/images/7/rf3s2vEAYL0NEZwNfScyqxeCsQPe0h7f.webp",
+              "thumbnail": "/storage/anime/genres/images/7/3OyvDe7HhHa096lYoqbHAB9LsGrOrXlL.webp"
+            }
+          },
+          "total_releases": 381
+        },
+        {
+          "id": 23,
+          "name": "Этти",
+          "image": {
+            "preview": "/storage/anime/genres/images/23/XhRmTcKy6tZF0EY76JijDLZt9dv8H31o.jpg",
+            "thumbnail": "/storage/anime/genres/images/23/cHiLR7PR1xUIVTFvGZYuMG0MTdIx7cGr.jpg",
+            "optimized": {
+              "preview": "/storage/anime/genres/images/23/WnCWKyC5Uod3TEXgMtmln7YuhfNFI3G8.webp",
+              "thumbnail": "/storage/anime/genres/images/23/cBHOBcFaUQZR7PEpUw60LQIHcjeWRot5.webp"
+            }
+          },
+          "total_releases": 119
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "pagination": {
+      "total": 1918,
+      "count": 2,
+      "per_page": 2,
+      "current_page": 1,
+      "total_pages": 959,
+      "links": {
+        "next": "https://aniliberty.top/api/v1/anime/catalog/releases?limit=2&page=2"
+      }
+    }
+  }
+}

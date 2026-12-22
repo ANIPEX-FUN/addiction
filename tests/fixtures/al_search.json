@@ -1,0 +1,174 @@
+[
+  {
+    "id": 9542,
+    "type": {
+      "value": "TV",
+      "description": "ТВ"
+    },
+    "year": 2023,
+    "name": {
+      "main": "Провожающая в последний путь Фрирен",
+      "english": "Sousou no Frieren",
+      "alternative": null
+    },
+    "alias": "sousou-no-frieren",
+    "season": {
+      "value": "autumn",
+      "description": "Осень"
+    },
+    "shikimori": {
+      "id": 52991,
+      "url": "https://shikimori.io/animes/52991",
+      "votes": 72722,
+      "rating": 8.83
+    },
+    "mal": {
+      "id": 52991,
+      "url": "https://myanimelist.net/anime/52991",
+      "votes": 962638,
+      "rating": 9.24
+    },
+    "rating": {
+      "average": 9.45,
+      "votes": 110,
+      "distribution": {
+        "1": 3,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 1,
+        "6": 1,
+        "7": 3,
+        "8": 4,
+        "9": 8,
+        "10": 90
+      }
+    },
+    "poster": {
+      "src": "/storage/releases/posters/9542/PaDTDJMU3ybqwWr5BRXydhSM8qbwIhBd.jpg",
+      "preview": "/storage/releases/posters/9542/PaDTDJMU3ybqwWr5BRXydhSM8qbwIhBd.jpg",
+      "thumbnail": "/storage/releases/posters/9542/9Ac5I0uawVr2Esvih7EMuEYXRH2WRkvq.jpg",
+      "optimized": {
+        "src": "/storage/releases/posters/9542/8UGD4dHHp1kdjquBph2CUSk9pLNsGtYw.webp",
+        "preview": "/storage/releases/posters/9542/8UGD4dHHp1kdjquBph2CUSk9pLNsGtYw.webp",
+        "thumbnail": "/storage/releases/posters/9542/SA4cK46Ew9aZtHN22WT2j0aFjKDsPHqI.webp"
+      }
+    },
+    "fresh_at": "2024-03-23T10:08:42+00:00",
+    "created_at": "2023-08-21T20:15:30+00:00",
+    "updated_at": "2024-08-02T19:57:34+00:00",
+    "is_ongoing": false,
+    "age_rating": {
+      "value": "R16_PLUS",
+      "label": "16+",
+      "is_adult": false,
+      "description": "Для людей, достигших возраста шестнадцати лет (16+)"
+    },
+    "publish_day": {
+      "value": 6,
+      "description": "Суббота"
+    },
+    "description": "После десяти лет странствий группа искателей приключений вместе с волшебницей Фрирен одолели короля демонов, освободив мир от гнёта монстров. Имена героев увековечены в легендах и балладах, и теперь их ждёт спокойная размеренная жизнь до самой старости. Но у Фрирен другая судьба. Она эльф, и способна прожить больше тысячи лет. Человеческая жизнь для неё — лишь мгновение, поэтому, не успев опомниться, она остаётся совсем одна.\r\nЭто история о неизменной героине, путешествующей в постоянно меняющемся мире, и пытающейся скрыться от теней прошлого, которые её преследуют.",
+    "notification": null,
+    "episodes_total": 28,
+    "external_player": "//aniqit.com/serial/54001/4430312186765754f248dc8c4f8c9313/720p?translations=false",
+    "is_in_production": false,
+    "is_blocked_by_geo": false,
+    "is_blocked_by_copyrights": false,
+    "is_comments_closed": false,
+    "comments_count": 1300,
+    "added_in_users_favorites": 32179,
+    "average_duration_of_episode": 24,
+    "added_in_planned_collection": 1057,
+    "added_in_watched_collection": 6642,
+    "added_in_watching_collection": 696,
+    "added_in_postponed_collection": 169,
+    "added_in_abandoned_collection": 176
+  },
+  {
+    "id": 10085,
+    "type": {
+      "value": "TV",
+      "description": "ТВ"
+    },
+    "year": 2026,
+    "name": {
+      "main": "Провожающая в последний путь Фрирен 2",
+      "english": "Sousou no Frieren 2nd Season",
+      "alternative": null
+    },
+    "alias": "sousou-no-frieren-2nd-season",
+    "season": {
+      "value": "winter",
+      "description": "Зима"
+    },
+    "shikimori": {
+      "id": 59978,
+      "url": "https://shikimori.io/animes/59978",
+      "votes": 24271,
+      "rating": 8.51
+    },
+    "mal": {
+      "id": 59978,
+      "url": "https://myanimelist.net/anime/59978",
+      "votes": 324261,
+      "rating": 8.83
+    },
+    "rating": {
+      "average": 9.57,
+      "votes": 120,
+      "distribution": {
+        "1": 1,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 2,
+        "7": 3,
+        "8": 5,
+        "9": 16,
+        "10": 93
+      }
+    },
+    "poster": {
+      "src": "/storage/releases/posters/10085/RuA0F7yN3SMDZe8njVqZVIFB0TDOYXUX.jpg",
+      "preview": "/storage/releases/posters/10085/RuA0F7yN3SMDZe8njVqZVIFB0TDOYXUX.jpg",
+      "thumbnail": "/storage/releases/posters/10085/WBMPYNIW9culrqJL2nhV3IGCFGNfvIRU.jpg",
+      "optimized": {
+        "src": "/storage/releases/posters/10085/pdQFRI7xYXrZXNNIuuTvZztp9YmpMZXM.webp",
+        "preview": "/storage/releases/posters/10085/pdQFRI7xYXrZXNNIuuTvZztp9YmpMZXM.webp",
+        "thumbnail": "/storage/releases/posters/10085/zKNYhDSNLgzJNTvGwHeH0E5BSrkivy3f.webp"
+      }
+    },
+    "fresh_at": "2026-03-28T14:19:32+00:00",
+    "created_at": "2025-11-27T23:30:01+00:00",
+    "updated_at": "2026-05-06T08:59:05+00:00",
+    "is_ongoing": false,
+    "age_rating": {
+      "value": "R16_PLUS",
+      "label": "16+",
+      "is_adult": false,
+      "description": "Для людей, достигших возраста шестнадцати лет (16+)"
+    },
+    "publish_day": {
+      "value": 6,
+      "description": "Суббота"
+    },
+    "description": "Это рассказ о жизни и смерти, о холоде бесстрастия и горячих слезах разлуки.\r\nВремена меняются, но истории о людях, о героях и великих делах продолжают и продолжают повторяться. Новое путешествие Фрирен, внешне равнодушной, но в душе полной пылающих воспоминаний, по её личным ощущениям только начинается. Для неё время не бурный поток, а тихий океан.\r\nЛета и зимы проходят незаметно, и вот её ученица Ферн уже не только повзрослела, но и получила звание архимага, а Старк, волей судьбы ставший частью нового отряда приключенцев, обрёл силу, которой её прошлые соратники — Гиммель с Айзеном — могли бы только позавидовать.\r\nИ теперь путь троицы лежит туда, где закончилась история героев прошлого — в земли повелителя демонов.",
+    "notification": null,
+    "episodes_total": 10,
+    "external_player": null,
+    "is_in_production": false,
+    "is_blocked_by_geo": false,
+    "is_blocked_by_copyrights": false,
+    "is_comments_closed": false,
+    "comments_count": 141,
+    "added_in_users_favorites": 17110,
+    "average_duration_of_episode": 24,
+    "added_in_planned_collection": 1168,
+    "added_in_watched_collection": 3787,
+    "added_in_watching_collection": 1458,
+    "added_in_postponed_collection": 66,
+    "added_in_abandoned_collection": 37
+  }
+]

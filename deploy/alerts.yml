@@ -1,0 +1,46 @@
+groups:
+  - name: addiction-mirror
+    rules:
+      - alert: ApiUpstreamCall
+        expr: upstream_calls_from_api_total{service="api"} > 0
+        labels: {severity: critical}
+      - alert: MirrorTargetDown
+        expr: up == 0
+        for: 2m
+      - alert: SourceCircuitOpen
+        expr: circuit_breaker_state == 2
+        for: 30s
+      - alert: SourceHttpFailures
+        expr: sum by (source) (increase(upstream_requests_total{result=~"rate_limited|http_error|timeout|network_error"}[5m])) > 5
+      - alert: MirrorQueueLag
+        expr: max by (source) (queue_age_seconds) > 60
+        for: 5m
+      - alert: MirrorSyncLate
+        expr: time() - sync_last_success_timestamp{operation=~"sync_schedule|sync_updates|sync_season"} > 1800
+        for: 2m
+      - alert: ApiLatencyHigh
+        expr: histogram_quantile(0.99, sum by (le, route) (rate(http_request_duration_seconds_bucket[5m]))) > 0.3
+        for: 5m
+      - alert: MirrorStaleResponses
+        expr: sum(rate(stale_served_total{service="api"}[5m])) / sum(rate(http_requests_total{service="api"}[5m])) > 0.2
+        for: 5m
+      - alert: MirrorDatabaseUnavailable
+        expr: db_available{service="api"} == 0
+        for: 1m
+      - alert: MirrorRedisUnavailable
+        expr: redis_available{service="api"} == 0
+        for: 1m
+
+      - alert: MirrorAdmissionOverload
+        expr: sum(increase(admission_total{result=~"shed|queue_shed"}[5m])) > 0
+      - alert: MirrorQuotaDegraded
+        expr: sum(increase(admission_total{result="fail_open"}[5m])) > 3
+      - alert: KodikValidationFailed
+        expr: sum(increase(jobs_total{source="kodik",kind=~"refresh_kodik_token|validate_token",state=~"failed|dead"}[1h])) > 0
+
+      - alert: SnapshotRetentionStalled
+        expr: time() - retention_last_success_timestamp{instance="scheduler:9101"} > 300
+        for: 5m
+      - alert: CanaryErrors
+        expr: sum(rate(http_requests_total{deployment="candidate",status=~"5.."}[5m])) / sum(rate(http_requests_total{deployment="candidate"}[5m])) > 0.001
+        for: 2m

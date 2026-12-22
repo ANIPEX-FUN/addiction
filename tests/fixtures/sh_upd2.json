@@ -1,0 +1,59 @@
+[
+  {
+    "id": 65444,
+    "name": "Orochi: Seventh Echoes Pilot Film",
+    "russian": "Ороти: Седьмое эхо — Пилотный выпуск",
+    "image": {
+      "original": "/uploads/poster/animes/65444/main_alt-6f489618cd5cfff4f73065c48763dac2.jpeg",
+      "preview": "/uploads/poster/animes/65444/preview_alt-164ce5a017499947a78e4cd3e0b47f47.jpeg",
+      "x96": "/uploads/poster/animes/65444/mini_alt_2x-ec6c15834b22e34e21bc5620c56021de.jpeg",
+      "x48": "/uploads/poster/animes/65444/mini_alt-dd95d6cd725ab5b48ed9593bfc8a17c8.jpeg"
+    },
+    "url": "/animes/65444-orochi-seventh-echoes-pilot-film",
+    "kind": "ona",
+    "score": "0",
+    "status": "released",
+    "aired_on": "2026-11-13",
+    "released_on": null,
+    "episodes": 1,
+    "episodes_aired": 0
+  },
+  {
+    "id": 65450,
+    "name": "Re:Zero kara Hajimeru Isekai Seikatsu 5th Season",
+    "russian": "Re:Zero. Жизнь с нуля в альтернативном мире 5",
+    "image": {
+      "original": "/uploads/poster/animes/65450/main_alt-1dfd692c6fa9ae936295848b2783a47e.jpeg",
+      "preview": "/uploads/poster/animes/65450/preview_alt-045151a788f1da8eafaabd7d576ffdd7.jpeg",
+      "x96": "/uploads/poster/animes/65450/mini_alt_2x-559c127162320a48cfadfcafae723db8.jpeg",
+      "x48": "/uploads/poster/animes/65450/mini_alt-f5184c18d458988d0888f361260ba574.jpeg"
+    },
+    "url": "/animes/65450-re-zero-kara-hajimeru-isekai-seikatsu-5th-season",
+    "kind": "tv",
+    "score": "0",
+    "status": "anons",
+    "aired_on": null,
+    "released_on": null,
+    "episodes": 0,
+    "episodes_aired": 0
+  },
+  {
+    "id": 65451,
+    "name": "Atashin'chi Next 3rd Season",
+    "russian": "Моя семья: Продолжение 3",
+    "image": {
+      "original": "/uploads/poster/animes/65451/main_alt-59737e62d85bba2759d57194c4d2873b.jpeg",
+      "preview": "/uploads/poster/animes/65451/preview_alt-4e08f210b9c52810595a4b0e4a827470.jpeg",
+      "x96": "/uploads/poster/animes/65451/mini_alt_2x-7a733c1f1f9cdf9f7c617135e2583366.jpeg",
+      "x48": "/uploads/poster/animes/65451/mini_alt-a0df6f56d806b8a9743704b995257444.jpeg"
+    },
+    "url": "/animes/65451-atashin-chi-next-3rd-season",
+    "kind": "ona",
+    "score": "0",
+    "status": "anons",
+    "aired_on": "2027-01-01",
+    "released_on": null,
+    "episodes": 0,
+    "episodes_aired": 0
+  }
+]

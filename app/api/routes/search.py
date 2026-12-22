@@ -1,0 +1,121 @@
+from __future__ import annotations
+
+import hashlib
+from typing import Any
+
+import orjson
+from fastapi import APIRouter, Depends, Query, Request
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.api.deps import get_app_settings, get_cache, verify_api_key
+from app.api.responses import api_response, payload_with_meta
+from app.api.schemas.common import SearchResponse
+from app.api.services.freshness import (
+    cache_ttl_for,
+    get_cached,
+    local_meta,
+    try_enqueue_refresh,
+)
+from app.core.config import Settings
+from app.core.db import get_session
+from app.core.errors import AppError
+from app.core.redis import Cache
+from app.domain.refresh import REMOTE_SEARCH_SOURCES, pick_source
+from app.domain.repositories import search_anime
+from app.domain.serializers import anime_list_item
+
+router = APIRouter(prefix="/search", tags=["Search"], dependencies=[Depends(verify_api_key)])
+
+
+@router.get("", response_model=SearchResponse, summary="Локальный поиск по зеркалу")
+async def search(
+    request: Request,
+    q: str = Query(..., min_length=1, max_length=100, description="Название аниме или его часть"),
+    limit: int = Query(20, ge=1, le=100),
+    offset: int = Query(0, ge=0, le=10_000),
+    kind: str | None = Query(None, max_length=32),
+    status: str | None = Query(None, max_length=32),
+    year: int | None = Query(None, ge=1900, le=2100),
+    source: str | None = Query(None, max_length=32),
+    session: AsyncSession = Depends(get_session),
+    cache: Cache = Depends(get_cache),
+    settings: Settings = Depends(get_app_settings),
+) -> Any:
+    query = q.strip()
+    if not query:
+        raise AppError(400, "bad_arguments", "Query parameter 'q' must not be blank")
+    source_norm = source.strip().lower() if source else None
+    kind_norm = kind.strip().lower() if kind else None
+    status_norm = status.strip().lower() if status else None
+
+    cache_params = {
+        "q": query.lower(),
+        "limit": limit,
+        "offset": offset,
+        "kind": kind_norm,
+        "status": status_norm,
+        "year": year,
+        "source": source_norm,
+    }
+    key_digest = hashlib.sha256(orjson.dumps(cache_params, option=orjson.OPT_SORT_KEYS)).hexdigest()[:24]
+    cache_key = f"search:{key_digest}"
+    cached = await cache.get_json(cache_key, scope=request.scope)
+    cached_response = get_cached(request, cache, cached)
+    if cached_response is not None:
+        return cached_response
+
+    async def load():
+        items, total = await search_anime(
+            session,
+            q=query,
+            limit=limit,
+            offset=offset,
+            kind=kind_norm,
+            status=status_norm,
+            year=year,
+            source=source_norm,
+        )
+        job_id: int | None = None
+        refresh_queued = False
+        if total == 0 and (not source_norm or source_norm in REMOTE_SEARCH_SOURCES):
+            remote_source = pick_source(
+                "remote_search",
+                source_norm,
+                REMOTE_SEARCH_SOURCES,
+                "shikimori",
+            )
+            job_payload = {
+                "query": query,
+                "filters": {
+                    "kind": kind_norm,
+                    "status": status_norm,
+                    "year": year,
+                    "source": source_norm,
+                },
+            }
+            job_id = await try_enqueue_refresh(
+                session,
+                kind="remote_search",
+                source=remote_source,
+                payload=job_payload,
+                max_queue_depth=settings.scheduler_max_queue_depth,
+            )
+            refresh_queued = job_id is not None
+
+        meta = local_meta(job_id=job_id, refresh_queued=refresh_queued)
+        payload = payload_with_meta(
+            {
+                "items": [anime_list_item(anime) for anime in items],
+                "total": total,
+                "limit": limit,
+                "offset": offset,
+            },
+            meta,
+        )
+        if total > 0:
+            ttl = cache_ttl_for("fresh", None, settings, now=None)
+            await cache.set_json(cache_key, payload, ttl)
+        return payload
+
+    payload = await cache.coalesce(cache_key, load)
+    return api_response(request, payload, meta=payload["meta"])

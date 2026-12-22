@@ -1,0 +1,5 @@
+{
+  "data": {
+    "content": "<button class=\"align-items-center d-flex gap-2 list-group-item list-group-item-action mb-1\" data-action=\"anime-player#chooseProvider\" data-anime-player-target=\"provider\" data-player=\"//player.example.invalid/episode/0\" data-provider=\"19\" data-provider-slug=\"kodik\" data-provider-title=\"Kodik\" data-ptranslation=\"99\" data-translation-id=\"99\" data-translation-title=\"РуАниме / DEEP\" type=\"button\">\n<span class=\"text-truncate\">Kodik</span>\n<span class=\"error__player d-none text-danger small text-nowrap\">(ошибка)</span>\n</button><button class=\"align-items-center d-flex gap-2 list-group-item list-group-item-action mb-1\" data-action=\"anime-player#chooseProvider\" data-anime-player-target=\"provider\" data-player=\"//player.example.invalid/episode/1\" data-provider=\"19\" data-provider-slug=\"kodik\" data-provider-title=\"Kodik\" data-ptranslation=\"1\" data-translation-id=\"1\" data-translation-title=\"AniDUB\" type=\"button\">\n<span class=\"text-truncate\">Kodik</span>\n<span class=\"error__player d-none text-danger small text-nowrap\">(ошибка)</span>\n</button>"
+  }
+}

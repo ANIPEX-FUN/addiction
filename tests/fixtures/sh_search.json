@@ -1,0 +1,59 @@
+[
+  {
+    "id": 52991,
+    "name": "Sousou no Frieren",
+    "russian": "Провожающая в последний путь Фрирен",
+    "image": {
+      "original": "/system/animes/original/52991.jpg?1710731127",
+      "preview": "/system/animes/preview/52991.jpg?1710731127",
+      "x96": "/system/animes/x96/52991.jpg?1710731127",
+      "x48": "/system/animes/x48/52991.jpg?1710731127"
+    },
+    "url": "/animes/52991-sousou-no-frieren",
+    "kind": "tv",
+    "score": "9.24",
+    "status": "released",
+    "aired_on": "2023-09-29",
+    "released_on": "2024-03-22",
+    "episodes": 28,
+    "episodes_aired": 27
+  },
+  {
+    "id": 59978,
+    "name": "Sousou no Frieren 2nd Season",
+    "russian": "Провожающая в последний путь Фрирен 2",
+    "image": {
+      "original": "/uploads/poster/animes/59978/main_alt-05f96aaa020e1b929c980e0a81ca4752.jpeg",
+      "preview": "/uploads/poster/animes/59978/preview_alt-58fb119acd6cf76ed685f29767dbbb84.jpeg",
+      "x96": "/uploads/poster/animes/59978/mini_alt_2x-dcb97be8b7a8357050aa701f4ae8cbc7.jpeg",
+      "x48": "/uploads/poster/animes/59978/mini_alt-bedf8400b6dbfd5df8f7641417663a6a.jpeg"
+    },
+    "url": "/animes/59978-sousou-no-frieren-2nd-season",
+    "kind": "tv",
+    "score": "8.83",
+    "status": "released",
+    "aired_on": "2026-01-16",
+    "released_on": "2026-03-27",
+    "episodes": 10,
+    "episodes_aired": 10
+  },
+  {
+    "id": 63816,
+    "name": "Sousou no Frieren: Ougonkyou-hen",
+    "russian": "Провожающая в последний путь Фрирен: Золотая земля",
+    "image": {
+      "original": "/uploads/poster/animes/63816/main_alt-99a4e82cda2a56a0168f5c68b56bc2ea.jpeg",
+      "preview": "/uploads/poster/animes/63816/preview_alt-b24586870b8ac07ebb645d81bb40ca0c.jpeg",
+      "x96": "/uploads/poster/animes/63816/mini_alt_2x-bac3b879b7081c7eb1107042aee20251.jpeg",
+      "x48": "/uploads/poster/animes/63816/mini_alt-9656b071c8b95f496c1498014ef4e04c.jpeg"
+    },
+    "url": "/animes/63816-sousou-no-frieren-ougonkyou-hen",
+    "kind": "tv",
+    "score": "0",
+    "status": "anons",
+    "aired_on": null,
+    "released_on": null,
+    "episodes": 0,
+    "episodes_aired": 0
+  }
+]

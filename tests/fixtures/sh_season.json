@@ -1,0 +1,59 @@
+[
+  {
+    "id": 61967,
+    "name": "Black Clover 2nd Season",
+    "russian": "Чёрный клевер 2",
+    "image": {
+      "original": "/uploads/poster/animes/61967/main_alt-f4ef21b07de17c610df25a02e7f20b92.jpeg",
+      "preview": "/uploads/poster/animes/61967/preview_alt-4bbcb9d27d3373532acee9ee57e74363.jpeg",
+      "x96": "/uploads/poster/animes/61967/mini_alt_2x-4ca33aa2fa6abd2e691ff5040a05b83e.jpeg",
+      "x48": "/uploads/poster/animes/61967/mini_alt-892562b0d5136b1a630e2459ffdd8116.jpeg"
+    },
+    "url": "/animes/61967-black-clover-2nd-season",
+    "kind": "tv",
+    "score": "8.900000000",
+    "status": "ongoing",
+    "aired_on": "2026-10-03",
+    "released_on": "2026-12-26",
+    "episodes": 13,
+    "episodes_aired": 12
+  },
+  {
+    "id": 62582,
+    "name": "Seishun Buta Yarou wa Dear Friend no Yume wo Minai",
+    "russian": "Этот глупый свин не понимает мечту дорогой подруги",
+    "image": {
+      "original": "/uploads/poster/animes/62582/main_alt-28087f5ea0617a33249dc918f4390fba.jpeg",
+      "preview": "/uploads/poster/animes/62582/preview_alt-72a7fbef166238bf080847e411d801fa.jpeg",
+      "x96": "/uploads/poster/animes/62582/mini_alt_2x-5d57855e867e1f8ff1ca6895e30439b4.jpeg",
+      "x48": "/uploads/poster/animes/62582/mini_alt-c350d8ea3888bba0bbbe227daa5584c5.jpeg"
+    },
+    "url": "/animes/62582-seishun-buta-yarou-wa-dear-friend-no-yume-wo-minai",
+    "kind": "movie",
+    "score": "8.64",
+    "status": "released",
+    "aired_on": "2026-10-16",
+    "released_on": null,
+    "episodes": 1,
+    "episodes_aired": 0
+  },
+  {
+    "id": 64534,
+    "name": "Koori no Jouheki 2nd Season",
+    "russian": "Ледяная стена 2",
+    "image": {
+      "original": "/uploads/poster/animes/64534/main_alt-b5f6fd7962c537050c2bd82958d8bda7.jpeg",
+      "preview": "/uploads/poster/animes/64534/preview_alt-07900890cf936d9a667e6c92e1c21422.jpeg",
+      "x96": "/uploads/poster/animes/64534/mini_alt_2x-d51c2c90b5220b7bf1979094383f5202.jpeg",
+      "x48": "/uploads/poster/animes/64534/mini_alt-c07a433190aa0a266c9762d7b7430c3f.jpeg"
+    },
+    "url": "/animes/64534-koori-no-jouheki-2nd-season",
+    "kind": "tv",
+    "score": "8.5",
+    "status": "ongoing",
+    "aired_on": "2026-10-02",
+    "released_on": "2026-12-24",
+    "episodes": 13,
+    "episodes_aired": 12
+  }
+]

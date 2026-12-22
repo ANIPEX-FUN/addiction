@@ -1,0 +1,3290 @@
+[
+  {
+    "next_episode": 12,
+    "next_episode_at": "2026-12-22T18:00:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 63431,
+      "name": "Tsuihou sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka suru. Ore wa Buki dake ja Naku, Arayuru Mono ni \"Kyouka Point\" wo Fuyo Dekiru shi, Ore no Ishi de Itsudemo Kouka wo Kaijo Dekiru kedo, Nokotta Hitotachi Daijoubu?",
+      "russian": "Изгнанный читер-чародей наслаждается беззаботной второй жизнью: Я могу накладывать «очки усиления» не только на оружие, но и на что угодно, в любой момент отменяя эффект по собственной воле, а с теми, кто остался, всё нормально?",
+      "image": {
+        "original": "/uploads/poster/animes/63431/main_alt-37b493f2c7a09ea40fa1824c314ecf27.jpeg",
+        "preview": "/uploads/poster/animes/63431/preview_alt-bac92894d1868ba721dae0e5f4b49c9c.jpeg",
+        "x96": "/uploads/poster/animes/63431/mini_alt_2x-8ba76a27c6a989a1dd2bee9a4506a852.jpeg",
+        "x48": "/uploads/poster/animes/63431/mini_alt-f2fd794b0a17dddd515d9cbf2d710d85.jpeg"
+      },
+      "url": "/animes/63431-tsuihou-sareta-cheat-fuyo-majutsushi-wa-kimama-na-second-life-wo-ouka-suru-ore-wa-buki-dake-ja-naku-arayuru-mono-ni-kyouka-point-wo-fuyo-dekiru-shi-ore-no-ishi-de-itsudemo-kouka-wo-kaijo-dekiru-kedo-nokotta-hitotachi-daijoubu",
+      "kind": "tv",
+      "score": "7.300000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-07",
+      "released_on": "2026-12-23",
+      "episodes": 12,
+      "episodes_aired": 11
+    }
+  },
+  {
+    "next_episode": 11,
+    "next_episode_at": "2026-12-22T19:45:00.000+03:00",
+    "duration": 1320,
+    "anime": {
+      "id": 59415,
+      "name": "Dark Machine: The Animation",
+      "russian": "Тёмная машина",
+      "image": {
+        "original": "/uploads/poster/animes/59415/main_alt-a82849ae09fe0c314c57e87f3a407f9c.jpeg",
+        "preview": "/uploads/poster/animes/59415/preview_alt-8b438912f12e02b65c02a833f251409d.jpeg",
+        "x96": "/uploads/poster/animes/59415/mini_alt_2x-7521f23dc251ac90a93c16763f1f2b23.jpeg",
+        "x48": "/uploads/poster/animes/59415/mini_alt-29cb3e1e4ab9169eb2ac4f7242eb3a32.jpeg"
+      },
+      "url": "/animes/59415-dark-machine-the-animation",
+      "kind": "tv",
+      "score": "5.450000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-14",
+      "released_on": "2026-12-23",
+      "episodes": 11,
+      "episodes_aired": 10
+    }
+  },
+  {
+    "next_episode": 26,
+    "next_episode_at": "2026-12-23T01:30:00.000+03:00",
+    "duration": 120,
+    "anime": {
+      "id": 64578,
+      "name": "Chikyuu Daisuki! Kikkun",
+      "russian": "Обожаю Землю! Киккун",
+      "image": {
+        "original": "/uploads/poster/animes/64578/main_alt-3389e6a6d3dee342a4054ebf327ac8c7.jpeg",
+        "preview": "/uploads/poster/animes/64578/main_alt-3389e6a6d3dee342a4054ebf327ac8c7.jpeg",
+        "x96": "/uploads/poster/animes/64578/mini_alt_2x-5da5d4c998ba7de68590ce90bf40ed7e.jpeg",
+        "x48": "/uploads/poster/animes/64578/mini_alt-39af165e5b71d7adc11f1c058df1ae49.jpeg"
+      },
+      "url": "/animes/64578-chikyuu-daisuki-kikkun",
+      "kind": "tv",
+      "score": "0",
+      "status": "ongoing",
+      "aired_on": "2026-07-01",
+      "released_on": null,
+      "episodes": 52,
+      "episodes_aired": 25
+    }
+  },
+  {
+    "next_episode": 12,
+    "next_episode_at": "2026-12-23T03:50:00.000+03:00",
+    "duration": 60,
+    "anime": {
+      "id": 65007,
+      "name": "Mazenchu",
+      "russian": "Мадзэнтю",
+      "image": {
+        "original": "/uploads/poster/animes/65007/main_alt-c11947723010589fa6d0b8f5b15e68f1.jpeg",
+        "preview": "/uploads/poster/animes/65007/main_alt-c11947723010589fa6d0b8f5b15e68f1.jpeg",
+        "x96": "/uploads/poster/animes/65007/mini_alt_2x-3d014edbe01fc2f5694fe703587331cc.jpeg",
+        "x48": "/uploads/poster/animes/65007/mini_alt-23bdb3c81c34c4764c969043af41fe3c.jpeg"
+      },
+      "url": "/animes/65007-mazenchu",
+      "kind": "tv",
+      "score": "0",
+      "status": "ongoing",
+      "aired_on": "2026-10-07",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 11
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2026-12-23T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 60348,
+      "name": "Disney Twisted-Wonderland The Animation: Episode of Savanaclaw",
+      "russian": "Искажённая страна чудес: Эпизод Саванакло",
+      "image": {
+        "original": "/uploads/poster/animes/60348/main_alt-d7fc1e1109f8a12d0c9f0094b9c26bc8.jpeg",
+        "preview": "/uploads/poster/animes/60348/preview_alt-0ed8effd3afa5bb6c1c6fc5ca55823a3.jpeg",
+        "x96": "/uploads/poster/animes/60348/mini_alt_2x-9711a032f2b6eb1d3566e441d952c33f.jpeg",
+        "x48": "/uploads/poster/animes/60348/mini_alt-5f7aea17a68a26145a8880de707e2500.jpeg"
+      },
+      "url": "/animes/60348-disney-twisted-wonderland-the-animation-episode-of-savanaclaw",
+      "kind": "ona",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2026-12-23",
+      "released_on": null,
+      "episodes": 8,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2026-12-23T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 65529,
+      "name": "San Ti Duanpian Ji: Pingxing Zhi Jing",
+      "russian": "Задача трёх тел: Параллельные миры",
+      "image": {
+        "original": "/uploads/poster/animes/65529/main_alt-5a3258f6aed921c4897a23360ada6bf3.jpeg",
+        "preview": "/uploads/poster/animes/65529/preview_alt-25888377ff7eb7e72e0048b64bf7d80b.jpeg",
+        "x96": "/uploads/poster/animes/65529/mini_alt_2x-748586abf2a11e729652f4e97ddf36f5.jpeg",
+        "x48": "/uploads/poster/animes/65529/mini_alt-d81393541faa82d840331438f6f225d4.jpeg"
+      },
+      "url": "/animes/65529-san-ti-duanpian-ji-pingxing-zhi-jing",
+      "kind": "ona",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2026-12-23",
+      "released_on": null,
+      "episodes": 6,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 12,
+    "next_episode_at": "2026-12-23T15:30:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 52480,
+      "name": "Tantei wa Mou, Shindeiru. Season 2",
+      "russian": "Детектив уже мёртв 2",
+      "image": {
+        "original": "/system/animes/original/52480.jpg?1714589112",
+        "preview": "/system/animes/preview/52480.jpg?1714589112",
+        "x96": "/system/animes/x96/52480.jpg?1714589112",
+        "x48": "/system/animes/x48/52480.jpg?1714589112"
+      },
+      "url": "/animes/52480-tantei-wa-mou-shindeiru-season-2",
+      "kind": "tv",
+      "score": "6.730000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-07",
+      "released_on": "2026-12-30",
+      "episodes": 13,
+      "episodes_aired": 11
+    }
+  },
+  {
+    "next_episode": 2,
+    "next_episode_at": "2026-12-23T15:54:00.000+03:00",
+    "duration": 240,
+    "anime": {
+      "id": 65409,
+      "name": "Gelpiyo 2nd Season",
+      "russian": "Гэлпиё 2",
+      "image": {
+        "original": "/uploads/poster/animes/65409/main_alt-6a8edd0bf2885a930660611377ed146a.jpeg",
+        "preview": "/uploads/poster/animes/65409/preview_alt-122c989de8534e2ace7bc1051e7bc031.jpeg",
+        "x96": "/uploads/poster/animes/65409/mini_alt_2x-c035efed9ec5289150c63c491fd3cf75.jpeg",
+        "x48": "/uploads/poster/animes/65409/mini_alt-43a23152b2fa8cdd611aac61ac806797.jpeg"
+      },
+      "url": "/animes/65409-gelpiyo-2nd-season",
+      "kind": "tv",
+      "score": "0",
+      "status": "ongoing",
+      "aired_on": "2026-10-21",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 1
+    }
+  },
+  {
+    "next_episode": 12,
+    "next_episode_at": "2026-12-23T16:00:00.000+03:00",
+    "duration": 1500,
+    "anime": {
+      "id": 58518,
+      "name": "Sasaki to Pii-chan Season 2",
+      "russian": "Сасаки и Пи 2",
+      "image": {
+        "original": "/system/animes/original/58518.jpg?1711264547",
+        "preview": "/system/animes/preview/58518.jpg?1711264547",
+        "x96": "/system/animes/x96/58518.jpg?1711264547",
+        "x48": "/system/animes/x48/58518.jpg?1711264547"
+      },
+      "url": "/animes/58518-sasaki-to-pii-chan-season-2",
+      "kind": "tv",
+      "score": "7.130000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-07",
+      "released_on": "2026-12-23",
+      "episodes": 12,
+      "episodes_aired": 11
+    }
+  },
+  {
+    "next_episode": 12,
+    "next_episode_at": "2026-12-23T16:00:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 64084,
+      "name": "Sekai Saikyou no Majo, Hajimemashita",
+      "russian": "Сильнейшая ведьма в мире стартовала",
+      "image": {
+        "original": "/uploads/poster/animes/64084/main_alt-920763cf875261a6d3ec168b9041b4cd.jpeg",
+        "preview": "/uploads/poster/animes/64084/preview_alt-a8a22f541e3deaf935e29fc575249c44.jpeg",
+        "x96": "/uploads/poster/animes/64084/mini_alt_2x-a4579583505eed170420cf10072f9427.jpeg",
+        "x48": "/uploads/poster/animes/64084/mini_alt-784b0a1ec1e14b59bdddde2817a80935.jpeg"
+      },
+      "url": "/animes/64084-sekai-saikyou-no-majo-hajimemashita",
+      "kind": "tv",
+      "score": "7.070000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-07",
+      "released_on": "2026-12-23",
+      "episodes": 12,
+      "episodes_aired": 11
+    }
+  },
+  {
+    "next_episode": 11,
+    "next_episode_at": "2026-12-23T17:45:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 59204,
+      "name": "Magic Knight Rayearth (2026)",
+      "russian": "Рыцари магии (2026)",
+      "image": {
+        "original": "/uploads/poster/animes/59204/main_alt-a09d767496f1f58322a79fa3ce4b9a92.jpeg",
+        "preview": "/uploads/poster/animes/59204/preview_alt-e0746dc93628dd4d8eb31c316790d1b5.jpeg",
+        "x96": "/uploads/poster/animes/59204/mini_alt_2x-64d494394e22cb28d7de5150d293660b.jpeg",
+        "x48": "/uploads/poster/animes/59204/mini_alt-cd9569888d09b3524473b23122beeb21.jpeg"
+      },
+      "url": "/animes/59204-magic-knight-rayearth-2026",
+      "kind": "tv",
+      "score": "7.090000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-07",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 10
+    }
+  },
+  {
+    "next_episode": 13,
+    "next_episode_at": "2026-12-23T18:00:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 62534,
+      "name": "Shin Tennis no Oujisama: U-17 World Cup - Kesshou Member Ketteisen",
+      "russian": "Новый принц тенниса: Юношеский чемпионат мира — Финальный матч по отбору участников",
+      "image": {
+        "original": "/uploads/poster/animes/62534/main_alt-88774805b4c524492f1b3c7d60cea972.jpeg",
+        "preview": "/uploads/poster/animes/62534/preview_alt-cb604c6e3f6db95254958c062bdc277f.jpeg",
+        "x96": "/uploads/poster/animes/62534/mini_alt_2x-a42e9a6827d16f7390257ae60a20120b.jpeg",
+        "x48": "/uploads/poster/animes/62534/mini_alt-e538eb330901287ab0ed1aaeb1081961.jpeg"
+      },
+      "url": "/animes/62534-shin-tennis-no-oujisama-u-17-world-cup-kesshou-member-ketteisen",
+      "kind": "tv",
+      "score": "6.540000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-01",
+      "released_on": "2026-12-24",
+      "episodes": 13,
+      "episodes_aired": 12
+    }
+  },
+  {
+    "next_episode": 12,
+    "next_episode_at": "2026-12-23T18:30:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 64344,
+      "name": "Juuou Mujin Dandivine",
+      "russian": "Король зверей и воинственный бог — Дендивайн",
+      "image": {
+        "original": "/uploads/poster/animes/64344/main_alt-3f3298956ace7a7d2f61774cfa20fda5.jpeg",
+        "preview": "/uploads/poster/animes/64344/preview_alt-879a0152d48cafbcb2df7008904cafb1.jpeg",
+        "x96": "/uploads/poster/animes/64344/mini_alt_2x-cf4a1c475aea2d1a9f7ffe40784f51ad.jpeg",
+        "x48": "/uploads/poster/animes/64344/mini_alt-deb3f5c0850e5aa4a3264e01e0989f54.jpeg"
+      },
+      "url": "/animes/64344-juuou-mujin-dandivine",
+      "kind": "tv",
+      "score": "5.25",
+      "status": "ongoing",
+      "aired_on": "2026-10-08",
+      "released_on": "2026-12-24",
+      "episodes": 12,
+      "episodes_aired": 11
+    }
+  },
+  {
+    "next_episode": 12,
+    "next_episode_at": "2026-12-23T18:45:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 57612,
+      "name": "Kikansha no Mahou wa Tokubetsu desu 2nd Season",
+      "russian": "Магия вернувшегося должна быть особенной 2",
+      "image": {
+        "original": "/system/animes/original/57612.jpg?1711222671",
+        "preview": "/system/animes/preview/57612.jpg?1711222671",
+        "x96": "/system/animes/x96/57612.jpg?1711222671",
+        "x48": "/system/animes/x48/57612.jpg?1711222671"
+      },
+      "url": "/animes/57612-kikansha-no-mahou-wa-tokubetsu-desu-2nd-season",
+      "kind": "tv",
+      "score": "6.930000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-08",
+      "released_on": "2026-12-24",
+      "episodes": 12,
+      "episodes_aired": 11
+    }
+  },
+  {
+    "next_episode": 13,
+    "next_episode_at": "2026-12-24T17:56:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 64534,
+      "name": "Koori no Jouheki 2nd Season",
+      "russian": "Ледяная стена 2",
+      "image": {
+        "original": "/uploads/poster/animes/64534/main_alt-b5f6fd7962c537050c2bd82958d8bda7.jpeg",
+        "preview": "/uploads/poster/animes/64534/preview_alt-07900890cf936d9a667e6c92e1c21422.jpeg",
+        "x96": "/uploads/poster/animes/64534/mini_alt_2x-d51c2c90b5220b7bf1979094383f5202.jpeg",
+        "x48": "/uploads/poster/animes/64534/mini_alt-c07a433190aa0a266c9762d7b7430c3f.jpeg"
+      },
+      "url": "/animes/64534-koori-no-jouheki-2nd-season",
+      "kind": "tv",
+      "score": "8.5",
+      "status": "ongoing",
+      "aired_on": "2026-10-02",
+      "released_on": "2026-12-24",
+      "episodes": 13,
+      "episodes_aired": 12
+    }
+  },
+  {
+    "next_episode": 12,
+    "next_episode_at": "2026-12-24T18:00:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 62615,
+      "name": "Tetsuryou! Meet with Tetsudou Musume",
+      "russian": "Путешествие на поезде! Встреча с девушками-железнодорожницами",
+      "image": {
+        "original": "/uploads/poster/animes/62615/main_alt-39036ade7d59cb33492fc4a19c7e73d5.jpeg",
+        "preview": "/uploads/poster/animes/62615/preview_alt-7c5318c5077c91baef681df587dc6b16.jpeg",
+        "x96": "/uploads/poster/animes/62615/mini_alt_2x-f5083a702b46ed3188a12371bc90999d.jpeg",
+        "x48": "/uploads/poster/animes/62615/mini_alt-3e72a507fb86d77dae572e9c22a63910.jpeg"
+      },
+      "url": "/animes/62615-tetsuryou-meet-with-tetsudou-musume",
+      "kind": "tv",
+      "score": "6.490000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-09",
+      "released_on": "2026-12-25",
+      "episodes": 12,
+      "episodes_aired": 11
+    }
+  },
+  {
+    "next_episode": 26,
+    "next_episode_at": "2026-12-24T18:26:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 59741,
+      "name": "Tsuihou sareta Tensei Juukishi wa Game Chishiki de Musou suru",
+      "russian": "Изгнанный реинкарнированный тяжёлый рыцарь не имеет себе равных в знаниях игры",
+      "image": {
+        "original": "/uploads/poster/animes/59741/main_alt-9a60a61a3ecbd8f7663e8acf334473fa.jpeg",
+        "preview": "/uploads/poster/animes/59741/preview_alt-226a45ec3fad920b6c8fb6cb3b5af7ea.jpeg",
+        "x96": "/uploads/poster/animes/59741/mini_alt_2x-5cb62da9a6673d2f8288c911a4687f3b.jpeg",
+        "x48": "/uploads/poster/animes/59741/mini_alt-9e8e5c34d10b165ebee8aea630df8a83.jpeg"
+      },
+      "url": "/animes/59741-tsuihou-sareta-tensei-juukishi-wa-game-chishiki-de-musou-suru",
+      "kind": "tv",
+      "score": "6.800000000",
+      "status": "ongoing",
+      "aired_on": "2026-07-03",
+      "released_on": "2026-12-25",
+      "episodes": 26,
+      "episodes_aired": 25
+    }
+  },
+  {
+    "next_episode": 12,
+    "next_episode_at": "2026-12-24T19:28:00.000+03:00",
+    "duration": 1440,
+    "anime": {
+      "id": 64254,
+      "name": "Hyouken no Majutsushi ga Sekai wo Suberu II",
+      "russian": "Волшебник ледяного клинка правит миром 2",
+      "image": {
+        "original": "/uploads/poster/animes/64254/main_alt-efbf710669aaeea3a434cf5b7df4c4de.jpeg",
+        "preview": "/uploads/poster/animes/64254/preview_alt-eeb7bc8b15147793980e68e2285c806a.jpeg",
+        "x96": "/uploads/poster/animes/64254/mini_alt_2x-5f0295be3fbc8c5ccb3be302064f92df.jpeg",
+        "x48": "/uploads/poster/animes/64254/mini_alt-f8b73d3db47667391f67d190bfca6e91.jpeg"
+      },
+      "url": "/animes/64254-hyouken-no-majutsushi-ga-sekai-wo-suberu-ii",
+      "kind": "tv",
+      "score": "6.280000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-09",
+      "released_on": "2026-12-25",
+      "episodes": 12,
+      "episodes_aired": 11
+    }
+  },
+  {
+    "next_episode": 277,
+    "next_episode_at": "2026-12-25T01:40:00.000+03:00",
+    "duration": 60,
+    "anime": {
+      "id": 50250,
+      "name": "Chiikawa",
+      "russian": "Тикава",
+      "image": {
+        "original": "/system/animes/original/50250.jpg?1718941610",
+        "preview": "/system/animes/preview/50250.jpg?1718941610",
+        "x96": "/system/animes/x96/50250.jpg?1718941610",
+        "x48": "/system/animes/x48/50250.jpg?1718941610"
+      },
+      "url": "/animes/50250-chiikawa",
+      "kind": "tv",
+      "score": "8.640000000",
+      "status": "ongoing",
+      "aired_on": "2022-04-04",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 276
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2026-12-25T09:00:00.000+03:00",
+    "duration": 1320,
+    "anime": {
+      "id": 65517,
+      "name": "Da Zhuzai: Nian Fan 3",
+      "russian": "Великий правитель (2023) 3",
+      "image": {
+        "original": "/uploads/poster/animes/65517/main_alt-f69761cd638d6cc331464d7776695397.jpeg",
+        "preview": "/uploads/poster/animes/65517/main_alt-f69761cd638d6cc331464d7776695397.jpeg",
+        "x96": "/uploads/poster/animes/65517/mini_alt_2x-fb6f746e1b96a1dff02993aad0618e62.jpeg",
+        "x48": "/uploads/poster/animes/65517/mini_alt-f4e2d1011a54aee036e1e7edd0b5eee4.jpeg"
+      },
+      "url": "/animes/65517-da-zhuzai-nian-fan-3",
+      "kind": "ona",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2026-12-25",
+      "released_on": null,
+      "episodes": 52,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 145,
+    "next_episode_at": "2026-12-25T12:25:00.000+03:00",
+    "duration": 1440,
+    "anime": {
+      "id": 56566,
+      "name": "Beyblade X",
+      "russian": "Бейблэйд X",
+      "image": {
+        "original": "/system/animes/original/56566.jpg?1718584734",
+        "preview": "/system/animes/preview/56566.jpg?1718584734",
+        "x96": "/system/animes/x96/56566.jpg?1718584734",
+        "x48": "/system/animes/x48/56566.jpg?1718584734"
+      },
+      "url": "/animes/56566-beyblade-x",
+      "kind": "tv",
+      "score": "6.820000000",
+      "status": "ongoing",
+      "aired_on": "2023-10-06",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 144
+    }
+  },
+  {
+    "next_episode": 13,
+    "next_episode_at": "2026-12-25T12:40:00.000+03:00",
+    "duration": 600,
+    "anime": {
+      "id": 62039,
+      "name": "Pan Dorobou",
+      "russian": "Хлебный вор",
+      "image": {
+        "original": "/uploads/poster/animes/62039/main_alt-f9357bd7a125b81f28bf46b6369b21f7.jpeg",
+        "preview": "/uploads/poster/animes/62039/preview_alt-0d6e4d3f26aae8be8698f0b54344fd17.jpeg",
+        "x96": "/uploads/poster/animes/62039/mini_alt_2x-b6cedbb0a476565df386f2a0f0b7623b.jpeg",
+        "x48": "/uploads/poster/animes/62039/mini_alt-b306e3a27b942937c6858a4dd7630b23.jpeg"
+      },
+      "url": "/animes/62039-pan-dorobou",
+      "kind": "tv",
+      "score": "0",
+      "status": "ongoing",
+      "aired_on": "2026-10-02",
+      "released_on": null,
+      "episodes": 26,
+      "episodes_aired": 12
+    }
+  },
+  {
+    "next_episode": 11,
+    "next_episode_at": "2026-12-25T16:30:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 61014,
+      "name": "Toaru Anbu no Item",
+      "russian": "Некий ITEM тёмной стороны",
+      "image": {
+        "original": "/uploads/poster/animes/61014/main_alt-f7794f88e9aee084a682545ac791c37f.jpeg",
+        "preview": "/uploads/poster/animes/61014/preview_alt-5e168a7e468b87b43dd2b73a12050735.jpeg",
+        "x96": "/uploads/poster/animes/61014/mini_alt_2x-1f12b6434e976122919ee0f45259e163.jpeg",
+        "x48": "/uploads/poster/animes/61014/mini_alt-d5e19e9f790a01192f3e1d240302071d.jpeg"
+      },
+      "url": "/animes/61014-toaru-anbu-no-item",
+      "kind": "tv",
+      "score": "7.360000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-09",
+      "released_on": "2026-12-25",
+      "episodes": 11,
+      "episodes_aired": 10
+    }
+  },
+  {
+    "next_episode": 12,
+    "next_episode_at": "2026-12-25T17:30:00.000+03:00",
+    "duration": 1320,
+    "anime": {
+      "id": 63293,
+      "name": "Hotaru no Yomeiri",
+      "russian": "Свадьба светлячков",
+      "image": {
+        "original": "/uploads/poster/animes/63293/main_alt-e0b48784831d9235082105f9aaeaa9b5.jpeg",
+        "preview": "/uploads/poster/animes/63293/preview_alt-8e60cf7949436ce093c459aeeaff6fe8.jpeg",
+        "x96": "/uploads/poster/animes/63293/mini_alt_2x-8cb7c5f817aba1111056c2b50806ff9d.jpeg",
+        "x48": "/uploads/poster/animes/63293/mini_alt-3282e5d2c778e4252be7e75fa1d41c74.jpeg"
+      },
+      "url": "/animes/63293-hotaru-no-yomeiri",
+      "kind": "tv",
+      "score": "7.720000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-09",
+      "released_on": "2026-12-25",
+      "episodes": 12,
+      "episodes_aired": 11
+    }
+  },
+  {
+    "next_episode": 13,
+    "next_episode_at": "2026-12-25T19:23:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 59088,
+      "name": "Tokyo Revengers: Santen Sensou-hen",
+      "russian": "Токийские мстители: Битва трёх небожителей",
+      "image": {
+        "original": "/system/animes/original/59088.jpg?1718566878",
+        "preview": "/system/animes/preview/59088.jpg?1718566878",
+        "x96": "/system/animes/x96/59088.jpg?1718566878",
+        "x48": "/system/animes/x48/59088.jpg?1718566878"
+      },
+      "url": "/animes/59088-tokyo-revengers-santen-sensou-hen",
+      "kind": "tv",
+      "score": "7.800000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-03",
+      "released_on": "2026-12-26",
+      "episodes": 13,
+      "episodes_aired": 12
+    }
+  },
+  {
+    "next_episode": 138,
+    "next_episode_at": "2026-12-26T01:00:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 50418,
+      "name": "Ninjala (TV)",
+      "russian": "Ниндзяла",
+      "image": {
+        "original": "/system/animes/original/50418.jpg?1717859898",
+        "preview": "/system/animes/preview/50418.jpg?1717859898",
+        "x96": "/system/animes/x96/50418.jpg?1717859898",
+        "x48": "/system/animes/x48/50418.jpg?1717859898"
+      },
+      "url": "/animes/50418-ninjala-tv",
+      "kind": "tv",
+      "score": "5.550000000",
+      "status": "ongoing",
+      "aired_on": "2022-01-08",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 137
+    }
+  },
+  {
+    "next_episode": 14,
+    "next_episode_at": "2026-12-26T02:00:00.000+03:00",
+    "duration": 120,
+    "anime": {
+      "id": 64718,
+      "name": "Ghost Meets Gal!",
+      "russian": "Призрак встречает гяру!",
+      "image": {
+        "original": "/uploads/poster/animes/64718/main_alt-e1bd2b3019a2f58bcdd205f7dd4e6e61.jpeg",
+        "preview": "/uploads/poster/animes/64718/preview_alt-2d69fccdc3dc752535e91a3e50837618.jpeg",
+        "x96": "/uploads/poster/animes/64718/mini_alt_2x-caa5d39113633facaae7329d464fa533.jpeg",
+        "x48": "/uploads/poster/animes/64718/mini_alt-214996ce6df3747dafb486a9deb35a03.jpeg"
+      },
+      "url": "/animes/64718-ghost-meets-gal",
+      "kind": "tv",
+      "score": "5.940000000",
+      "status": "ongoing",
+      "aired_on": "2026-09-05",
+      "released_on": "2026-12-26",
+      "episodes": 14,
+      "episodes_aired": 13
+    }
+  },
+  {
+    "next_episode": 26,
+    "next_episode_at": "2026-12-26T02:30:00.000+03:00",
+    "duration": 60,
+    "anime": {
+      "id": 64210,
+      "name": "Pan no Akachan (TV)",
+      "russian": "Хлебные малыши",
+      "image": {
+        "original": "/uploads/poster/animes/64210/main_alt-6428ef700020b8adac8df5f436ac369a.jpeg",
+        "preview": "/uploads/poster/animes/64210/main_alt-6428ef700020b8adac8df5f436ac369a.jpeg",
+        "x96": "/uploads/poster/animes/64210/mini_alt_2x-bac15c8fb543cc3a22a83850d5e30e4d.jpeg",
+        "x48": "/uploads/poster/animes/64210/mini_alt-fa450c7f75022df84e39d1b3ba33141a.jpeg"
+      },
+      "url": "/animes/64210-pan-no-akachan-tv",
+      "kind": "tv",
+      "score": "0",
+      "status": "ongoing",
+      "aired_on": "2026-07-04",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 25
+    }
+  },
+  {
+    "next_episode": 25,
+    "next_episode_at": "2026-12-26T03:00:00.000+03:00",
+    "duration": 1200,
+    "anime": {
+      "id": 63762,
+      "name": "Oshiri Tantei 10th Season",
+      "russian": "Детектив Ягодички 10",
+      "image": {
+        "original": "/uploads/poster/animes/63762/main_alt-b3807c20faafe771f319eac5238ead65.jpeg",
+        "preview": "/uploads/poster/animes/63762/preview_alt-6caebec0ce1a893aa2b5358d7b19421f.jpeg",
+        "x96": "/uploads/poster/animes/63762/mini_alt_2x-916449a867493bfafd6cd67fbd7c0b7a.jpeg",
+        "x48": "/uploads/poster/animes/63762/mini_alt-3a2458edb8718a1854106f193355ba1d.jpeg"
+      },
+      "url": "/animes/63762-oshiri-tantei-10th-season",
+      "kind": "tv",
+      "score": "0",
+      "status": "ongoing",
+      "aired_on": "2026-04-04",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 24
+    }
+  },
+  {
+    "next_episode": 38,
+    "next_episode_at": "2026-12-26T03:25:00.000+03:00",
+    "duration": 60,
+    "anime": {
+      "id": 60153,
+      "name": "Rilakkuma",
+      "russian": "Рилаккума",
+      "image": {
+        "original": "/uploads/poster/animes/60153/main_alt-fcfff156cfe1ac68732b19c065e5c6a9.jpeg",
+        "preview": "/uploads/poster/animes/60153/preview_alt-3496137a30d738f752bf0377b1791985.jpeg",
+        "x96": "/uploads/poster/animes/60153/mini_alt_2x-26fa313bcbdb1d461ab2370c3b8dd00d.jpeg",
+        "x48": "/uploads/poster/animes/60153/mini_alt-b1ff787621e7ec7ee8521f556ebbab8d.jpeg"
+      },
+      "url": "/animes/60153-rilakkuma",
+      "kind": "tv",
+      "score": "6.580000000",
+      "status": "ongoing",
+      "aired_on": "2026-04-04",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 37
+    }
+  },
+  {
+    "next_episode": 13,
+    "next_episode_at": "2026-12-26T03:30:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 63157,
+      "name": "Keroro Gunsou☆",
+      "russian": "Сержант Кэроро (2026)",
+      "image": {
+        "original": "/uploads/poster/animes/63157/main_alt-2035662e538703de03529c2264e010b4.jpeg",
+        "preview": "/uploads/poster/animes/63157/preview_alt-e8b56f417bc1ab9b3dc1b507c078c074.jpeg",
+        "x96": "/uploads/poster/animes/63157/mini_alt_2x-d096f26b0757d5a560df46abb255223f.jpeg",
+        "x48": "/uploads/poster/animes/63157/mini_alt-2fb46d869232cc5ed3ce382067cbd842.jpeg"
+      },
+      "url": "/animes/63157-keroro-gunsou",
+      "kind": "tv",
+      "score": "6.5",
+      "status": "ongoing",
+      "aired_on": "2026-10-03",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 12
+    }
+  },
+  {
+    "next_episode": 3,
+    "next_episode_at": "2026-12-26T03:30:00.000+03:00",
+    "duration": 300,
+    "anime": {
+      "id": 64789,
+      "name": "Nezumi-kun no Chokki (TV) 2nd Season",
+      "russian": "Жилет мышонка 2",
+      "image": {
+        "original": "/uploads/poster/animes/64789/main_alt-99b13f7faafd862d3d51f0a55fce267a.jpeg",
+        "preview": "/uploads/poster/animes/64789/preview_alt-5fb216bff2f95c01ef95630ecdd390c8.jpeg",
+        "x96": "/uploads/poster/animes/64789/mini_alt_2x-267d751d9f71439814e41306db1856d6.jpeg",
+        "x48": "/uploads/poster/animes/64789/mini_alt-fadd3f5c0ee8e642100ce15d3e3cdef0.jpeg"
+      },
+      "url": "/animes/64789-nezumi-kun-no-chokki-tv-2nd-season",
+      "kind": "tv",
+      "score": "0",
+      "status": "ongoing",
+      "aired_on": "2026-10-03",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 2
+    }
+  },
+  {
+    "next_episode": 13,
+    "next_episode_at": "2026-12-26T10:29:00.000+03:00",
+    "duration": 60,
+    "anime": {
+      "id": 63901,
+      "name": "Shirotan",
+      "russian": "Сиротан",
+      "image": {
+        "original": "/uploads/poster/animes/63901/main_alt-059205f4fa5aec83bb9f5d5484d5d52c.jpeg",
+        "preview": "/uploads/poster/animes/63901/preview_alt-ec2a7bd3e6dfe9ea0055f6d79d7d8157.jpeg",
+        "x96": "/uploads/poster/animes/63901/mini_alt_2x-811fbfe634cb4bef98194d8200a7f878.jpeg",
+        "x48": "/uploads/poster/animes/63901/mini_alt-068e66aa0faa1f82e5d85732be0b977b.jpeg"
+      },
+      "url": "/animes/63901-shirotan",
+      "kind": "tv",
+      "score": "0",
+      "status": "ongoing",
+      "aired_on": "2026-10-03",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 12
+    }
+  },
+  {
+    "next_episode": 12,
+    "next_episode_at": "2026-12-26T11:30:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 61999,
+      "name": "Shuiro no Kamen",
+      "russian": "Маска вермильона",
+      "image": {
+        "original": "/uploads/poster/animes/61999/main_alt-e62be34619b580a5654a3061f9fccb87.jpeg",
+        "preview": "/uploads/poster/animes/61999/preview_alt-56b5dd47595dffab9b8a5ba04fd0e546.jpeg",
+        "x96": "/uploads/poster/animes/61999/mini_alt_2x-d595a13f0a490d3bb34514e13cc90471.jpeg",
+        "x48": "/uploads/poster/animes/61999/mini_alt-ae0f23f0a15f80c3123b97229c0752da.jpeg"
+      },
+      "url": "/animes/61999-shuiro-no-kamen",
+      "kind": "tv",
+      "score": "6.810000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-10",
+      "released_on": "2026-12-26",
+      "episodes": 12,
+      "episodes_aired": 11
+    }
+  },
+  {
+    "next_episode": 1225,
+    "next_episode_at": "2026-12-26T12:00:00.000+03:00",
+    "duration": 1440,
+    "anime": {
+      "id": 235,
+      "name": "Meitantei Conan",
+      "russian": "Детектив Конан",
+      "image": {
+        "original": "/system/animes/original/235.jpg?1717859752",
+        "preview": "/system/animes/preview/235.jpg?1717859752",
+        "x96": "/system/animes/x96/235.jpg?1717859752",
+        "x48": "/system/animes/x48/235.jpg?1717859752"
+      },
+      "url": "/animes/z235-meitantei-conan",
+      "kind": "tv",
+      "score": "8.180000000",
+      "status": "ongoing",
+      "aired_on": "1996-01-08",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 1224
+    }
+  },
+  {
+    "next_episode": 13,
+    "next_episode_at": "2026-12-26T12:25:00.000+03:00",
+    "duration": 1500,
+    "anime": {
+      "id": 64326,
+      "name": "Marronnier Oukoku no Shichinin no Kishi",
+      "russian": "Семь рыцарей королевства Марронье",
+      "image": {
+        "original": "/uploads/poster/animes/64326/main_alt-5f1a2f1d390a2988dcb9f67f7a814b96.jpeg",
+        "preview": "/uploads/poster/animes/64326/preview_alt-0b4c1f11e1f0cffa80956b44c254a1af.jpeg",
+        "x96": "/uploads/poster/animes/64326/mini_alt_2x-6de5d5f5c669d8819734bbfca0a62a7b.jpeg",
+        "x48": "/uploads/poster/animes/64326/mini_alt-fb783bcdca953eba4a388415affbec1b.jpeg"
+      },
+      "url": "/animes/64326-marronnier-oukoku-no-shichinin-no-kishi",
+      "kind": "tv",
+      "score": "6.550000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-03",
+      "released_on": null,
+      "episodes": 20,
+      "episodes_aired": 12
+    }
+  },
+  {
+    "next_episode": 13,
+    "next_episode_at": "2026-12-26T17:00:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 61967,
+      "name": "Black Clover 2nd Season",
+      "russian": "Чёрный клевер 2",
+      "image": {
+        "original": "/uploads/poster/animes/61967/main_alt-f4ef21b07de17c610df25a02e7f20b92.jpeg",
+        "preview": "/uploads/poster/animes/61967/preview_alt-4bbcb9d27d3373532acee9ee57e74363.jpeg",
+        "x96": "/uploads/poster/animes/61967/mini_alt_2x-4ca33aa2fa6abd2e691ff5040a05b83e.jpeg",
+        "x48": "/uploads/poster/animes/61967/mini_alt-892562b0d5136b1a630e2459ffdd8116.jpeg"
+      },
+      "url": "/animes/61967-black-clover-2nd-season",
+      "kind": "tv",
+      "score": "8.900000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-03",
+      "released_on": "2026-12-26",
+      "episodes": 13,
+      "episodes_aired": 12
+    }
+  },
+  {
+    "next_episode": 2,
+    "next_episode_at": "2026-12-26T17:25:00.000+03:00",
+    "duration": 300,
+    "anime": {
+      "id": 64981,
+      "name": "Funbarus",
+      "russian": "Несдающиеся",
+      "image": {
+        "original": "/uploads/poster/animes/64981/main_alt-d66829512d2227cc5f2542fe3e104888.jpeg",
+        "preview": "/uploads/poster/animes/64981/preview_alt-20ed368b52845d3bb7e547389e56ce9b.jpeg",
+        "x96": "/uploads/poster/animes/64981/mini_alt_2x-869d8d2c9111b15bc619f413ed8aca84.jpeg",
+        "x48": "/uploads/poster/animes/64981/mini_alt-0f8a1fce51d39099aa152b3600fe484a.jpeg"
+      },
+      "url": "/animes/64981-funbarus",
+      "kind": "tv",
+      "score": "0",
+      "status": "ongoing",
+      "aired_on": "2026-10-03",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 1
+    }
+  },
+  {
+    "next_episode": 12,
+    "next_episode_at": "2026-12-26T17:30:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 62524,
+      "name": "#Zombie Sagashitemasu",
+      "russian": "В поисках зомби",
+      "image": {
+        "original": "/uploads/poster/animes/62524/main_alt-37fb3bd2feb07593c7ce702715eb5645.jpeg",
+        "preview": "/uploads/poster/animes/62524/preview_alt-256270cab068542be222d801d212822e.jpeg",
+        "x96": "/uploads/poster/animes/62524/mini_alt_2x-f080f5faded7e512974080e5487b4dcf.jpeg",
+        "x48": "/uploads/poster/animes/62524/mini_alt-d1c9cf82daa5da01c8317ca208576599.jpeg"
+      },
+      "url": "/animes/62524-zombie-sagashitemasu",
+      "kind": "tv",
+      "score": "6.580000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-03",
+      "released_on": "2026-12-26",
+      "episodes": 12,
+      "episodes_aired": 11
+    }
+  },
+  {
+    "next_episode": 12,
+    "next_episode_at": "2026-12-26T17:45:00.000+03:00",
+    "duration": 1500,
+    "anime": {
+      "id": 63053,
+      "name": "Kyoufu Collector",
+      "russian": "Коллекционер ужасов",
+      "image": {
+        "original": "/uploads/poster/animes/63053/main_alt-4ead57201a584fa2c6a0de46633f5793.jpeg",
+        "preview": "/uploads/poster/animes/63053/preview_alt-ab4a1f8eae131aaef08dd7c95bb45593.jpeg",
+        "x96": "/uploads/poster/animes/63053/mini_alt_2x-7aea95ac475b36f0e8629be1477a1af8.jpeg",
+        "x48": "/uploads/poster/animes/63053/mini_alt-b1c47db6d35bcb58e45a08e91b22618b.jpeg"
+      },
+      "url": "/animes/63053-kyoufu-collector",
+      "kind": "tv",
+      "score": "5.450000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-10",
+      "released_on": "2026-12-26",
+      "episodes": 12,
+      "episodes_aired": 11
+    }
+  },
+  {
+    "next_episode": 6,
+    "next_episode_at": "2026-12-26T18:00:00.000+03:00",
+    "duration": 600,
+    "anime": {
+      "id": 65169,
+      "name": "Dark Summoner to Dekiteiru Mini Anime Gekijou",
+      "russian": "Я встречаюсь с тёмным призывателем: Мини-аниме",
+      "image": {
+        "original": "/uploads/poster/animes/65169/main_alt-ae203a163610a9e7cfbfe432d53ff834.jpeg",
+        "preview": "/uploads/poster/animes/65169/main_alt-ae203a163610a9e7cfbfe432d53ff834.jpeg",
+        "x96": "/uploads/poster/animes/65169/mini_alt_2x-57fa77e9cba1b56e80250d9b5bf30d39.jpeg",
+        "x48": "/uploads/poster/animes/65169/mini_alt-861a261f92c128e8b587185c108b8202.jpeg"
+      },
+      "url": "/animes/65169-dark-summoner-to-dekiteiru-mini-anime-gekijou",
+      "kind": "tv",
+      "score": "6.230000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-11",
+      "released_on": "2026-12-27",
+      "episodes": 12,
+      "episodes_aired": 5
+    }
+  },
+  {
+    "next_episode": 12,
+    "next_episode_at": "2026-12-26T18:30:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 61578,
+      "name": "Seitokai ni mo Ana wa Aru!",
+      "russian": "Даже у студсовета есть косяки!",
+      "image": {
+        "original": "/uploads/poster/animes/61578/main_alt-2eefffba58494b28854b090020f911ea.jpeg",
+        "preview": "/uploads/poster/animes/61578/preview_alt-762b16e8ef46bfce01f0105005adbc9d.jpeg",
+        "x96": "/uploads/poster/animes/61578/mini_alt_2x-580d4fc20c474f010b0b0e923ad33664.jpeg",
+        "x48": "/uploads/poster/animes/61578/mini_alt-b5cd04a11ef88cd551350eec815f4703.jpeg"
+      },
+      "url": "/animes/61578-seitokai-ni-mo-ana-wa-aru",
+      "kind": "tv",
+      "score": "7.850000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-04",
+      "released_on": "2026-12-27",
+      "episodes": 12,
+      "episodes_aired": 11
+    }
+  },
+  {
+    "next_episode": 13,
+    "next_episode_at": "2026-12-27T01:00:00.000+03:00",
+    "duration": 120,
+    "anime": {
+      "id": 64028,
+      "name": "Tanuki to Kitsune (TV)",
+      "russian": "Тануки и лис",
+      "image": {
+        "original": "/uploads/poster/animes/64028/main_alt-34868763f96f48b51b4659487e83baa2.jpeg",
+        "preview": "/uploads/poster/animes/64028/preview_alt-ea161e59e21e8f780d572b0f123e1bcc.jpeg",
+        "x96": "/uploads/poster/animes/64028/mini_alt_2x-21e5dd17f970190ed90778e8f2f7c29b.jpeg",
+        "x48": "/uploads/poster/animes/64028/mini_alt-1833d1deec0a4c196787d44423d225a7.jpeg"
+      },
+      "url": "/animes/64028-tanuki-to-kitsune-tv",
+      "kind": "tv",
+      "score": "0",
+      "status": "ongoing",
+      "aired_on": "2026-10-04",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 12
+    }
+  },
+  {
+    "next_episode": 13,
+    "next_episode_at": "2026-12-27T01:00:00.000+03:00",
+    "duration": 120,
+    "anime": {
+      "id": 64430,
+      "name": "Yuruyuru Zukan",
+      "russian": "Неспешная энциклопедия",
+      "image": {
+        "original": "/uploads/poster/animes/64430/main_alt-58a5a3a146652b39496f79fd7f1c5272.jpeg",
+        "preview": "/uploads/poster/animes/64430/preview_alt-a09d904cccd2173f620745280becd892.jpeg",
+        "x96": "/uploads/poster/animes/64430/mini_alt_2x-bebc0f773938e7e0f4b55bcf0171e704.jpeg",
+        "x48": "/uploads/poster/animes/64430/mini_alt-5a7793f3ca8d2408ac22149ae3a29dbc.jpeg"
+      },
+      "url": "/animes/64430-yuruyuru-zukan",
+      "kind": "tv",
+      "score": "0",
+      "status": "ongoing",
+      "aired_on": "2026-10-04",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 12
+    }
+  },
+  {
+    "next_episode": 90,
+    "next_episode_at": "2026-12-27T02:00:00.000+03:00",
+    "duration": 60,
+    "anime": {
+      "id": 60534,
+      "name": "Koupen-chan",
+      "russian": "Копэн",
+      "image": {
+        "original": "/uploads/poster/animes/60534/main_alt-b0425732571e2b770206188bfa012063.jpeg",
+        "preview": "/uploads/poster/animes/60534/preview_alt-517928a70eb4c4d9333631de49bc85e8.jpeg",
+        "x96": "/uploads/poster/animes/60534/mini_alt_2x-cb2904fce109f90bc79cb60b361b1d65.jpeg",
+        "x48": "/uploads/poster/animes/60534/mini_alt-8ef10b3014783530b11712c10d27d603.jpeg"
+      },
+      "url": "/animes/60534-koupen-chan",
+      "kind": "tv",
+      "score": "7.590000000",
+      "status": "ongoing",
+      "aired_on": "2025-04-06",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 89
+    }
+  },
+  {
+    "next_episode": 47,
+    "next_episode_at": "2026-12-27T02:30:00.000+03:00",
+    "duration": 1440,
+    "anime": {
+      "id": 63042,
+      "name": "Meitantei Precure!",
+      "russian": "Хорошенькое лекарство: Звёздный детектив",
+      "image": {
+        "original": "/uploads/poster/animes/63042/main_alt-d187bf864906167ae70764103ce86825.jpeg",
+        "preview": "/uploads/poster/animes/63042/preview_alt-c37f4937ebbcce6ebcaaee0a954e755d.jpeg",
+        "x96": "/uploads/poster/animes/63042/mini_alt_2x-2a09b70bfe3e97a3e1f41bf2ff22949e.jpeg",
+        "x48": "/uploads/poster/animes/63042/mini_alt-9133368dc515eec3fc830c9e0416ab40.jpeg"
+      },
+      "url": "/animes/63042-meitantei-precure",
+      "kind": "tv",
+      "score": "7.680000000",
+      "status": "ongoing",
+      "aired_on": "2026-02-01",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 46
+    }
+  },
+  {
+    "next_episode": 7,
+    "next_episode_at": "2026-12-27T03:15:00.000+03:00",
+    "duration": 720,
+    "anime": {
+      "id": 63823,
+      "name": "Punirunes: Puni 4",
+      "russian": "Пунируны 4",
+      "image": {
+        "original": "/uploads/poster/animes/63823/main_alt-d38ee91a7f8d51449edff169a2837fc6.jpeg",
+        "preview": "/uploads/poster/animes/63823/preview_alt-f99201d5fa7d2af51fe930008c7dbdd8.jpeg",
+        "x96": "/uploads/poster/animes/63823/mini_alt_2x-f8dfe1664bef5db6321c9b18e7a03563.jpeg",
+        "x48": "/uploads/poster/animes/63823/mini_alt-2938a5db4792192d4faf52d07aa92b03.jpeg"
+      },
+      "url": "/animes/63823-punirunes-puni-4",
+      "kind": "tv",
+      "score": "0",
+      "status": "ongoing",
+      "aired_on": "2026-10-04",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 6
+    }
+  },
+  {
+    "next_episode": 39,
+    "next_episode_at": "2026-12-27T03:30:00.000+03:00",
+    "duration": 1440,
+    "anime": {
+      "id": 63352,
+      "name": "Onegai AiPri",
+      "russian": "Пожалуйста, Айпри",
+      "image": {
+        "original": "/uploads/poster/animes/63352/main_alt-bb0beac393632a5b3dd2a99668627ae0.jpeg",
+        "preview": "/uploads/poster/animes/63352/preview_alt-7ba7f0a6bac1400ff92f0c3cedb507fd.jpeg",
+        "x96": "/uploads/poster/animes/63352/mini_alt_2x-6763046a8877beed327f141c103be7d4.jpeg",
+        "x48": "/uploads/poster/animes/63352/mini_alt-3c13c5ef71c6446f9adc7d206da559f8.jpeg"
+      },
+      "url": "/animes/63352-onegai-aipri",
+      "kind": "tv",
+      "score": "6.130000000",
+      "status": "ongoing",
+      "aired_on": "2026-04-05",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 38
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2026-12-27T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 61563,
+      "name": "Wan Xiang Zhi Wang",
+      "russian": "Король десяти тысяч фаз",
+      "image": {
+        "original": "/uploads/poster/animes/61563/main_alt-f8f8cecb21f5a733c55cee66f8101c8f.jpeg",
+        "preview": "/uploads/poster/animes/61563/preview_alt-679cbd59a280db644c3482ede87b67b1.jpeg",
+        "x96": "/uploads/poster/animes/61563/mini_alt_2x-f287790e25076a7df22c7e331a1636df.jpeg",
+        "x48": "/uploads/poster/animes/61563/mini_alt-98b1646f0f777cab41b0825322f625d7.jpeg"
+      },
+      "url": "/animes/61563-wan-xiang-zhi-wang",
+      "kind": "ona",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2026-12-27",
+      "released_on": null,
+      "episodes": 36,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2026-12-27T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 65323,
+      "name": "Spirit Circle",
+      "russian": "Кольцо духов",
+      "image": {
+        "original": "/uploads/poster/animes/65323/main_alt-a6151101c2eec2741a2b5e0961074c0c.jpeg",
+        "preview": "/uploads/poster/animes/65323/preview_alt-81161bacbcdb8561b2388c363dd62e74.jpeg",
+        "x96": "/uploads/poster/animes/65323/mini_alt_2x-38a61f1e4b31e1e69605829d0e597d44.jpeg",
+        "x48": "/uploads/poster/animes/65323/mini_alt-e9fc986473e9e9d43ecb18dabdc9eec1.jpeg"
+      },
+      "url": "/animes/65323-spirit-circle",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2026-12-27",
+      "released_on": null,
+      "episodes": 18,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 12,
+    "next_episode_at": "2026-12-27T10:30:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 61323,
+      "name": "Ao no Hako Season 2",
+      "russian": "Голубая шкатулка 2",
+      "image": {
+        "original": "/uploads/poster/animes/61323/main_alt-c3cc9552588a6595110a6dd00167686b.jpeg",
+        "preview": "/uploads/poster/animes/61323/preview_alt-00c59a4b7906e25bac6801d1b4b3459a.jpeg",
+        "x96": "/uploads/poster/animes/61323/mini_alt_2x-ba82d747ea64653db9570bfde67eaca6.jpeg",
+        "x48": "/uploads/poster/animes/61323/mini_alt-3f817a0391f8fe22ef965aea2f0ff536.jpeg"
+      },
+      "url": "/animes/61323-ao-no-hako-season-2",
+      "kind": "tv",
+      "score": "8.290000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-04",
+      "released_on": "2026-12-27",
+      "episodes": 12,
+      "episodes_aired": 11
+    }
+  },
+  {
+    "next_episode": 12,
+    "next_episode_at": "2026-12-27T11:00:00.000+03:00",
+    "duration": 1440,
+    "anime": {
+      "id": 64503,
+      "name": "Yozakura-san Chi no Daisakusen 2nd Season Part 2",
+      "russian": "Операция: Семейка Ёдзакура 2. Часть 2",
+      "image": {
+        "original": "/uploads/poster/animes/64503/main_alt-42747b56aeb79fe0e5135edec381aecf.jpeg",
+        "preview": "/uploads/poster/animes/64503/preview_alt-9814498e09331c0cd7b9e2eedf1489b8.jpeg",
+        "x96": "/uploads/poster/animes/64503/mini_alt_2x-198017723d2da86c06a104754cd63b3f.jpeg",
+        "x48": "/uploads/poster/animes/64503/mini_alt-dba967dcfb9f0551e2daf88a56cce23f.jpeg"
+      },
+      "url": "/animes/64503-yozakura-san-chi-no-daisakusen-2nd-season-part-2",
+      "kind": "tv",
+      "score": "7.460000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-11",
+      "released_on": "2026-12-27",
+      "episodes": 12,
+      "episodes_aired": 11
+    }
+  },
+  {
+    "next_episode": 12,
+    "next_episode_at": "2026-12-27T11:30:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 64505,
+      "name": "Diamond no Ace: Act II Second Season Part 2",
+      "russian": "Путь аса: Акт II 2. Часть 2",
+      "image": {
+        "original": "/uploads/poster/animes/64505/main_alt-a6efd4cfa829c3a4c64eb1bc35793b27.jpeg",
+        "preview": "/uploads/poster/animes/64505/preview_alt-504c9df7ccb083d9e678321bbb7ae77b.jpeg",
+        "x96": "/uploads/poster/animes/64505/mini_alt_2x-26d28cfeaba69b9683bbc5993c0c4b9a.jpeg",
+        "x48": "/uploads/poster/animes/64505/mini_alt-74eb4aad81d5ab1c8fe2640c51669a2f.jpeg"
+      },
+      "url": "/animes/64505-diamond-no-ace-act-ii-second-season-part-2",
+      "kind": "tv",
+      "score": "7.980000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-11",
+      "released_on": "2026-12-27",
+      "episodes": 12,
+      "episodes_aired": 11
+    }
+  },
+  {
+    "next_episode": 13,
+    "next_episode_at": "2026-12-27T15:30:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 60948,
+      "name": "Mezametara Saikyou Soubi to Uchuusenmochi Datta node, Ikkodate Mezashite Youhei toshite Jiyuu ni Ikitai",
+      "russian": "Я очнулся будучи пилотом сильнейшего космического корабля, а потому решил стать межгалактическим наёмником",
+      "image": {
+        "original": "/uploads/poster/animes/60948/main_alt-12e21803b830d847794f26749a3d9b37.jpeg",
+        "preview": "/uploads/poster/animes/60948/preview_alt-a7ae76d18ca74205b446bb43fdbe6fc3.jpeg",
+        "x96": "/uploads/poster/animes/60948/mini_alt_2x-eafcd93aeffbae0eb6f826e2845b08ee.jpeg",
+        "x48": "/uploads/poster/animes/60948/mini_alt-dd5da8d7aeec8507e6f6db41ddfdfcdb.jpeg"
+      },
+      "url": "/animes/60948-mezametara-saikyou-soubi-to-uchuusenmochi-datta-node-ikkodate-mezashite-youhei-toshite-jiyuu-ni-ikitai",
+      "kind": "tv",
+      "score": "6.75",
+      "status": "ongoing",
+      "aired_on": "2026-10-04",
+      "released_on": "2026-12-27",
+      "episodes": 13,
+      "episodes_aired": 12
+    }
+  },
+  {
+    "next_episode": 1181,
+    "next_episode_at": "2026-12-27T17:15:00.000+03:00",
+    "duration": 1440,
+    "anime": {
+      "id": 21,
+      "name": "One Piece",
+      "russian": "Ван-Пис",
+      "image": {
+        "original": "/system/animes/original/21.jpg?1718520367",
+        "preview": "/system/animes/preview/21.jpg?1718520367",
+        "x96": "/system/animes/x96/21.jpg?1718520367",
+        "x48": "/system/animes/x48/21.jpg?1718520367"
+      },
+      "url": "/animes/21-one-piece",
+      "kind": "tv",
+      "score": "8.720000000",
+      "status": "ongoing",
+      "aired_on": "1999-10-20",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 1180
+    }
+  },
+  {
+    "next_episode": 12,
+    "next_episode_at": "2026-12-27T17:15:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 63367,
+      "name": "Dragon Ball Super: Beerus",
+      "russian": "Драконий жемчуг: Супер — Бирус",
+      "image": {
+        "original": "/uploads/poster/animes/63367/main_alt-c616a4de53815507ed33c070b2a150e1.jpeg",
+        "preview": "/uploads/poster/animes/63367/preview_alt-ab4d8fdcc8189f84d9afe8333bdb8abc.jpeg",
+        "x96": "/uploads/poster/animes/63367/mini_alt_2x-3c45a1947a627ced37f3d5d7e13e483b.jpeg",
+        "x48": "/uploads/poster/animes/63367/mini_alt-61bdc63319a47b8b79d567958be97350.jpeg"
+      },
+      "url": "/animes/63367-dragon-ball-super-beerus",
+      "kind": "tv",
+      "score": "8.060000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-11",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 11
+    }
+  },
+  {
+    "next_episode": 12,
+    "next_episode_at": "2026-12-27T17:30:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 63292,
+      "name": "Shinja Zero no Megami-sama to Hajimeru Isekai Kouryaku",
+      "russian": "Прохождение параллельного мира вместе с богиней, у которой нет последователей: Слабейший маг среди одноклассников",
+      "image": {
+        "original": "/uploads/poster/animes/63292/main_alt-3a2877d8b0fc69e5f67e134e9c6ced84.jpeg",
+        "preview": "/uploads/poster/animes/63292/preview_alt-59264e36aa9f37fcbd609ed7583da8a7.jpeg",
+        "x96": "/uploads/poster/animes/63292/mini_alt_2x-c4f4ddf1358e3ea8b9cc4fdd7edd7616.jpeg",
+        "x48": "/uploads/poster/animes/63292/mini_alt-fadd502ea99489b2a8db6435994ec87d.jpeg"
+      },
+      "url": "/animes/63292-shinja-zero-no-megami-sama-to-hajimeru-isekai-kouryaku",
+      "kind": "tv",
+      "score": "6.480000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-11",
+      "released_on": "2026-12-27",
+      "episodes": 12,
+      "episodes_aired": 11
+    }
+  },
+  {
+    "next_episode": 13,
+    "next_episode_at": "2026-12-27T17:45:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 62590,
+      "name": "Hotel Inhumans 2nd Season",
+      "russian": "Отель для нелюдей 2",
+      "image": {
+        "original": "/uploads/poster/animes/62590/main_alt-c2540397a0e72b4260e7363578370a12.jpeg",
+        "preview": "/uploads/poster/animes/62590/preview_alt-c55cb2a39fb72ee7ec7529fba811654a.jpeg",
+        "x96": "/uploads/poster/animes/62590/mini_alt_2x-be1fa16c7ec465020c4854193fd859b1.jpeg",
+        "x48": "/uploads/poster/animes/62590/mini_alt-c090ee65e3a93f65cadbcd24f2e45261.jpeg"
+      },
+      "url": "/animes/62590-hotel-inhumans-2nd-season",
+      "kind": "tv",
+      "score": "6.830000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-04",
+      "released_on": "2026-12-27",
+      "episodes": 13,
+      "episodes_aired": 12
+    }
+  },
+  {
+    "next_episode": 13,
+    "next_episode_at": "2026-12-27T18:00:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 63753,
+      "name": "Kanata kara",
+      "russian": "Издалека",
+      "image": {
+        "original": "/uploads/poster/animes/63753/main_alt-5e9677cb9acc812d1d37b5fd2d55dc8e.jpeg",
+        "preview": "/uploads/poster/animes/63753/preview_alt-f8371fdaadc9bd64547fbdedb566869a.jpeg",
+        "x96": "/uploads/poster/animes/63753/mini_alt_2x-44da69c590083c7a71642391f802a582.jpeg",
+        "x48": "/uploads/poster/animes/63753/mini_alt-86b635b248b02cc62a921bcfef741d0f.jpeg"
+      },
+      "url": "/animes/63753-kanata-kara",
+      "kind": "tv",
+      "score": "6.410000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-05",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 12
+    }
+  },
+  {
+    "next_episode": 3,
+    "next_episode_at": "2026-12-27T19:00:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 54871,
+      "name": "Shin Nippon History",
+      "russian": "Новая история Японии",
+      "image": {
+        "original": "/system/animes/original/54871.jpg?1717859921",
+        "preview": "/system/animes/preview/54871.jpg?1717859921",
+        "x96": "/system/animes/x96/54871.jpg?1717859921",
+        "x48": "/system/animes/x48/54871.jpg?1717859921"
+      },
+      "url": "/animes/54871-shin-nippon-history",
+      "kind": "tv",
+      "score": "0",
+      "status": "ongoing",
+      "aired_on": "2020-01-06",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 2
+    }
+  },
+  {
+    "next_episode": 24,
+    "next_episode_at": "2026-12-28T05:00:00.000+03:00",
+    "duration": 60,
+    "anime": {
+      "id": 64717,
+      "name": "Yuusanchi! from Yuu-hachi",
+      "russian": "В гостях у Ю! От Хати Ю",
+      "image": {
+        "original": "/uploads/poster/animes/64717/main_alt-783ed6c6a161940291533f96d88dbf0d.jpeg",
+        "preview": "/uploads/poster/animes/64717/preview_alt-4aa91a5e5f66261e464f8ca7a829b5e7.jpeg",
+        "x96": "/uploads/poster/animes/64717/mini_alt_2x-5e5786d82d783552f4e55c30ea92309c.jpeg",
+        "x48": "/uploads/poster/animes/64717/mini_alt-951448cf16470c6eab8a33c395406aaf.jpeg"
+      },
+      "url": "/animes/64717-yuusanchi-from-yuu-hachi",
+      "kind": "tv",
+      "score": "0",
+      "status": "ongoing",
+      "aired_on": "2026-10-05",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 23
+    }
+  },
+  {
+    "next_episode": 10,
+    "next_episode_at": "2026-12-28T17:00:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 63098,
+      "name": "Psyren",
+      "russian": "Псайрен",
+      "image": {
+        "original": "/uploads/poster/animes/63098/main_alt-3efb1b7ad5235286967efdd654b94265.jpeg",
+        "preview": "/uploads/poster/animes/63098/preview_alt-126acfdbd84c74d6b8a058f17ee695cb.jpeg",
+        "x96": "/uploads/poster/animes/63098/mini_alt_2x-445c9516dead861f6077d896ab266f45.jpeg",
+        "x48": "/uploads/poster/animes/63098/mini_alt-57151226bf0edb2a6cef171ece9de211.jpeg"
+      },
+      "url": "/animes/63098-psyren",
+      "kind": "tv",
+      "score": "6.640000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-05",
+      "released_on": "2026-12-28",
+      "episodes": 10,
+      "episodes_aired": 9
+    }
+  },
+  {
+    "next_episode": 12,
+    "next_episode_at": "2026-12-29T15:25:00.000+03:00",
+    "duration": 1440,
+    "anime": {
+      "id": 63382,
+      "name": "Kyouran Reijou Nia Liston: Byoujaku Reijou ni Tensei shita Kamigoroshi no Bujin no Karei Naru Musouroku",
+      "russian": "Безжалостная леди Ния Листон: Единственная в своём роде история воительницы-богоубийцы, перевоплотившейся в болезненную аристократку",
+      "image": {
+        "original": "/uploads/poster/animes/63382/main_alt-770f10724567dc940ce7b30e692ce9f8.jpeg",
+        "preview": "/uploads/poster/animes/63382/preview_alt-98d841132dbee917ce634e8ed4afe481.jpeg",
+        "x96": "/uploads/poster/animes/63382/mini_alt_2x-065fcd83c2cf5c967829a6be7b8cd1bf.jpeg",
+        "x48": "/uploads/poster/animes/63382/mini_alt-9efcc218a217ba0fef7d7b0a8791c70f.jpeg"
+      },
+      "url": "/animes/63382-kyouran-reijou-nia-liston-byoujaku-reijou-ni-tensei-shita-kamigoroshi-no-bujin-no-karei-naru-musouroku",
+      "kind": "tv",
+      "score": "7.300000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-06",
+      "released_on": null,
+      "episodes": 25,
+      "episodes_aired": 11
+    }
+  },
+  {
+    "next_episode": 11,
+    "next_episode_at": "2026-12-29T17:00:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 62484,
+      "name": "Chitose-kun wa Ramune Bin no Naka Part 2",
+      "russian": "Титосэ внутри бутылки рамунэ. Часть 2",
+      "image": {
+        "original": "/uploads/poster/animes/62484/main_alt-2473ae1a4f780df5d62e55f8fbfea9ce.jpeg",
+        "preview": "/uploads/poster/animes/62484/preview_alt-e5f46e81eebcd1b82a2d8fbe72dbfd67.jpeg",
+        "x96": "/uploads/poster/animes/62484/mini_alt_2x-2e8a5f88770bc83533a9d748360c3a6f.jpeg",
+        "x48": "/uploads/poster/animes/62484/mini_alt-601264aebd2a488194dbb028e2bd5b17.jpeg"
+      },
+      "url": "/animes/62484-chitose-kun-wa-ramune-bin-no-naka-part-2",
+      "kind": "tv",
+      "score": "7.570000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-13",
+      "released_on": "2026-12-22",
+      "episodes": 11,
+      "episodes_aired": 10
+    }
+  },
+  {
+    "next_episode": 12,
+    "next_episode_at": "2026-12-29T17:00:00.000+03:00",
+    "duration": 1380,
+    "anime": {
+      "id": 62696,
+      "name": "Choujun! Choujou-senpai",
+      "russian": "Полицейский-экстрасенс Тёдзё!",
+      "image": {
+        "original": "/uploads/poster/animes/62696/main_alt-e073b4a70b78340524dd81c478028c4e.jpeg",
+        "preview": "/uploads/poster/animes/62696/preview_alt-0ff2de735d0f99e1d1290e0aa8e60f5f.jpeg",
+        "x96": "/uploads/poster/animes/62696/mini_alt_2x-0047d10acd92942eeed2c51b1d4120f6.jpeg",
+        "x48": "/uploads/poster/animes/62696/mini_alt-0334967cd0fadfa8fce253a95bad8a7c.jpeg"
+      },
+      "url": "/animes/62696-choujun-choujou-senpai",
+      "kind": "tv",
+      "score": "6.720000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-06",
+      "released_on": "2026-12-22",
+      "episodes": 12,
+      "episodes_aired": 11
+    }
+  },
+  {
+    "next_episode": 11,
+    "next_episode_at": "2026-12-29T17:00:00.000+03:00",
+    "duration": 1440,
+    "anime": {
+      "id": 63818,
+      "name": "Battle Spirits [Re] Zekkai no Kuu",
+      "russian": "Дух битвы [Перезапуск]: Небеса изолированного мира",
+      "image": {
+        "original": "/uploads/poster/animes/63818/main_alt-be8e4003ea0a4d80bdf2e69a044b452d.jpeg",
+        "preview": "/uploads/poster/animes/63818/preview_alt-903ae0c04be36ef7fce22a883126f679.jpeg",
+        "x96": "/uploads/poster/animes/63818/mini_alt_2x-ea1db4df108cb89c1c76784e024fc1c0.jpeg",
+        "x48": "/uploads/poster/animes/63818/mini_alt-82aacd7ae0fa7b4b60b80ff7e0e141cb.jpeg"
+      },
+      "url": "/animes/63818-battle-spirits-re-zekkai-no-kuu",
+      "kind": "tv",
+      "score": "5.450000000",
+      "status": "ongoing",
+      "aired_on": "2026-10-06",
+      "released_on": "2026-12-29",
+      "episodes": 12,
+      "episodes_aired": 10
+    }
+  },
+  {
+    "next_episode": 12,
+    "next_episode_at": "2026-12-29T17:30:00.000+03:00",
+    "duration": 1500,
+    "anime": {
+      "id": 61140,
+      "name": "Gensou Suikoden",
+      "russian": "Фантазии Речных заводей",
+      "image": {
+        "original": "/uploads/poster/animes/61140/main_alt-e8dfa23b11c4f5efc9e17bcb8ba795a9.jpeg",
+        "preview": "/uploads/poster/animes/61140/preview_alt-0ec02e5ac6a588a7f55ac9b3090cdb15.jpeg",
+        "x96": "/uploads/poster/animes/61140/mini_alt_2x-820cd04d0b61ded60c5e67c9bce8bbdf.jpeg",
+        "x48": "/uploads/poster/animes/61140/mini_alt-d4eaab05137110416629c44ec49212d0.jpeg"
+      },
+      "url": "/animes/61140-gensou-suikoden",
+      "kind": "tv",
+      "score": "6.25",
+      "status": "ongoing",
+      "aired_on": "2026-10-03",
+      "released_on": null,
+      "episodes": 23,
+      "episodes_aired": 11
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2026-12-31T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 62748,
+      "name": "Xing Men",
+      "russian": "Звёздные врата",
+      "image": {
+        "original": "/uploads/poster/animes/62748/main_alt-48d12e0147a3b2de13b65594f98bcc77.jpeg",
+        "preview": "/uploads/poster/animes/62748/preview_alt-197a39eb0d6b3bcabd6eb057e762f407.jpeg",
+        "x96": "/uploads/poster/animes/62748/mini_alt_2x-d6033b5f38c0f3a3714627a9ed10868a.jpeg",
+        "x48": "/uploads/poster/animes/62748/mini_alt-3ecac692686b0d4e4c010d1809b353d4.jpeg"
+      },
+      "url": "/animes/62748-xing-men",
+      "kind": "ona",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2026-12-31",
+      "released_on": null,
+      "episodes": 26,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-01T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 63476,
+      "name": "Odebu Akujo ni Tensei shitara, Nazeka Last Boss Oujisama ni Shuuchaku sareteimasu",
+      "russian": "Я перевоплотилась в пухлую злодейку, и по какой-то причине мной оказался одержим последний босс-принц",
+      "image": {
+        "original": "/uploads/poster/animes/63476/main_alt-e7eae8ec4cc51feb81d174c91d930208.jpeg",
+        "preview": "/uploads/poster/animes/63476/preview_alt-0d2ad7cfd8f963949f53c823bd3fa840.jpeg",
+        "x96": "/uploads/poster/animes/63476/mini_alt_2x-7e2603187d7b0edeb7ef04beacd4288d.jpeg",
+        "x48": "/uploads/poster/animes/63476/mini_alt-e49bb733379a34b9696a4ae9429fdeec.jpeg"
+      },
+      "url": "/animes/63476-odebu-akujo-ni-tensei-shitara-nazeka-last-boss-oujisama-ni-shuuchaku-sareteimasu",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-01",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-01T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 63632,
+      "name": "Guimi Zhi Zhu: Wu Mian Ren Pian",
+      "russian": "Повелитель тайн: Безликий",
+      "image": {
+        "original": "/uploads/poster/animes/63632/main_alt-6a3d8c9ee7b21cb40640db91f0cf17ed.jpeg",
+        "preview": "/uploads/poster/animes/63632/preview_alt-36837aab560bc920580661f1ee49fb03.jpeg",
+        "x96": "/uploads/poster/animes/63632/mini_alt_2x-3831450827464c5dc5162bd47c2c5bc5.jpeg",
+        "x48": "/uploads/poster/animes/63632/mini_alt-287169db385f4602b3d31a63535f1132.jpeg"
+      },
+      "url": "/animes/63632-guimi-zhi-zhu-wu-mian-ren-pian",
+      "kind": "ona",
+      "score": "0",
+      "status": "anons",
+      "aired_on": null,
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-01T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 65066,
+      "name": "Sekiro: No Defeat (TV)",
+      "russian": "Сэкиро: Без поражения",
+      "image": {
+        "original": "/uploads/poster/animes/65066/main_alt-be5c8cd0b6fce2ae2843546c9f176471.jpeg",
+        "preview": "/uploads/poster/animes/65066/preview_alt-70ef04eb699430040a061dc730c28799.jpeg",
+        "x96": "/uploads/poster/animes/65066/mini_alt_2x-44491a3e425a4c6df3cb9ad861b5ecba.jpeg",
+        "x48": "/uploads/poster/animes/65066/mini_alt-ee6554756c977b9ae6174f2c6d039cd4.jpeg"
+      },
+      "url": "/animes/65066-sekiro-no-defeat-tv",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": null,
+      "released_on": null,
+      "episodes": 8,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-01T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 65451,
+      "name": "Atashin'chi Next 3rd Season",
+      "russian": "Моя семья: Продолжение 3",
+      "image": {
+        "original": "/uploads/poster/animes/65451/main_alt-59737e62d85bba2759d57194c4d2873b.jpeg",
+        "preview": "/uploads/poster/animes/65451/preview_alt-4e08f210b9c52810595a4b0e4a827470.jpeg",
+        "x96": "/uploads/poster/animes/65451/mini_alt_2x-7a733c1f1f9cdf9f7c617135e2583366.jpeg",
+        "x48": "/uploads/poster/animes/65451/mini_alt-a0df6f56d806b8a9743704b995257444.jpeg"
+      },
+      "url": "/animes/65451-atashin-chi-next-3rd-season",
+      "kind": "ona",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-01",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-03T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 61015,
+      "name": "Himekishi-sama no Himo",
+      "russian": "Содержанец принцессы-рыцаря",
+      "image": {
+        "original": "/uploads/poster/animes/61015/main_alt-8d54fe843d8bcacb56057e5903aaf81f.jpeg",
+        "preview": "/uploads/poster/animes/61015/preview_alt-1e89238da06fb311115864631fa53f3a.jpeg",
+        "x96": "/uploads/poster/animes/61015/mini_alt_2x-e0e5169fa9b958e38a8dce76d72a525c.jpeg",
+        "x48": "/uploads/poster/animes/61015/mini_alt-0588779cfc2a3bb8370395fdb718f283.jpeg"
+      },
+      "url": "/animes/61015-himekishi-sama-no-himo",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-03",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-04T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 63419,
+      "name": "Mairimashita! Iruma-kun: If Episode of Mafia",
+      "russian": "Добро пожаловать в ад, Ирума! Эпизод «Мафия»",
+      "image": {
+        "original": "/uploads/poster/animes/63419/main_alt-f5d4429484e6bd20f04a5654b70ce9c0.jpeg",
+        "preview": "/uploads/poster/animes/63419/preview_alt-168622dea5c89385004cf255756f290c.jpeg",
+        "x96": "/uploads/poster/animes/63419/mini_alt_2x-4c8bba9053e956ec48a0d97a7cc15f2c.jpeg",
+        "x48": "/uploads/poster/animes/63419/mini_alt-25f1d7e4284d624c9ab802e3ac47dfe1.jpeg"
+      },
+      "url": "/animes/63419-mairimashita-iruma-kun-if-episode-of-mafia",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-04",
+      "released_on": null,
+      "episodes": 12,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-04T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 63763,
+      "name": "Zatsuyou Fuyo Jutsushi ga Jibun no Saikyou ni Kizuku made",
+      "russian": "Маг поддержки на побегушках ещё не осознал, что он сильнейший",
+      "image": {
+        "original": "/uploads/poster/animes/63763/main_alt-ab4b85faee0cd1083d47295566ab27bc.jpeg",
+        "preview": "/uploads/poster/animes/63763/preview_alt-addfdb1492cde86365956334ae563287.jpeg",
+        "x96": "/uploads/poster/animes/63763/mini_alt_2x-ca4e0fd060429429e7a430f16ef66220.jpeg",
+        "x48": "/uploads/poster/animes/63763/mini_alt-d89de720df025116b01a49e02b464db3.jpeg"
+      },
+      "url": "/animes/63763-zatsuyou-fuyo-jutsushi-ga-jibun-no-saikyou-ni-kizuku-made",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-04",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-04T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 63998,
+      "name": "Around 40 Kenja no Isekai Seikatsu Nikki",
+      "russian": "Дневник сорокалетнего мудреца в другом мире",
+      "image": {
+        "original": "/uploads/poster/animes/63998/main_alt-1f6c531064818dc17d06abb21945b122.jpeg",
+        "preview": "/uploads/poster/animes/63998/preview_alt-8b3d332c2846c5f07e589141b9ce75fd.jpeg",
+        "x96": "/uploads/poster/animes/63998/mini_alt_2x-596bb51a0eb721b6faae37e78e316e90.jpeg",
+        "x48": "/uploads/poster/animes/63998/mini_alt-1b639fa440f8fadaf20df310845e6348.jpeg"
+      },
+      "url": "/animes/63998-around-40-kenja-no-isekai-seikatsu-nikki",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-04",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-04T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 64467,
+      "name": "Sudachi no Maoujou",
+      "russian": "Замок владыки демонов Судати",
+      "image": {
+        "original": "/uploads/poster/animes/64467/main_alt-718cfe7a61d80a4dd642c5a42c12cbd2.jpeg",
+        "preview": "/uploads/poster/animes/64467/preview_alt-cfb4fb6c5934515e8be0ba187f8923f7.jpeg",
+        "x96": "/uploads/poster/animes/64467/mini_alt_2x-4a589768bfa61db956066b13aa9db4a7.jpeg",
+        "x48": "/uploads/poster/animes/64467/mini_alt-c3d20c6d78b622b9b9cb2a2928b15264.jpeg"
+      },
+      "url": "/animes/64467-sudachi-no-maoujou",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-04",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-04T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 65223,
+      "name": "Haru to Gen: 70-sai, Hajimete no Kosodate",
+      "russian": "",
+      "image": {
+        "original": "/uploads/poster/animes/65223/main_alt-2540f19ae27d00eeaa6ddd61dca4e5d6.jpeg",
+        "preview": "/uploads/poster/animes/65223/preview_alt-2222a792cd0a832c9cdd576471624e90.jpeg",
+        "x96": "/uploads/poster/animes/65223/mini_alt_2x-4b8a895fb9dadda5bd8c9b321da1e92d.jpeg",
+        "x48": "/uploads/poster/animes/65223/mini_alt-68e3bba587bdc9fb54280b50c19e5a02.jpeg"
+      },
+      "url": "/animes/65223-haru-to-gen-70-sai-hajimete-no-kosodate",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-04",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-05T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 62605,
+      "name": "Matsurika Kanriden",
+      "russian": "О служебной жизни Мацурики",
+      "image": {
+        "original": "/uploads/poster/animes/62605/main_alt-3976f6db79adb242eb3b236080df7bab.jpeg",
+        "preview": "/uploads/poster/animes/62605/preview_alt-83f28701174a734c59dc8d2dc5c8f8d7.jpeg",
+        "x96": "/uploads/poster/animes/62605/mini_alt_2x-bfdb3ea90cf5d9043b12a28c96ca97ba.jpeg",
+        "x48": "/uploads/poster/animes/62605/mini_alt-36f4da906f53f2dbe872b9ec15b39991.jpeg"
+      },
+      "url": "/animes/62605-matsurika-kanriden",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-05",
+      "released_on": null,
+      "episodes": 13,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-05T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 64524,
+      "name": "Marriagetoxin 2nd Season",
+      "russian": "Брачный токсин 2",
+      "image": {
+        "original": "/uploads/poster/animes/64524/main_alt-6ef3fa5e58a8c810d917b779445a1afe.jpeg",
+        "preview": "/uploads/poster/animes/64524/preview_alt-4c2006babc6aa60ea6208169c1ff1754.jpeg",
+        "x96": "/uploads/poster/animes/64524/mini_alt_2x-40ba3128c530edd56f8395ae7e26e50f.jpeg",
+        "x48": "/uploads/poster/animes/64524/mini_alt-66b470675e7dc1d099f9e631786f8a8b.jpeg"
+      },
+      "url": "/animes/64524-marriagetoxin-2nd-season",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-05",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-05T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 65053,
+      "name": "Shin Oishinbo",
+      "russian": "Новый гурман",
+      "image": {
+        "original": "/uploads/poster/animes/65053/main_alt-db74043a9670a36764d5622c57cda282.jpeg",
+        "preview": "/uploads/poster/animes/65053/preview_alt-d3ca056ea891f7283e0da32e4e83fc0c.jpeg",
+        "x96": "/uploads/poster/animes/65053/mini_alt_2x-d1a50aef5c6fb8d165e1055a39b45d96.jpeg",
+        "x48": "/uploads/poster/animes/65053/mini_alt-23b6aa7aa806bdbaac2222cd6b6ea44d.jpeg"
+      },
+      "url": "/animes/65053-shin-oishinbo",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-05",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-05T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 65078,
+      "name": "Monster Strike: Mera×Death - Shinigami to Boku no Ijou na Koi",
+      "russian": "Удар монстра: Мэра и Смерть — Необычная любовь между мной и богиней смерти",
+      "image": {
+        "original": "/uploads/poster/animes/65078/main_alt-f125dab68bf563fdbb378a2d19c23978.jpeg",
+        "preview": "/uploads/poster/animes/65078/preview_alt-006741c0efb00a6b6a16bc0b6b51fc25.jpeg",
+        "x96": "/uploads/poster/animes/65078/mini_alt_2x-37e6d60b2978c74b2b518741376418ab.jpeg",
+        "x48": "/uploads/poster/animes/65078/mini_alt-4200144d4d24c99284ed4b5ae1d630ef.jpeg"
+      },
+      "url": "/animes/65078-monster-strike-mera-death-shinigami-to-boku-no-ijou-na-koi",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-05",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-06T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 57821,
+      "name": "Wanpaku! Touken Ranbu",
+      "russian": "",
+      "image": {
+        "original": "/system/animes/original/57821.jpg?1714039010",
+        "preview": "/system/animes/preview/57821.jpg?1714039010",
+        "x96": "/system/animes/x96/57821.jpg?1714039010",
+        "x48": "/system/animes/x48/57821.jpg?1714039010"
+      },
+      "url": "/animes/57821-wanpaku-touken-ranbu",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-06",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-06T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 61304,
+      "name": "Kuroiwa Medaka ni Watashi no Kawaii ga Tsuujinai Season 2",
+      "russian": "Мэдака Куроива не понимает моей привлекательности 2",
+      "image": {
+        "original": "/uploads/poster/animes/61304/main_alt-1f035b8d092690127c28d6fbcab0709d.jpeg",
+        "preview": "/uploads/poster/animes/61304/preview_alt-fb386d0e4267a5cb382817274a6d16d4.jpeg",
+        "x96": "/uploads/poster/animes/61304/mini_alt_2x-47466904f36af95dea5aab79619171b8.jpeg",
+        "x48": "/uploads/poster/animes/61304/mini_alt-0dd186f7e14d46d7bb3e61271f42fb8a.jpeg"
+      },
+      "url": "/animes/61304-kuroiwa-medaka-ni-watashi-no-kawaii-ga-tsuujinai-season-2",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-06",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-06T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 62311,
+      "name": "Kekkaishi no Ichirinka",
+      "russian": "Цветочный круг мастера барьеров",
+      "image": {
+        "original": "/uploads/poster/animes/62311/main_alt-d2c68bf5995d3fa76d6e4eeb61bc96c8.jpeg",
+        "preview": "/uploads/poster/animes/62311/preview_alt-1daef18125efd88a059cbcf95f2b47ec.jpeg",
+        "x96": "/uploads/poster/animes/62311/mini_alt_2x-caea61c069a6b57ba0e3f1f322aa31c1.jpeg",
+        "x48": "/uploads/poster/animes/62311/mini_alt-90116516c3983540785e55044a90691e.jpeg"
+      },
+      "url": "/animes/62311-kekkaishi-no-ichirinka",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-06",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-06T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 63730,
+      "name": "Isekai Tensei Soudouki",
+      "russian": "Реинкарнация и растроение личности",
+      "image": {
+        "original": "/uploads/poster/animes/63730/main_alt-e26a9c7ac3dc985d9ab8535a216ec3ef.jpeg",
+        "preview": "/uploads/poster/animes/63730/preview_alt-bbe5e7c8485b1a14e9f95dafc816dadc.jpeg",
+        "x96": "/uploads/poster/animes/63730/mini_alt_2x-bbf72f099f455524c417ad4ca1a3fa92.jpeg",
+        "x48": "/uploads/poster/animes/63730/mini_alt-0f9f743d537bdae367905390adec7833.jpeg"
+      },
+      "url": "/animes/63730-isekai-tensei-soudouki",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-06",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-06T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 64466,
+      "name": "Nabe ni Tama wo Ukenagara",
+      "russian": "Принимая пули в котелок",
+      "image": {
+        "original": "/uploads/poster/animes/64466/main_alt-2e6c6e69b62b232e753e747474847f7f.jpeg",
+        "preview": "/uploads/poster/animes/64466/preview_alt-4cefb395796f60d3f07516d5785871e7.jpeg",
+        "x96": "/uploads/poster/animes/64466/mini_alt_2x-ca1afa16c5174d8f9624b6ffcba8f03d.jpeg",
+        "x48": "/uploads/poster/animes/64466/mini_alt-e26bee1b84fafd19a9d34b1888bf995a.jpeg"
+      },
+      "url": "/animes/64466-nabe-ni-tama-wo-ukenagara",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-06",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-07T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 61756,
+      "name": "Gacha wo Mawashite Nakama wo Fuyasu: Saikyou no Bishoujo Gundan wo Tsukuriagero",
+      "russian": "Использование лотереи для усиления моих компаньонов и создания армейского корпуса сильнейших девушек",
+      "image": {
+        "original": "/uploads/poster/animes/61756/main_alt-9b9cbe9bc8dbb17edb2155a85e45c3c0.jpeg",
+        "preview": "/uploads/poster/animes/61756/preview_alt-484238aa48a3c9bd1dab0fa8ca4e4270.jpeg",
+        "x96": "/uploads/poster/animes/61756/mini_alt_2x-d282372cb2bcfe01e043a8093621e0f5.jpeg",
+        "x48": "/uploads/poster/animes/61756/mini_alt-8bda1268fa4123628716c002e7767fbc.jpeg"
+      },
+      "url": "/animes/61756-gacha-wo-mawashite-nakama-wo-fuyasu-saikyou-no-bishoujo-gundan-wo-tsukuriagero",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-07",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-07T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 62808,
+      "name": "Isshiki-san wa Koi wo Shiritai.",
+      "russian": "Иссики хочет узнать о любви",
+      "image": {
+        "original": "/uploads/poster/animes/62808/main_alt-02b740ea1cb70989a1fd373cf0e9afad.jpeg",
+        "preview": "/uploads/poster/animes/62808/preview_alt-922d49e809202da50be82856cfdf643f.jpeg",
+        "x96": "/uploads/poster/animes/62808/mini_alt_2x-e3793324f13639e8018ce4b14712c3ce.jpeg",
+        "x48": "/uploads/poster/animes/62808/mini_alt-bc70f4980a21c11482e8aaf321fe8daf.jpeg"
+      },
+      "url": "/animes/62808-isshiki-san-wa-koi-wo-shiritai",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-07",
+      "released_on": null,
+      "episodes": 12,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-07T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 62978,
+      "name": "Majutsu wo Kiwamete Tabi ni Deta Tensei Elf, Moteamashita Jumyou de Ikeru Densetsu to Naru",
+      "russian": "Эльф-реинкарнатор, достигший вершин магии, стал живой легендой благодаря своей долгой жизни",
+      "image": {
+        "original": "/uploads/poster/animes/62978/main_alt-52b74d9e9a3c4fa581cd8f86b1e9b1f7.jpeg",
+        "preview": "/uploads/poster/animes/62978/preview_alt-d8b8a26edacd43de95d2db51175ca550.jpeg",
+        "x96": "/uploads/poster/animes/62978/mini_2x_alt-b11680a8e472449f82a738deec9dc432.jpeg",
+        "x48": "/uploads/poster/animes/62978/mini_alt-b8e3c18923cb44b18ab1b4beaa120ac7.jpeg"
+      },
+      "url": "/animes/62978-majutsu-wo-kiwamete-tabi-ni-deta-tensei-elf-moteamashita-jumyou-de-ikeru-densetsu-to-naru",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-07",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-07T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 63038,
+      "name": "Charisma",
+      "russian": "Харизма",
+      "image": {
+        "original": "/uploads/poster/animes/63038/main_alt-507db2e8af39e3bf4a3f4f6b4a6aa5f8.jpeg",
+        "preview": "/uploads/poster/animes/63038/preview_alt-e851d2ef9f310eb622454f62fa7af50f.jpeg",
+        "x96": "/uploads/poster/animes/63038/mini_alt_2x-89c3ae2d5a0a43f535f9d569dace43bc.jpeg",
+        "x48": "/uploads/poster/animes/63038/mini_alt-91012504e714baecd231be5cd5b3c22d.jpeg"
+      },
+      "url": "/animes/63038-charisma",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-07",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-07T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 64608,
+      "name": "Toratsugumi: Tsugumi Project",
+      "russian": "Тигровый дрозд: Проект «Дрозд»",
+      "image": {
+        "original": "/uploads/poster/animes/64608/main_alt-35c898ff27cd16933ce874a6822ecdbc.jpeg",
+        "preview": "/uploads/poster/animes/64608/preview_alt-f4acf06e6cfd42b78f19f38858b3f23f.jpeg",
+        "x96": "/uploads/poster/animes/64608/mini_alt_2x-e751ed0c7fae6ca1f8a40a4f879a6575.jpeg",
+        "x48": "/uploads/poster/animes/64608/mini_alt-1232ac8871361acbb86b96c3d8872d0d.jpeg"
+      },
+      "url": "/animes/64608-toratsugumi-tsugumi-project",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-07",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-07T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 64950,
+      "name": "Shishite Ikiru SSS-kyuu Hunter",
+      "russian": "Охотник SSS-уровня",
+      "image": {
+        "original": "/uploads/poster/animes/64950/main_alt-9edadbef293688b98e27b7cf89220abd.jpeg",
+        "preview": "/uploads/poster/animes/64950/preview_alt-97526cfd8084840391cdb2275697818b.jpeg",
+        "x96": "/uploads/poster/animes/64950/mini_alt_2x-59d9d15db8b92825ebeda934129b3ea0.jpeg",
+        "x48": "/uploads/poster/animes/64950/mini_alt-72f1a27752a9f183e31973ee21d68bb3.jpeg"
+      },
+      "url": "/animes/64950-shishite-ikiru-sss-kyuu-hunter",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-07",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-07T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 65584,
+      "name": "Mob-gao Reijou: Otome Game Sekai no Akuyaku Reijou ni Tensei shita noni Doushite Kou Natta",
+      "russian": "Леди с лицом моба: Я переродилась в злодейку отомэ-игры, но почему всё обернулось именно так?",
+      "image": {
+        "original": "/uploads/poster/animes/65584/main_alt-4e89b0a528b8bbd9aa2bd4a60aa9cda3.jpeg",
+        "preview": "/uploads/poster/animes/65584/preview_alt-dc77d8e4c6f6e2ae093704355c1a273a.jpeg",
+        "x96": "/uploads/poster/animes/65584/mini_alt_2x-85c30fbbe889d8fd8391d4189766308f.jpeg",
+        "x48": "/uploads/poster/animes/65584/mini_alt-b7d3ff64b9418f17b53720befd2c06f4.jpeg"
+      },
+      "url": "/animes/65584-mob-gao-reijou-otome-game-sekai-no-akuyaku-reijou-ni-tensei-shita-noni-doushite-kou-natta",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-07",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-08T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 60253,
+      "name": "Isekai Munchkin: HP1 no Mama de Saikyou Saisoku Dungeon Kouryaku",
+      "russian": "Манчкин в ином мире: Быстрейшее покорение подземелья с единицей здоровья",
+      "image": {
+        "original": "/uploads/poster/animes/60253/main_alt-33c0b3e39d19d0a45cd884886d61c62d.jpeg",
+        "preview": "/uploads/poster/animes/60253/preview_alt-90df476a3340034003588a700608230e.jpeg",
+        "x96": "/uploads/poster/animes/60253/mini_alt_2x-3fec3ba2bd585f0884f6e29d4d694d0e.jpeg",
+        "x48": "/uploads/poster/animes/60253/mini_alt-5708d0118cad8ee550470fadf31cb49f.jpeg"
+      },
+      "url": "/animes/60253-isekai-munchkin-hp1-no-mama-de-saikyou-saisoku-dungeon-kouryaku",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-08",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-08T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 63174,
+      "name": "Jirai nan desu ka? Chihara-san",
+      "russian": "Эта девушка милая... но опасная?",
+      "image": {
+        "original": "/uploads/poster/animes/63174/main_alt-7832f991151c79ce9a3fc863331cd755.jpeg",
+        "preview": "/uploads/poster/animes/63174/preview_alt-06b4ade057e7064ba653e4aa728329e3.jpeg",
+        "x96": "/uploads/poster/animes/63174/mini_alt_2x-ec56e6ede75bd1872ad46e7795d08409.jpeg",
+        "x48": "/uploads/poster/animes/63174/mini_alt-fe836b51b32984f466016d2eac86170d.jpeg"
+      },
+      "url": "/animes/63174-jirai-nan-desu-ka-chihara-san",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-08",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-08T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 63256,
+      "name": "Boukensha License wo Hakudatsu sareta Ossan dakedo, Manamusume ga Dekita node Nonbiri Jinsei wo Ouka suru",
+      "russian": "Мужчина, лишённый лицензии авантюриста, наслаждается спокойной жизнью, потому что у него есть прекрасная дочь",
+      "image": {
+        "original": "/uploads/poster/animes/63256/main_alt-99ef05fb9523acbeaee410aad8910bb9.jpeg",
+        "preview": "/uploads/poster/animes/63256/preview_alt-53569d0f447e560a4fe5d7ac7cd038ef.jpeg",
+        "x96": "/uploads/poster/animes/63256/mini_alt_2x-022eac54669f3fcf830f0655720a6efe.jpeg",
+        "x48": "/uploads/poster/animes/63256/mini_alt-5ea084635d33eab2bc3e1930132f74cf.jpeg"
+      },
+      "url": "/animes/63256-boukensha-license-wo-hakudatsu-sareta-ossan-dakedo-manamusume-ga-dekita-node-nonbiri-jinsei-wo-ouka-suru",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-08",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-08T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 63640,
+      "name": "Bless",
+      "russian": "Благословение",
+      "image": {
+        "original": "/uploads/poster/animes/63640/main_alt-90dd20552e8058cc34e66fb2c5654d07.jpeg",
+        "preview": "/uploads/poster/animes/63640/preview_alt-67fd88d59cddfaceb838a6eacb27d973.jpeg",
+        "x96": "/uploads/poster/animes/63640/mini_alt_2x-6ffa2aa9bafbd30685d81ca0aa422dc2.jpeg",
+        "x48": "/uploads/poster/animes/63640/mini_alt-fffae116646c2e69d40cce8bc8659bfc.jpeg"
+      },
+      "url": "/animes/63640-bless",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-08",
+      "released_on": null,
+      "episodes": 12,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-08T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 65437,
+      "name": "Isekai Douraku ni Akitara",
+      "russian": "Когда надоест развлекаться в другом мире",
+      "image": {
+        "original": "/uploads/poster/animes/65437/main_alt-843cbbaabd75b5ef7e8e3faab56b167c.jpeg",
+        "preview": "/uploads/poster/animes/65437/preview_alt-40cd9e613a795d53c6372506b2c337e8.jpeg",
+        "x96": "/uploads/poster/animes/65437/mini_alt_2x-2e8f716805c416b7df30f56a8405c0f5.jpeg",
+        "x48": "/uploads/poster/animes/65437/mini_alt-d93e510db58febf5323b2b05b441020c.jpeg"
+      },
+      "url": "/animes/65437-isekai-douraku-ni-akitara",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-08",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-09T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 61324,
+      "name": "BanG Dream! MyGO!!!!! // Ave Mujica",
+      "russian": "Ура мечте! Это MyGO! / Ave Mujica",
+      "image": {
+        "original": "/uploads/poster/animes/61324/main_alt-7695a2e174949df41232984965285a8c.jpeg",
+        "preview": "/uploads/poster/animes/61324/main_alt-7695a2e174949df41232984965285a8c.jpeg",
+        "x96": "/uploads/poster/animes/61324/mini_alt_2x-c0284d4a0e5f197daa3de8da16aa90d8.jpeg",
+        "x48": "/uploads/poster/animes/61324/mini_alt-51193e85f506ff93bfe3c230e35fbd19.jpeg"
+      },
+      "url": "/animes/61324-bang-dream-mygo-ave-mujica",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-09",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-09T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 62100,
+      "name": "Hirayasumi",
+      "russian": "Хираясуми",
+      "image": {
+        "original": "/uploads/poster/animes/62100/main_alt-3795cd6a39ccb648fc17dee3531f208e.jpeg",
+        "preview": "/uploads/poster/animes/62100/preview_alt-68eb192dd6a59c1156f02ea0a78c79b0.jpeg",
+        "x96": "/uploads/poster/animes/62100/mini_alt_2x-9e059d7806a8e833b6e2fe1518aa4bd8.jpeg",
+        "x48": "/uploads/poster/animes/62100/mini_alt-aa0c9457a3ed236dd4d6e71e2f6bf6db.jpeg"
+      },
+      "url": "/animes/62100-hirayasumi",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-09",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-09T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 62580,
+      "name": "Shin Samurai-den Yaiba: Kaguya-hen",
+      "russian": "Яйба: Кагуя",
+      "image": {
+        "original": "/uploads/poster/animes/62580/main_alt-b691abd6a0b9f45b5d2c969f3d2c2659.jpeg",
+        "preview": "/uploads/poster/animes/62580/preview_alt-5528b3bb74e25a894cc39db418134c25.jpeg",
+        "x96": "/uploads/poster/animes/62580/mini_alt_2x-6e6f433173a03330f258bb8dd3ebf695.jpeg",
+        "x48": "/uploads/poster/animes/62580/mini_alt-e1160c6ec8f37c2983dafb64d4da09ff.jpeg"
+      },
+      "url": "/animes/62580-shin-samurai-den-yaiba-kaguya-hen",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-09",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-09T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 62989,
+      "name": "Kakunaru Ue wa",
+      "russian": "Раз уж мы рисуем",
+      "image": {
+        "original": "/uploads/poster/animes/62989/main_alt-2f38f845893e797df82a1715f2f0cc96.jpeg",
+        "preview": "/uploads/poster/animes/62989/preview_alt-64f03e76a795d526d08f316ceab64861.jpeg",
+        "x96": "/uploads/poster/animes/62989/mini_alt_2x-4963498f0ffbd2095db468fe22879b27.jpeg",
+        "x48": "/uploads/poster/animes/62989/mini_alt-e6e42bed76e3d27aee602438c2054888.jpeg"
+      },
+      "url": "/animes/62989-kakunaru-ue-wa",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-09",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-09T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 63193,
+      "name": "One Punch Man 3 Part 2",
+      "russian": "Ванпанчмен 3. Часть 2",
+      "image": {
+        "original": "/uploads/poster/animes/63193/main_alt-43d1ff7d11f7510c9928fa4d4b3c80c3.jpeg",
+        "preview": "/uploads/poster/animes/63193/preview_alt-8b4aa9559346d22f648ebe4bdcd53639.jpeg",
+        "x96": "/uploads/poster/animes/63193/mini_alt_2x-1b54962821316cb710d46c0dbb35dd4a.jpeg",
+        "x48": "/uploads/poster/animes/63193/mini_alt-3ef9e435dd3928ab063143e98da0a27d.jpeg"
+      },
+      "url": "/animes/63193-one-punch-man-3-part-2",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-09",
+      "released_on": null,
+      "episodes": 13,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-09T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 63215,
+      "name": "Historie",
+      "russian": "Вехи истории",
+      "image": {
+        "original": "/uploads/poster/animes/63215/main_alt-7fef4a599bf1465d0604e398e8ee900e.jpeg",
+        "preview": "/uploads/poster/animes/63215/preview_alt-a12abea96f2c62608ed4d8582826c683.jpeg",
+        "x96": "/uploads/poster/animes/63215/mini_alt_2x-b2b27eb8d971cee4cb635006f1a66db9.jpeg",
+        "x48": "/uploads/poster/animes/63215/mini_alt-f3aa46ab4d641178450c62f2bd14ef65.jpeg"
+      },
+      "url": "/animes/63215-historie",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-09",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-09T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 63424,
+      "name": "Yuukyuu no Gusha Asley no, Kenja no Susume",
+      "russian": "Принципы философии вечного дурака Эшли",
+      "image": {
+        "original": "/uploads/poster/animes/63424/main_alt-c769fb18f5984d46f4928ee031acb38f.jpeg",
+        "preview": "/uploads/poster/animes/63424/preview_alt-c7579693b83c6be9d02f8277fe6e6dc5.jpeg",
+        "x96": "/uploads/poster/animes/63424/mini_alt_2x-31b3b336481fd6dbc193c2ea550a3de9.jpeg",
+        "x48": "/uploads/poster/animes/63424/mini_alt-be7df3dca6313d79a841cb73cacff3f4.jpeg"
+      },
+      "url": "/animes/63424-yuukyuu-no-gusha-asley-no-kenja-no-susume",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-09",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-09T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 64374,
+      "name": "Dengeki Daisy",
+      "russian": "Мобильная маргаритка",
+      "image": {
+        "original": "/uploads/poster/animes/64374/main_alt-13592bb63993704df06d1c3fdf4249e6.jpeg",
+        "preview": "/uploads/poster/animes/64374/preview_alt-38eeac1133bdccca43642f97d74bc576.jpeg",
+        "x96": "/uploads/poster/animes/64374/mini_alt_2x-b77b81df4571a6098552883d49a78d8a.jpeg",
+        "x48": "/uploads/poster/animes/64374/mini_alt-0f442b2641b711f65f51895287cd75f1.jpeg"
+      },
+      "url": "/animes/64374-dengeki-daisy",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-09",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-09T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 64439,
+      "name": "Akane-banashi 2nd Season",
+      "russian": "Сказание об Аканэ 2",
+      "image": {
+        "original": "/uploads/poster/animes/64439/main_alt-0b8d83139eb70c26770a6c77f300c030.jpeg",
+        "preview": "/uploads/poster/animes/64439/preview_alt-3311b878a40bf5c329f2f76c83eb8d48.jpeg",
+        "x96": "/uploads/poster/animes/64439/mini_alt_2x-f5479a0def69c8adb374a8a67b235d98.jpeg",
+        "x48": "/uploads/poster/animes/64439/mini_alt-2ac4a0df491d04bb238e864ebccf1afd.jpeg"
+      },
+      "url": "/animes/64439-akane-banashi-2nd-season",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-09",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-09T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 64600,
+      "name": "Kizuguchi to Houtai",
+      "russian": "Рана и бинт",
+      "image": {
+        "original": "/uploads/poster/animes/64600/main_alt-23963b0fabb7790142e57e814252acce.jpeg",
+        "preview": "/uploads/poster/animes/64600/preview_alt-0b27ee51e241fb4d53a420092051d841.jpeg",
+        "x96": "/uploads/poster/animes/64600/mini_alt_2x-4d2378d1dab21e0f936f71406059ac1c.jpeg",
+        "x48": "/uploads/poster/animes/64600/mini_alt-682ade21735fda349b21f20a09cdafb0.jpeg"
+      },
+      "url": "/animes/64600-kizuguchi-to-houtai",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-09",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-09T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 65025,
+      "name": "Neko to Ryuu 2nd Season",
+      "russian": "Кот и дракон 2",
+      "image": {
+        "original": "/uploads/poster/animes/65025/main_alt-12ef50166a4d1997ab8d98a7c00be127.jpeg",
+        "preview": "/uploads/poster/animes/65025/main_alt-12ef50166a4d1997ab8d98a7c00be127.jpeg",
+        "x96": "/uploads/poster/animes/65025/mini_alt_2x-d21bd433ffa42b01a5653636656af39c.jpeg",
+        "x48": "/uploads/poster/animes/65025/mini_alt-a7d0fa07b60fc6f11014e8a168299683.jpeg"
+      },
+      "url": "/animes/65025-neko-to-ryuu-2nd-season",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-09",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-09T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 65644,
+      "name": "Cardfight!! Vanguard: Veil Lift",
+      "russian": "Карточные бои Авангарда: Приподнимая завесу",
+      "image": {
+        "original": "/uploads/poster/animes/65644/main_alt-9fd9facd3acc50912b01dd75c9489885.jpeg",
+        "preview": "/uploads/poster/animes/65644/preview_alt-72bf564111b33875a94e7f1440fa22f8.jpeg",
+        "x96": "/uploads/poster/animes/65644/mini_alt_2x-c266536666c50f5a3265fee2dbd1b8cc.jpeg",
+        "x48": "/uploads/poster/animes/65644/mini_alt-22b8e6bf0ba07d05796830b30429e06b.jpeg"
+      },
+      "url": "/animes/65644-cardfight-vanguard-veil-lift",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-09",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-10T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 58934,
+      "name": "Mashle: Sanma Taisou Shinkakusha Saishuu Shiken-hen",
+      "russian": "Магия и мускулы: Турнир трёх магий — Финальный экзамен на звание Вестника Бога",
+      "image": {
+        "original": "/system/animes/original/58934.jpg?1716728145",
+        "preview": "/system/animes/preview/58934.jpg?1716728145",
+        "x96": "/system/animes/x96/58934.jpg?1716728145",
+        "x48": "/system/animes/x48/58934.jpg?1716728145"
+      },
+      "url": "/animes/58934-mashle-sanma-taisou-shinkakusha-saishuu-shiken-hen",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-10",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-10T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 60549,
+      "name": "Arcanadea",
+      "russian": "Арканадия",
+      "image": {
+        "original": "/uploads/poster/animes/60549/main_alt-a3617af0062113b5779b3b7b858e8746.jpeg",
+        "preview": "/uploads/poster/animes/60549/preview_alt-b488206467ed254e333b8bea6bd76fc3.jpeg",
+        "x96": "/uploads/poster/animes/60549/mini_alt_2x-124622d27aac6e552d2534852b4ea8bc.jpeg",
+        "x48": "/uploads/poster/animes/60549/mini_alt-33f77d03f0989ce46b74fe69725ece79.jpeg"
+      },
+      "url": "/animes/60549-arcanadea",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-10",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-10T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 60555,
+      "name": "Ramen Akaneko: Sono Ni",
+      "russian": "Рамэнная рыжего кота 2",
+      "image": {
+        "original": "/uploads/poster/animes/60555/main_alt-e5e183fb4d620bd976e628923d7a4eb4.jpeg",
+        "preview": "/uploads/poster/animes/60555/preview_alt-32749c89f8ce54eda99aa3343c5bdb4e.jpeg",
+        "x96": "/uploads/poster/animes/60555/mini_alt_2x-2f92b048f85cccd9766d213877a903b2.jpeg",
+        "x48": "/uploads/poster/animes/60555/mini_alt-00b0fc9658de85598381e9a4a3c1d02c.jpeg"
+      },
+      "url": "/animes/60555-ramen-akaneko-sono-ni",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-10",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-10T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 61338,
+      "name": "Shangri-La Frontier: Kusoge Hunter, Kamige ni Idoman to su 3rd Season",
+      "russian": "Рубеж Шангри-Ла: Любитель игрошлака бросает вызов топ-игре 3",
+      "image": {
+        "original": "/uploads/poster/animes/61338/main_alt-85eb0efcef6e8b076ea11c51c72b9593.jpeg",
+        "preview": "/uploads/poster/animes/61338/preview_alt-40a3174d33f02f3955c6ffa67033f18d.jpeg",
+        "x96": "/uploads/poster/animes/61338/mini_alt_2x-2d8ba693f39f7346a99a738fedaf0892.jpeg",
+        "x48": "/uploads/poster/animes/61338/mini_alt-76df1cda0f77d3f1176e19b57ccfe5d3.jpeg"
+      },
+      "url": "/animes/61338-shangri-la-frontier-kusoge-hunter-kamige-ni-idoman-to-su-3rd-season",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-10",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-10T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 62188,
+      "name": "Kaketa Tsuki no Mercedes",
+      "russian": "Мерседес пропавшей луны",
+      "image": {
+        "original": "/uploads/poster/animes/62188/main_alt-35d681a8ba00a1f90913507220985e13.jpeg",
+        "preview": "/uploads/poster/animes/62188/preview_alt-8af53061a24fb1d0f11182b7d8e0df26.jpeg",
+        "x96": "/uploads/poster/animes/62188/mini_alt_2x-8c2d15502ca39f2131624374d0ce09d0.jpeg",
+        "x48": "/uploads/poster/animes/62188/mini_alt-af1477361d3b3596928b8953bc609641.jpeg"
+      },
+      "url": "/animes/62188-kaketa-tsuki-no-mercedes",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-10",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-10T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 62483,
+      "name": "Kaze wo Tsugumono",
+      "russian": "Наследник ветра",
+      "image": {
+        "original": "/uploads/poster/animes/62483/main_alt-9f9bc66147a9faf7dee605fd29f2e862.jpeg",
+        "preview": "/uploads/poster/animes/62483/preview_alt-9b76198f178f64adcf5437d50621da54.jpeg",
+        "x96": "/uploads/poster/animes/62483/mini_alt_2x-ef9f7a4452e07a20b1a42ac9b18674bf.jpeg",
+        "x48": "/uploads/poster/animes/62483/mini_alt-b346c49998e05936f70f3e2c123dc578.jpeg"
+      },
+      "url": "/animes/62483-kaze-wo-tsugumono",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-10",
+      "released_on": null,
+      "episodes": 13,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-10T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 63706,
+      "name": "Game Sekai Tensei \"Dankatsu\": Gamer wa \"Dungeon Shuukatsu no Susume\" wo \"Hajime kara\" Play suru",
+      "russian": "Реинкарнация в игровом мире «Жизнь в подземелье»: Геймер проходит «Руководство по трудоустройству в подземельях» с самого начала",
+      "image": {
+        "original": "/uploads/poster/animes/63706/main_alt-29651b2aec295da25feb734f43928967.jpeg",
+        "preview": "/uploads/poster/animes/63706/preview_alt-2f7575fd04c0244dda9c11bafb969869.jpeg",
+        "x96": "/uploads/poster/animes/63706/mini_alt_2x-4c566b7abc278a966d538b1e7fe084cc.jpeg",
+        "x48": "/uploads/poster/animes/63706/mini_alt-e20dc2c992a8de90507f364f57f48a6b.jpeg"
+      },
+      "url": "/animes/63706-game-sekai-tensei-dankatsu-gamer-wa-dungeon-shuukatsu-no-susume-wo-hajime-kara-play-suru",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-10",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-10T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 63851,
+      "name": "Love Live! Hasunosora Jogakuin School Idol Club",
+      "russian": "Живая любовь! Клуб идолов старшей школы Хасуносора",
+      "image": {
+        "original": "/uploads/poster/animes/63851/main_alt-46918d1288625f9d5a2fe3eed0ce442f.jpeg",
+        "preview": "/uploads/poster/animes/63851/preview_alt-0ffdee515abb78a18d00257b0e0a5f3d.jpeg",
+        "x96": "/uploads/poster/animes/63851/mini_alt_2x-80b2b4c5d79b4e90d4909a9ab249e738.jpeg",
+        "x48": "/uploads/poster/animes/63851/mini_alt-49e679acbf0453eb827ea2e1224a7a93.jpeg"
+      },
+      "url": "/animes/63851-love-live-hasunosora-jogakuin-school-idol-club",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-10",
+      "released_on": null,
+      "episodes": 7,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-10T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 63885,
+      "name": "The Fable 2nd Season",
+      "russian": "Басня 2",
+      "image": {
+        "original": "/uploads/poster/animes/63885/main_alt-3ba98d3ab42d0b37cd0a513d3f91ecbf.jpeg",
+        "preview": "/uploads/poster/animes/63885/preview_alt-0c519e616cdaf97f5b9e51e3d9953d8c.jpeg",
+        "x96": "/uploads/poster/animes/63885/mini_alt_2x-ac7f40bbd05432c34b6db38a743b87dd.jpeg",
+        "x48": "/uploads/poster/animes/63885/mini_alt-a94cedf2bd39dd934b333561ae9d42e6.jpeg"
+      },
+      "url": "/animes/63885-the-fable-2nd-season",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-10",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-10T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 63970,
+      "name": "Pen to Wappa to Jijitsukon",
+      "russian": "Перо, наручники и гражданский брак",
+      "image": {
+        "original": "/uploads/poster/animes/63970/main_alt-88190d5e11d015a0d7ebb3b513c4330f.jpeg",
+        "preview": "/uploads/poster/animes/63970/preview_alt-4254ddbd753a72ea679765c3e8de70b7.jpeg",
+        "x96": "/uploads/poster/animes/63970/mini_alt_2x-d791ee9c704bddd11547757c46dc8dc6.jpeg",
+        "x48": "/uploads/poster/animes/63970/mini_alt-555dc0b28cdd975a642ef6f8fcd11786.jpeg"
+      },
+      "url": "/animes/63970-pen-to-wappa-to-jijitsukon",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-10",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-10T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 64665,
+      "name": "Shin no Seijo de Aru Watashi wa Tsuihou saremashita. Dakara Kono Kuni wa Mou Owari desu",
+      "russian": "Являясь истинной святой девой, я была изгнана, поэтому этой стране уже конец",
+      "image": {
+        "original": "/uploads/poster/animes/64665/main_alt-18836ad6206afeca82a35e8ff2907564.jpeg",
+        "preview": "/uploads/poster/animes/64665/preview_alt-92242d84e97bd4bd17360d109e3149d1.jpeg",
+        "x96": "/uploads/poster/animes/64665/mini_alt_2x-b57535f5ab193b7f5faf350a585bd898.jpeg",
+        "x48": "/uploads/poster/animes/64665/mini_alt-be5d98a7aeece2ed1267aff198cbc524.jpeg"
+      },
+      "url": "/animes/64665-shin-no-seijo-de-aru-watashi-wa-tsuihou-saremashita-dakara-kono-kuni-wa-mou-owari-desu",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-10",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-10T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 64744,
+      "name": "Josemaru",
+      "russian": "Дзёсэмару",
+      "image": {
+        "original": "/uploads/poster/animes/64744/main_alt-f2be19f5a42680a539ff15fa6d893e34.jpeg",
+        "preview": "/uploads/poster/animes/64744/preview_alt-e67a7e2028ba17fdab3833b48d97c7c9.jpeg",
+        "x96": "/uploads/poster/animes/64744/mini_alt_2x-f9268563e6e9f90fc8472f874e1527be.jpeg",
+        "x48": "/uploads/poster/animes/64744/mini_alt-bea2feef1811a23fb32a15d11e9ce2a7.jpeg"
+      },
+      "url": "/animes/64744-josemaru",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-10",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-10T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 64746,
+      "name": "Komadori Mofmof Parade",
+      "russian": "Кукольный парад пушистиков",
+      "image": {
+        "original": "/uploads/poster/animes/64746/main_alt-42e794f61494bb03d10715968955322f.jpeg",
+        "preview": "/uploads/poster/animes/64746/preview_alt-918758a0c27f56b605605060330595dd.jpeg",
+        "x96": "/uploads/poster/animes/64746/mini_alt_2x-1ac1ccdfd4a9d633175f3f2dd5b90299.jpeg",
+        "x48": "/uploads/poster/animes/64746/mini_alt-b7322f2adc66eee40f10181e1607b084.jpeg"
+      },
+      "url": "/animes/64746-komadori-mofmof-parade",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-10",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-10T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 65032,
+      "name": "Futsutsuka na Akujo dewa Gozaimasu ga: Suuguu Chouso Torikae Den Part 2",
+      "russian": "Хоть я и бездарная злодейка: Сказка о том, как бабочка и крыса поменялись местами в девичьем дворе. Часть 2",
+      "image": {
+        "original": "/uploads/poster/animes/65032/main_alt-197374d8a107b8ad1bd643316bca2dba.jpeg",
+        "preview": "/uploads/poster/animes/65032/preview_alt-0f9ce67c19910928f54a8d56c1f2e62b.jpeg",
+        "x96": "/uploads/poster/animes/65032/mini_alt_2x-f7e98c5e2ad835e7d7b0dbb2f695e6a5.jpeg",
+        "x48": "/uploads/poster/animes/65032/mini_alt-48e0ebf20d2eec2e53c17909eb4296b2.jpeg"
+      },
+      "url": "/animes/65032-futsutsuka-na-akujo-dewa-gozaimasu-ga-suuguu-chouso-torikae-den-part-2",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-10",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-10T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 65423,
+      "name": "Peropero★Sparkles",
+      "russian": "Перо-перо Спарклз",
+      "image": {
+        "original": "/uploads/poster/animes/65423/main_alt-e203a6e1dac1f71a4da929ab3784e15e.jpeg",
+        "preview": "/uploads/poster/animes/65423/preview_alt-1a49bf28c91209e19531ce09ee028d2f.jpeg",
+        "x96": "/uploads/poster/animes/65423/mini_alt_2x-b57c9ab88287b0a50c350f095a20966d.jpeg",
+        "x48": "/uploads/poster/animes/65423/mini_alt-643a132d398ceed290c01a5e11004ed6.jpeg"
+      },
+      "url": "/animes/65423-peropero-sparkles",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-10",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-11T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 64782,
+      "name": "Akazukin, Tabi no Tochuu de Shitai to Deau.",
+      "russian": "Красная Шапочка и дорожное убийство",
+      "image": {
+        "original": "/uploads/poster/animes/64782/main_alt-12988422e09c68f8fc0bf7fbff9258c0.jpeg",
+        "preview": "/uploads/poster/animes/64782/preview_alt-fb5692b95a3134386057adf81c6dd117.jpeg",
+        "x96": "/uploads/poster/animes/64782/mini_alt_2x-a8028e74767145f85dbcc655bf49bad5.jpeg",
+        "x48": "/uploads/poster/animes/64782/mini_alt-3bcf464ca4cd0962d1a4b27869c0d71f.jpeg"
+      },
+      "url": "/animes/64782-akazukin-tabi-no-tochuu-de-shitai-to-deau",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-11",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-11T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 65692,
+      "name": "Yami Shibai 18",
+      "russian": "Ями Шибаи: Японские рассказы о привидениях 18",
+      "image": {
+        "original": "/uploads/poster/animes/65692/main_alt-8aff277da06d76ecd69257cf12ce904b.jpeg",
+        "preview": "/uploads/poster/animes/65692/preview_alt-04a01a003def41cdc3b3180a7ec4bd02.jpeg",
+        "x96": "/uploads/poster/animes/65692/mini_alt_2x-eab8596b88a594b1ebd701d3355b3ea6.jpeg",
+        "x48": "/uploads/poster/animes/65692/mini_alt-0e7275eb05b65f311e30c6852c34c0da.jpeg"
+      },
+      "url": "/animes/65692-yami-shibai-18",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-11",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-12T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 61135,
+      "name": "Giant Ojousama",
+      "russian": "Гигантская леди",
+      "image": {
+        "original": "/uploads/poster/animes/61135/main_alt-4529695cd61708752b0a7205265960f0.jpeg",
+        "preview": "/uploads/poster/animes/61135/preview_alt-3b7169ba70e4d8112baead2aabedd447.jpeg",
+        "x96": "/uploads/poster/animes/61135/mini_alt_2x-2b71b8ae4ad2897415d764dd15594c56.jpeg",
+        "x48": "/uploads/poster/animes/61135/mini_alt-15c59a4079e0021f9bca550bd13b0406.jpeg"
+      },
+      "url": "/animes/61135-giant-ojousama",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-12",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-13T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 56732,
+      "name": "Sekai Saikou no Ansatsusha, Isekai Kizoku ni Tensei suru Season 2",
+      "russian": "Лучший в мире ассасин, переродившийся в другом мире как аристократ 2",
+      "image": {
+        "original": "/system/animes/original/56732.jpg?1711310573",
+        "preview": "/system/animes/preview/56732.jpg?1711310573",
+        "x96": "/system/animes/x96/56732.jpg?1711310573",
+        "x48": "/system/animes/x48/56732.jpg?1711310573"
+      },
+      "url": "/animes/56732-sekai-saikou-no-ansatsusha-isekai-kizoku-ni-tensei-suru-season-2",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-13",
+      "released_on": null,
+      "episodes": 12,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-13T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 63822,
+      "name": "Isekai de Cheat Skill wo Te ni Shita Ore wa, Genjitsu Sekai wo mo Musou Suru: Level Up wa Jinsei wo Kaeta 2nd Season",
+      "russian": "Я получил читерские способности в другом мире и стал экстраординарным в реальном мире: История о том, как повышение уровня изменило мою жизнь 2",
+      "image": {
+        "original": "/uploads/poster/animes/63822/main_alt-5c2287d74c5c272555b3e16f9457460d.jpeg",
+        "preview": "/uploads/poster/animes/63822/preview_alt-40079e4c3382ed686682355d38972832.jpeg",
+        "x96": "/uploads/poster/animes/63822/mini_alt_2x-f9dc12a6bc3f1323dc79d3a0e8ffb3bb.jpeg",
+        "x48": "/uploads/poster/animes/63822/mini_alt-266ea394ce13524c7a7cb8ecf62d8097.jpeg"
+      },
+      "url": "/animes/63822-isekai-de-cheat-skill-wo-te-ni-shita-ore-wa-genjitsu-sekai-wo-mo-musou-suru-level-up-wa-jinsei-wo-kaeta-2nd-season",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-13",
+      "released_on": null,
+      "episodes": 12,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-14T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 59928,
+      "name": "Ookami to Koushinryou: Merchant Meets the Wise Wolf 2nd Season",
+      "russian": "Волчица и пряности: Торговец встречает мудрую волчицу 2",
+      "image": {
+        "original": "/uploads/poster/animes/59928/main_alt-1498900416c90a6d943f8c5652c1d5ad.jpeg",
+        "preview": "/uploads/poster/animes/59928/preview_alt-aafa727343a7fd86a5b41f3f9d5bb7f5.jpeg",
+        "x96": "/uploads/poster/animes/59928/mini_alt_2x-84962a40639109a35ee219c1d7927341.jpeg",
+        "x48": "/uploads/poster/animes/59928/mini_alt-d9f9d14769d1735af4bc19ab26608ec3.jpeg"
+      },
+      "url": "/animes/59928-ookami-to-koushinryou-merchant-meets-the-wise-wolf-2nd-season",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-14",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-14T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 62949,
+      "name": "Liangyao",
+      "russian": "Хорошее лекарство",
+      "image": {
+        "original": "/uploads/poster/animes/62949/main_alt-4c4a307ab05797cced71b9d8f17b3834.jpeg",
+        "preview": "/uploads/poster/animes/62949/preview_alt-d0cc98ca34034b0b768ab44463076711.jpeg",
+        "x96": "/uploads/poster/animes/62949/mini_alt_2x-6318ba9116ec9787bb7a4ff653941ef6.jpeg",
+        "x48": "/uploads/poster/animes/62949/mini_alt-33fee7ee4b66243bb9d9fb8f9bef4aff.jpeg"
+      },
+      "url": "/animes/62949-liangyao",
+      "kind": "ona",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-14",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-14T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 63035,
+      "name": "Everyday Host Season 2",
+      "russian": "Повседневная жизнь хоста",
+      "image": {
+        "original": "/uploads/poster/animes/63035/main_alt-95539149398a64903091b90d8b04b9be.jpeg",
+        "preview": "/uploads/poster/animes/63035/preview_alt-1dd870134fe5681d3550af9e613bb7ea.jpeg",
+        "x96": "/uploads/poster/animes/63035/mini_alt_2x-57b47efac9333ce39f6c37171c1f007d.jpeg",
+        "x48": "/uploads/poster/animes/63035/mini_alt-fa50d35364a2a7605a1c93ab7cc26079.jpeg"
+      },
+      "url": "/animes/63035-everyday-host-season-2",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-14",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-18T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 65601,
+      "name": "Neko Neko Sangokushi",
+      "russian": "Кошачье Троецарствие",
+      "image": {
+        "original": "/uploads/poster/animes/65601/main_alt-d923cff54a08b4bdefe64759e9a5fd74.jpeg",
+        "preview": "/uploads/poster/animes/65601/main_alt-d923cff54a08b4bdefe64759e9a5fd74.jpeg",
+        "x96": "/uploads/poster/animes/65601/mini_alt_2x-c3c643f772a8ce232d2773d7f996a04b.jpeg",
+        "x48": "/uploads/poster/animes/65601/mini_alt-8ff2f5aacc484b5bffb6bba41e6c4cca.jpeg"
+      },
+      "url": "/animes/65601-neko-neko-sangokushi",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-18",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-01-19T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 63139,
+      "name": "Sakamoto Days 2nd Season",
+      "russian": "Дни Сакамото 2",
+      "image": {
+        "original": "/uploads/poster/animes/63139/main_alt-deff9e626f0ff9e820f73aa8d217719a.jpeg",
+        "preview": "/uploads/poster/animes/63139/preview_alt-cd58b68f356db6f754e5a261589f7966.jpeg",
+        "x96": "/uploads/poster/animes/63139/mini_alt_2x-3afd86e52423dce9887fcb9e023bcd40.jpeg",
+        "x48": "/uploads/poster/animes/63139/mini_alt-c87ff8c6d2a011db923d113ebe486704.jpeg"
+      },
+      "url": "/animes/63139-sakamoto-days-2nd-season",
+      "kind": "tv",
+      "score": "0",
+      "status": "anons",
+      "aired_on": "2027-01-19",
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  },
+  {
+    "next_episode": 1,
+    "next_episode_at": "2027-04-01T09:00:00.000+03:00",
+    "duration": null,
+    "anime": {
+      "id": 62951,
+      "name": "Shang Shan",
+      "russian": "Шань Шан",
+      "image": {
+        "original": "/uploads/poster/animes/62951/main_alt-87e6d0bb767dc109c9407def1d8ce4fe.jpeg",
+        "preview": "/uploads/poster/animes/62951/preview_alt-327d0c7c87fc35218e1ce564e209a41b.jpeg",
+        "x96": "/uploads/poster/animes/62951/mini_alt_2x-bf85e1d44b78b2535a70b7e7c7954eff.jpeg",
+        "x48": "/uploads/poster/animes/62951/mini_alt-48d6ea216fc2b70f3338c19214b6d8b8.jpeg"
+      },
+      "url": "/animes/62951-shang-shan",
+      "kind": "ona",
+      "score": "0",
+      "status": "anons",
+      "aired_on": null,
+      "released_on": null,
+      "episodes": 0,
+      "episodes_aired": 0
+    }
+  }
+]

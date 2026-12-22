@@ -1,0 +1,11 @@
+services:
+  worker-kodik:
+    environment:
+      ADDICTION_KODIK_TOKEN_FILE: /run/secrets/kodik
+    volumes:
+      - type: bind
+        source: ${ADDICTION_KODIK_FILE:?Set the absolute path to a Kodik token file}
+        target: /run/secrets/kodik
+        read_only: true
+        bind:
+          create_host_path: false

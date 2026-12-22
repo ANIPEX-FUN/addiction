@@ -1,0 +1,279 @@
+# Addiction v2 — совместимо с Docker Compose и Kiri Runtime.
+#   docker compose up -d --build
+#   docker compose --profile monitoring up -d --build
+#   kiri compose up -d --build
+
+name: addiction
+
+x-app-env: &app-env
+  ADDICTION_ENVIRONMENT: production
+  ADDICTION_KODIK_TOKEN: ""
+  ADDICTION_KODIK_TOKEN_FILE: ""
+  ADDICTION_SECRET_KEY: ""
+  ADDICTION_OTLP_ENDPOINT: "${ADDICTION_OTLP_ENDPOINT:-}"
+  ADDICTION_LOG_LEVEL: INFO
+  ADDICTION_DATABASE_URL: postgresql+asyncpg://addiction:addiction@postgres:5432/addiction
+  ADDICTION_REDIS_URL: redis://redis:6379/0
+  ADDICTION_REDIS_RATELIMIT_URL: redis://redis:6379/1
+  ADDICTION_DB_STATEMENT_TIMEOUT_MS: 500
+  ADDICTION_REDIS_SOCKET_TIMEOUT_MS: 100
+  ADDICTION_REDIS_CONNECT_TIMEOUT_MS: 100
+  ADDICTION_WORKER_METRICS_PORT: 9101
+
+# .env необязателен: без него используются значения по умолчанию из compose.
+x-env-file: &env-file
+  - path: .env
+    required: false
+
+x-worker: &worker-base
+  build: .
+  env_file: *env-file
+  environment:
+    <<: *app-env
+    ADDICTION_DB_STATEMENT_TIMEOUT_MS: 6000
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+    redis:
+      condition: service_healthy
+  networks:
+    - edge
+    - backend
+  restart: unless-stopped
+  stop_grace_period: 20s
+  healthcheck:
+    test: ["CMD", "curl", "-fsS", "http://localhost:9101/metrics"]
+    interval: 15s
+    timeout: 3s
+    retries: 5
+    start_period: 5s
+
+x-api: &api
+  env_file: *env-file
+  environment:
+    <<: *app-env
+    ADDICTION_LOG_LEVEL: "${ADDICTION_API_LOG_LEVEL:-WARNING}"
+  # API подключён только к internal-сети backend: у него нет выхода в интернет.
+  command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1", "--proxy-headers", "--forwarded-allow-ips", "*", "--no-access-log"]
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+  networks:
+    - backend
+  restart: unless-stopped
+  stop_grace_period: 20s
+  healthcheck:
+    test: ["CMD", "curl", "-fsS", "http://localhost:8000/healthz"]
+    interval: 10s
+    timeout: 3s
+    retries: 5
+    start_period: 5s
+
+services:
+  migrate:
+    build: .
+    env_file: *env-file
+    environment: *app-env
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - backend
+    restart: "no"
+
+  api:
+    <<: *api
+    image: addiction-api:local
+    build: .
+
+  api-b:
+    <<: *api
+    image: addiction-api:local
+    profiles: ["rollout", "monitoring"]
+
+  api-c:
+    <<: *api
+    image: addiction-api:local
+    profiles: ["rollout", "monitoring"]
+
+  api-d:
+    <<: *api
+    image: addiction-api:local
+    profiles: ["rollout", "monitoring"]
+
+  api-e:
+    <<: *api
+    image: addiction-api:local
+    profiles: ["rollout", "monitoring"]
+
+  canary:
+    <<: *api
+    profiles: ["rollout", "monitoring"]
+    image: ${ADDICTION_CANARY_IMAGE:-addiction-api:local}
+
+  gateway:
+    image: nginx:1.28-alpine
+    profiles: ["rollout"]
+    depends_on:
+      api: {condition: service_healthy}
+      api-b: {condition: service_healthy}
+      api-c: {condition: service_healthy}
+      api-d: {condition: service_healthy}
+      api-e: {condition: service_healthy}
+      canary: {condition: service_healthy}
+    networks: [backend, edge]
+    volumes:
+      - ./deploy/nginx:/etc/nginx/addiction:ro
+    command: ["nginx", "-c", "/etc/nginx/addiction/nginx.conf", "-g", "daemon off;"]
+    restart: unless-stopped
+
+  scheduler:
+    <<: *worker-base
+    # Scheduler не ходит во внешние источники — оставляем только internal-сеть.
+    networks:
+      - backend
+    command: ["python", "-m", "app.workers.scheduler"]
+
+  worker-aniliberty:
+    <<: *worker-base
+    command: ["python", "-m", "app.workers.main", "--source", "aniliberty"]
+
+  worker-shikimori:
+    <<: *worker-base
+    command: ["python", "-m", "app.workers.main", "--source", "shikimori"]
+
+  worker-animego:
+    <<: *worker-base
+    command: ["python", "-m", "app.workers.main", "--source", "animego"]
+
+  worker-kodik:
+    <<: *worker-base
+    environment:
+      <<: *app-env
+      ADDICTION_DB_STATEMENT_TIMEOUT_MS: 6000
+      ADDICTION_KODIK_TOKEN: "${ADDICTION_KODIK_TOKEN:-}"
+      ADDICTION_KODIK_TOKEN_FILE: "${ADDICTION_KODIK_TOKEN_FILE:-}"
+      ADDICTION_SECRET_KEY: "${ADDICTION_SECRET_KEY:-}"
+    command: ["python", "-m", "app.workers.main", "--source", "kodik"]
+
+  worker-links:
+    <<: *worker-base
+    command: ["python", "-m", "app.workers.main", "--source", "links"]
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: addiction
+      POSTGRES_PASSWORD: addiction
+      POSTGRES_DB: addiction
+    volumes:
+      - addiction-pgdata:/var/lib/postgresql/data
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U addiction -d addiction"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  backup:
+    profiles: ["ops"]
+    image: postgres:16-alpine
+    environment:
+      PGHOST: postgres
+      PGUSER: addiction
+      PGPASSWORD: addiction
+      PGDATABASE: addiction
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    networks: [backend]
+    volumes:
+      - ./deploy/backup.sh:/backup.sh:ro
+      - backups:/backups
+    command: ["sh", "/backup.sh", "loop"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "sh", "/backup.sh", "check"]
+      interval: 1m
+      start_period: 5m
+      retries: 3
+
+  redis:
+    image: redis:7-alpine
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --appendfsync
+      - everysec
+      - --maxmemory
+      - 512mb
+      - --maxmemory-policy
+      - volatile-lru
+    volumes:
+      - addiction-redis:/data
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  otel:
+    image: otel/opentelemetry-collector:0.113.0
+    profiles: ["tracing"]
+    command: ["--config=/etc/otel.yaml"]
+    volumes:
+      - ./deploy/otel.yml:/etc/otel.yaml:ro
+    networks: [backend]
+
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    profiles: ["monitoring"]
+    volumes:
+      - ./deploy/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - ./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - addiction-prometheus:/prometheus
+    networks:
+      - edge
+      - backend
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.1.0
+    profiles: ["monitoring"]
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./deploy/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - addiction-grafana:/var/lib/grafana
+    depends_on:
+      - prometheus
+    networks:
+      - edge
+    restart: unless-stopped
+
+networks:
+  edge:
+    driver: bridge
+  backend:
+    driver: bridge
+    internal: true
+
+volumes:
+  backups:
+  addiction-pgdata:
+  addiction-redis:
+  addiction-prometheus:
+  addiction-grafana:

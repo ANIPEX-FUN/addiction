@@ -1,0 +1,12 @@
+# Isolated capacity tests with a single load generator. Never use for normal service.
+x-load: &load
+  environment:
+    ADDICTION_RATE_LIMIT_RPS: "1500"
+    ADDICTION_RATE_LIMIT_BURST: "2000"
+services:
+  api: *load
+  api-b: *load
+  api-c: *load
+  api-d: *load
+  api-e: *load
+  canary: *load

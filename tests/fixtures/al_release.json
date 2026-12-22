@@ -1,0 +1,826 @@
+{
+  "id": 10329,
+  "type": {
+    "value": "TV",
+    "description": "ТВ"
+  },
+  "year": 2026,
+  "name": {
+    "main": "Некий ITEM тёмной стороны",
+    "english": "Toaru Anbu no Item",
+    "alternative": null
+  },
+  "alias": "toaru-anbu-no-item",
+  "season": {
+    "value": "autumn",
+    "description": "Осень"
+  },
+  "shikimori": {
+    "id": 61014,
+    "url": "https://shikimori.io/animes/61014",
+    "votes": 246,
+    "rating": 7.67
+  },
+  "mal": {
+    "id": 61014,
+    "url": "https://myanimelist.net/anime/61014",
+    "votes": 3817,
+    "rating": 7.36
+  },
+  "rating": {
+    "average": 8.83,
+    "votes": 65,
+    "distribution": {
+      "1": 1,
+      "2": 0,
+      "3": 1,
+      "4": 0,
+      "5": 0,
+      "6": 4,
+      "7": 4,
+      "8": 9,
+      "9": 14,
+      "10": 32
+    }
+  },
+  "poster": {
+    "src": "/storage/releases/posters/10329/HkOfY3XFdQytm3vAzpaQDoSX1vOQt1Hv.jpg",
+    "preview": "/storage/releases/posters/10329/HkOfY3XFdQytm3vAzpaQDoSX1vOQt1Hv.jpg",
+    "thumbnail": "/storage/releases/posters/10329/GG6ZlYsbbIZbMwl64lUpRSP2WfwsWRWI.jpg",
+    "optimized": {
+      "src": "/storage/releases/posters/10329/30MvQ6w8d7PgoxednzfGEZmZ2gjOMdPt.webp",
+      "preview": "/storage/releases/posters/10329/30MvQ6w8d7PgoxednzfGEZmZ2gjOMdPt.webp",
+      "thumbnail": "/storage/releases/posters/10329/Czs2Mtq0wMSVm2ibn9Wpb5ffIe3I03uA.webp"
+    }
+  },
+  "fresh_at": "2026-12-22T13:16:22+00:00",
+  "created_at": "2026-08-18T22:55:37+00:00",
+  "updated_at": "2026-12-22T11:15:05+00:00",
+  "is_ongoing": true,
+  "age_rating": {
+    "value": "R16_PLUS",
+    "label": "16+",
+    "is_adult": false,
+    "description": "Для людей, достигших возраста шестнадцати лет (16+)"
+  },
+  "publish_day": {
+    "value": 2,
+    "description": "Вторник"
+  },
+  "description": "История разворачивается в Академии-сити — городе, где сверхспособности признаны официальной наукой. Но за внешним спокойствием скрывается тёмная сторона, где выполняются секретные миссии, о которых никогда не узнает публика.\r\nВ этом подполье действует элитный отряд «ITEM». В него входят четыре девушки: Рико, которая может отслеживать сигналы способностей; Френда, специалистка по взрывчатке и ловушкам; Саяи, управляющая азотом и отвечающая за защиту; и лидер группы — Сизури, одна из семи сильнейших экстрасенсов города.\r\nДевушки живут во тьме Академии-сити и без лишних слов выполняют приказы. Их история — это встреча, дружба и тень надвигающейся трагедии, которая заставит поставить на кон всё.",
+  "notification": null,
+  "episodes_total": 11,
+  "external_player": null,
+  "is_in_production": true,
+  "is_blocked_by_geo": false,
+  "is_blocked_by_copyrights": false,
+  "is_comments_closed": false,
+  "comments_count": 14,
+  "added_in_users_favorites": 2956,
+  "average_duration_of_episode": 24,
+  "added_in_planned_collection": 322,
+  "added_in_watched_collection": 6,
+  "added_in_watching_collection": 281,
+  "added_in_postponed_collection": 22,
+  "added_in_abandoned_collection": 17,
+  "genres": [
+    {
+      "id": 22,
+      "name": "Фантастика",
+      "image": {
+        "preview": "/storage/anime/genres/images/22/a4DqRwvPzDrfgTsKTpFanDAuYGRjp0QL.jpg",
+        "thumbnail": "/storage/anime/genres/images/22/rZ6nmcNBekrw4LXslvo2eK1RYe9X4ELu.jpg",
+        "optimized": {
+          "preview": "/storage/anime/genres/images/22/J35jVQt6eBDGlrFteQinIkL715GdN1xp.webp",
+          "thumbnail": "/storage/anime/genres/images/22/JxeysBziy3sjSqOtkf9ZCW2gssPV9DRA.webp"
+        }
+      },
+      "total_releases": 274
+    },
+    {
+      "id": 14,
+      "name": "Экшен",
+      "image": {
+        "preview": "/storage/anime/genres/images/14/J9ou9G24zn52rBT56xS97d6edBtCKuhk.jpg",
+        "thumbnail": "/storage/anime/genres/images/14/CTkgLBcRUdQpGmpWo83NzYDCNt2icSg7.jpg",
+        "optimized": {
+          "preview": "/storage/anime/genres/images/14/Go3wt8lgNzQ3kYpqqsvnUgEGdsPtg1aa.webp",
+          "thumbnail": "/storage/anime/genres/images/14/e4z8TrllSofFxu7urymxIJjgX4e5xP6D.webp"
+        }
+      },
+      "total_releases": 720
+    }
+  ],
+  "background_covers": [
+    {
+      "preview": "/storage/releases/background-covers/10329/iHJ6utlBJwg1eYaSDQ1nZNg5L19bfIZb.jpg",
+      "thumbnail": "/storage/releases/background-covers/10329/K22FtUtcoDc9bgt9Lyj1enYvlzbBHN0j.jpg"
+    },
+    {
+      "preview": "/storage/releases/background-covers/10329/KiRUE1Oir4teMosX2866Gzor7ACMSi2x.jpg",
+      "thumbnail": "/storage/releases/background-covers/10329/ojlTZIUVGrglw1GNdV03ViJSG45suDDY.jpg"
+    }
+  ],
+  "members": [
+    {
+      "id": "a2f90679-5678-4d45-a496-04769ffbad39",
+      "role": {
+        "value": "decorating",
+        "description": "Оформление"
+      },
+      "nickname": "Noktum",
+      "user": {
+        "id": 95081,
+        "avatar": {
+          "preview": "/storage/users/avatars/950/95081/1RCRbev2bFYHRJpLapMWHCstbwGCIpQB.jpg",
+          "thumbnail": "/storage/users/avatars/950/95081/hBhgIspAi08DWknnVhAd6XWsHu1hkwfk.jpg",
+          "optimized": {
+            "preview": "/storage/users/avatars/950/95081/JwRxGF2SquuiASufn6Yb3EZuGwzUYxki.webp",
+            "thumbnail": "/storage/users/avatars/950/95081/OyceYYhVqH9U1GqZNI1EEHBxNc5IAJmQ.webp"
+          }
+        }
+      }
+    },
+    {
+      "id": "a2f9069a-c4a4-4317-93a3-1d283544a72b",
+      "role": {
+        "value": "timing",
+        "description": "Работа со звуком"
+      },
+      "nickname": "Shelt",
+      "user": {
+        "id": 690458,
+        "avatar": {
+          "preview": "/storage/users/avatars/6904/690458/VA757GqKONuZU1xOrHM2MwYERR4MVjGs.jpg",
+          "thumbnail": "/storage/users/avatars/6904/690458/CoOCNBW5LhQlNI6Ga3cSjOLmOlmQULcF.jpg",
+          "optimized": {
+            "preview": "/storage/users/avatars/6904/690458/wEZyEhfjpBNrN8BKZuveOOASVEfxEFSt.webp",
+            "thumbnail": "/storage/users/avatars/6904/690458/UxWHpUfe5vQrjip7xz93fsEoKFGBXDLB.webp"
+          }
+        }
+      }
+    },
+    {
+      "id": "a2f906bc-53d3-4c44-8e56-b6974cdbfd63",
+      "role": {
+        "value": "voicing",
+        "description": "Озвучка"
+      },
+      "nickname": "MyAska",
+      "user": null
+    },
+    {
+      "id": "a2f906cb-fa28-4548-a3fd-82e1c14bff53",
+      "role": {
+        "value": "voicing",
+        "description": "Озвучка"
+      },
+      "nickname": "HectoR",
+      "user": null
+    },
+    {
+      "id": "a2f906dc-220b-437e-aa0d-8214a81e3bf7",
+      "role": {
+        "value": "voicing",
+        "description": "Озвучка"
+      },
+      "nickname": "Abe",
+      "user": null
+    },
+    {
+      "id": "a2f90708-2058-4d20-9baf-3a14d319e06e",
+      "role": {
+        "value": "voicing",
+        "description": "Озвучка"
+      },
+      "nickname": "Gomer",
+      "user": null
+    },
+    {
+      "id": "a2f9072e-c6ed-4e0b-9d92-a605b075ae37",
+      "role": {
+        "value": "voicing",
+        "description": "Озвучка"
+      },
+      "nickname": "SlivciS",
+      "user": null
+    },
+    {
+      "id": "a2f908f5-f606-4611-8292-a320f5b8dfaa",
+      "role": {
+        "value": "translating",
+        "description": "Перевод и адаптация"
+      },
+      "nickname": "TErrrrm |It",
+      "user": null
+    },
+    {
+      "id": "a2f90976-4d46-450b-89a1-18bb99a715ba",
+      "role": {
+        "value": "hevc",
+        "description": "Кодирование HEVC"
+      },
+      "nickname": "XaviER",
+      "user": {
+        "id": 336350,
+        "avatar": {
+          "preview": "/storage/users/avatars/3363/336350/Dn5hWa3YslhJ0745Nw7mgrVcY8KVDVei.jpg",
+          "thumbnail": "/storage/users/avatars/3363/336350/A1Ww6qs5M9GZZ1SKqfmCoi20Ep5xAgGR.jpg",
+          "optimized": {
+            "preview": "/storage/users/avatars/3363/336350/i3mhbWIPwQ7m8nOyds8PLc8XhFvh1MDK.webp",
+            "thumbnail": "/storage/users/avatars/3363/336350/RcVpOTJk1r3zZ3fm4lOLp7ufWZpewGZj.webp"
+          }
+        }
+      }
+    }
+  ],
+  "sponsors": [],
+  "episodes": [
+    {
+      "id": "a2f90072-763b-4e24-8e6a-f5074c420e80",
+      "name": "ITEM",
+      "ordinal": 1,
+      "opening": {
+        "stop": null,
+        "start": null
+      },
+      "ending": {
+        "stop": 1413,
+        "start": 1387
+      },
+      "preview": {
+        "src": "/storage/releases/episodes/previews/10329/1/RIQK3Bsx8vGYNzNr.jpg",
+        "preview": "/storage/releases/episodes/previews/10329/1/RIQK3Bsx8vGYNzNr.jpg",
+        "thumbnail": "/storage/releases/episodes/previews/10329/1/RIQK3Bsx8vGYNzNr__f822f15499c03f6d6a4d3d9f6c4520f7.jpg",
+        "optimized": {
+          "src": "/storage/releases/episodes/previews/10329/1/RIQK3Bsx8vGYNzNr__cadea5b4c5f080460280d4fb5adc196b.webp",
+          "preview": "/storage/releases/episodes/previews/10329/1/RIQK3Bsx8vGYNzNr__cadea5b4c5f080460280d4fb5adc196b.webp",
+          "thumbnail": "/storage/releases/episodes/previews/10329/1/RIQK3Bsx8vGYNzNr__d08a5a11f63c888606e496a56511ceb7.webp"
+        }
+      },
+      "hls_480": null,
+      "hls_720": null,
+      "hls_1080": null,
+      "duration": 1422,
+      "rutube_id": null,
+      "youtube_id": null,
+      "updated_at": "2026-10-13T15:13:25+00:00",
+      "published_at": "2026-10-13T14:56:20+00:00",
+      "sort_order": 1,
+      "release_id": 10329,
+      "name_english": null
+    },
+    {
+      "id": "a3071459-0044-4841-86e5-9214014ff6b4",
+      "name": "Новичок Саяи Кинухата",
+      "ordinal": 2,
+      "opening": {
+        "stop": 157,
+        "start": 74
+      },
+      "ending": {
+        "stop": 1395,
+        "start": 1306
+      },
+      "preview": {
+        "src": "/storage/releases/episodes/previews/10329/2/my36ESW0a8dPE6S5.jpg",
+        "preview": "/storage/releases/episodes/previews/10329/2/my36ESW0a8dPE6S5.jpg",
+        "thumbnail": "/storage/releases/episodes/previews/10329/2/my36ESW0a8dPE6S5__1dc0f496124aafe3ac7387593edaa12e.jpg",
+        "optimized": {
+          "src": "/storage/releases/episodes/previews/10329/2/my36ESW0a8dPE6S5__5055f2ddca83b41d849e8c3f5ef28091.webp",
+          "preview": "/storage/releases/episodes/previews/10329/2/my36ESW0a8dPE6S5__5055f2ddca83b41d849e8c3f5ef28091.webp",
+          "thumbnail": "/storage/releases/episodes/previews/10329/2/my36ESW0a8dPE6S5__b02bfda3071c994abc802bff99f5ef04.webp"
+        }
+      },
+      "hls_480": null,
+      "hls_720": null,
+      "hls_1080": null,
+      "duration": 1421,
+      "rutube_id": null,
+      "youtube_id": null,
+      "updated_at": "2026-10-20T15:21:39+00:00",
+      "published_at": "2026-10-20T14:53:34+00:00",
+      "sort_order": 2,
+      "release_id": 10329,
+      "name_english": null
+    },
+    {
+      "id": "a3152c11-40c2-4a1f-a5de-31086a191fdf",
+      "name": "Чоби Ханано — пятая",
+      "ordinal": 3,
+      "opening": {
+        "stop": 196,
+        "start": 107
+      },
+      "ending": {
+        "stop": 1413,
+        "start": 1324
+      },
+      "preview": {
+        "src": "/storage/releases/episodes/previews/10329/3/TTrD23bxwKBvg8Gq.jpg",
+        "preview": "/storage/releases/episodes/previews/10329/3/TTrD23bxwKBvg8Gq.jpg",
+        "thumbnail": "/storage/releases/episodes/previews/10329/3/TTrD23bxwKBvg8Gq__23fbaebba83d6527b7b5ebb3f046c195.jpg",
+        "optimized": {
+          "src": "/storage/releases/episodes/previews/10329/3/TTrD23bxwKBvg8Gq__42a0586c81b40a37cc78400181da6de9.webp",
+          "preview": "/storage/releases/episodes/previews/10329/3/TTrD23bxwKBvg8Gq__42a0586c81b40a37cc78400181da6de9.webp",
+          "thumbnail": "/storage/releases/episodes/previews/10329/3/TTrD23bxwKBvg8Gq__5bd58001e76a27686fb86e3af7d87809.webp"
+        }
+      },
+      "hls_480": null,
+      "hls_720": null,
+      "hls_1080": null,
+      "duration": 1424,
+      "rutube_id": null,
+      "youtube_id": null,
+      "updated_at": "2026-11-11T16:47:40+00:00",
+      "published_at": "2026-10-27T15:01:29+00:00",
+      "sort_order": 3,
+      "release_id": 10329,
+      "name_english": null
+    },
+    {
+      "id": "a3233d6f-6db1-463c-bbbb-39faea04c20a",
+      "name": "Митори Коудзаку — жидкая тень",
+      "ordinal": 4,
+      "opening": {
+        "stop": 119,
+        "start": 31
+      },
+      "ending": {
+        "stop": 1413,
+        "start": 1324
+      },
+      "preview": {
+        "src": "/storage/releases/episodes/previews/10329/4/OBhq7G86M3UGmd8C.jpg",
+        "preview": "/storage/releases/episodes/previews/10329/4/OBhq7G86M3UGmd8C.jpg",
+        "thumbnail": "/storage/releases/episodes/previews/10329/4/OBhq7G86M3UGmd8C__b5457bb6f430f432e6bac0ebfb39f177.jpg",
+        "optimized": {
+          "src": "/storage/releases/episodes/previews/10329/4/OBhq7G86M3UGmd8C__ddb2f44d8dfb438cdc3f4827630a1eab.webp",
+          "preview": "/storage/releases/episodes/previews/10329/4/OBhq7G86M3UGmd8C__ddb2f44d8dfb438cdc3f4827630a1eab.webp",
+          "thumbnail": "/storage/releases/episodes/previews/10329/4/OBhq7G86M3UGmd8C__29fbda29a9ad13152f559ccba74dc602.webp"
+        }
+      },
+      "hls_480": null,
+      "hls_720": null,
+      "hls_1080": null,
+      "duration": 1421,
+      "rutube_id": null,
+      "youtube_id": null,
+      "updated_at": "2026-11-11T19:29:32+00:00",
+      "published_at": "2026-11-03T14:51:38+00:00",
+      "sort_order": 4,
+      "release_id": 10329,
+      "name_english": null
+    },
+    {
+      "id": "a3316ccd-11e3-4354-be33-edbe377d9871",
+      "name": "Внедрение",
+      "ordinal": 5,
+      "opening": {
+        "stop": 218,
+        "start": 129
+      },
+      "ending": {
+        "stop": 1413,
+        "start": 1336
+      },
+      "preview": {
+        "src": "/storage/releases/episodes/previews/10329/5/jsSTinO0qc0EbP0f.jpg",
+        "preview": "/storage/releases/episodes/previews/10329/5/jsSTinO0qc0EbP0f.jpg",
+        "thumbnail": "/storage/releases/episodes/previews/10329/5/jsSTinO0qc0EbP0f__8f96aa56f312a92f4a2668a466e75cea.jpg",
+        "optimized": {
+          "src": "/storage/releases/episodes/previews/10329/5/jsSTinO0qc0EbP0f__550873110ffc8cbb012cb4ad8225067c.webp",
+          "preview": "/storage/releases/episodes/previews/10329/5/jsSTinO0qc0EbP0f__550873110ffc8cbb012cb4ad8225067c.webp",
+          "thumbnail": "/storage/releases/episodes/previews/10329/5/jsSTinO0qc0EbP0f__80dc6388052b2724097b55122babd131.webp"
+        }
+      },
+      "hls_480": null,
+      "hls_720": null,
+      "hls_1080": null,
+      "duration": 1421,
+      "rutube_id": null,
+      "youtube_id": null,
+      "updated_at": "2026-11-10T16:35:21+00:00",
+      "published_at": "2026-11-10T16:05:41+00:00",
+      "sort_order": 5,
+      "release_id": 10329,
+      "name_english": null
+    },
+    {
+      "id": "a33f5664-1689-482c-801e-601eb70ea141",
+      "name": "Колизей",
+      "ordinal": 6,
+      "opening": {
+        "stop": 166,
+        "start": 77
+      },
+      "ending": {
+        "stop": 1413,
+        "start": 1324
+      },
+      "preview": {
+        "src": "/storage/releases/episodes/previews/10329/6/1Xh9oSTZd8IHbFNy.jpg",
+        "preview": "/storage/releases/episodes/previews/10329/6/1Xh9oSTZd8IHbFNy.jpg",
+        "thumbnail": "/storage/releases/episodes/previews/10329/6/1Xh9oSTZd8IHbFNy__61f90d5795b431fb0dc7575c04ab0c1e.jpg",
+        "optimized": {
+          "src": "/storage/releases/episodes/previews/10329/6/1Xh9oSTZd8IHbFNy__493757e3cdf03afead999bdfd29e2c0e.webp",
+          "preview": "/storage/releases/episodes/previews/10329/6/1Xh9oSTZd8IHbFNy__493757e3cdf03afead999bdfd29e2c0e.webp",
+          "thumbnail": "/storage/releases/episodes/previews/10329/6/1Xh9oSTZd8IHbFNy__40383c885e097bfed6450c37def06b70.webp"
+        }
+      },
+      "hls_480": null,
+      "hls_720": null,
+      "hls_1080": null,
+      "duration": 1424,
+      "rutube_id": null,
+      "youtube_id": null,
+      "updated_at": "2026-11-17T14:34:39+00:00",
+      "published_at": "2026-11-17T14:04:36+00:00",
+      "sort_order": 6,
+      "release_id": 10329,
+      "name_english": null
+    },
+    {
+      "id": "a34d6f81-fba9-4f32-bc53-79f9655f0101",
+      "name": "ITEM против ITEM",
+      "ordinal": 7,
+      "opening": {
+        "stop": 128,
+        "start": 39
+      },
+      "ending": {
+        "stop": 1414,
+        "start": 1324
+      },
+      "preview": {
+        "src": "/storage/releases/episodes/previews/10329/7/t2BlyXy7QOoskttj.jpg",
+        "preview": "/storage/releases/episodes/previews/10329/7/t2BlyXy7QOoskttj.jpg",
+        "thumbnail": "/storage/releases/episodes/previews/10329/7/t2BlyXy7QOoskttj__f286e92e86b35e0e37e30478abdc73aa.jpg",
+        "optimized": {
+          "src": "/storage/releases/episodes/previews/10329/7/t2BlyXy7QOoskttj__387918624ffddcf24b70de97c2698ab9.webp",
+          "preview": "/storage/releases/episodes/previews/10329/7/t2BlyXy7QOoskttj__387918624ffddcf24b70de97c2698ab9.webp",
+          "thumbnail": "/storage/releases/episodes/previews/10329/7/t2BlyXy7QOoskttj__5a8f38d730a63926bdcba7b194ff4602.webp"
+        }
+      },
+      "hls_480": null,
+      "hls_720": null,
+      "hls_1080": null,
+      "duration": 1421,
+      "rutube_id": null,
+      "youtube_id": null,
+      "updated_at": "2026-11-24T14:51:04+00:00",
+      "published_at": "2026-11-24T14:16:25+00:00",
+      "sort_order": 7,
+      "release_id": 10329,
+      "name_english": null
+    },
+    {
+      "id": "a35b909f-2aac-467a-9fc9-28c897eac4ad",
+      "name": "План",
+      "ordinal": 8,
+      "opening": {
+        "stop": 102,
+        "start": 14
+      },
+      "ending": {
+        "stop": 1414,
+        "start": 1324
+      },
+      "preview": {
+        "src": "/storage/releases/episodes/previews/10329/8/NBezvE9gdQjjugsO.jpg",
+        "preview": "/storage/releases/episodes/previews/10329/8/NBezvE9gdQjjugsO.jpg",
+        "thumbnail": "/storage/releases/episodes/previews/10329/8/NBezvE9gdQjjugsO__12e15f4d98e7336f710b3518e3e1c39a.jpg",
+        "optimized": {
+          "src": "/storage/releases/episodes/previews/10329/8/NBezvE9gdQjjugsO__026f217ebf3f2278ebdce0790ece3a6f.webp",
+          "preview": "/storage/releases/episodes/previews/10329/8/NBezvE9gdQjjugsO__026f217ebf3f2278ebdce0790ece3a6f.webp",
+          "thumbnail": "/storage/releases/episodes/previews/10329/8/NBezvE9gdQjjugsO__44e26722acc45443583d70a949fafc92.webp"
+        }
+      },
+      "hls_480": null,
+      "hls_720": null,
+      "hls_1080": null,
+      "duration": 1421,
+      "rutube_id": null,
+      "youtube_id": null,
+      "updated_at": "2026-12-01T15:14:57+00:00",
+      "published_at": "2026-12-01T15:06:51+00:00",
+      "sort_order": 8,
+      "release_id": 10329,
+      "name_english": null
+    },
+    {
+      "id": "a3697486-10c3-4d2f-bbd9-8debf9aa7f49",
+      "name": "Спасение",
+      "ordinal": 9,
+      "opening": {
+        "stop": 246,
+        "start": 158
+      },
+      "ending": {
+        "stop": 1415,
+        "start": 1326
+      },
+      "preview": {
+        "src": "/storage/releases/episodes/previews/10329/9/wU5D31rnZNA3jRo1.jpg",
+        "preview": "/storage/releases/episodes/previews/10329/9/wU5D31rnZNA3jRo1.jpg",
+        "thumbnail": "/storage/releases/episodes/previews/10329/9/wU5D31rnZNA3jRo1__f576a83abedb0f0f8b1156f324b0796e.jpg",
+        "optimized": {
+          "src": "/storage/releases/episodes/previews/10329/9/wU5D31rnZNA3jRo1__489e5f72d192976543c241dbd17d79f1.webp",
+          "preview": "/storage/releases/episodes/previews/10329/9/wU5D31rnZNA3jRo1__489e5f72d192976543c241dbd17d79f1.webp",
+          "thumbnail": "/storage/releases/episodes/previews/10329/9/wU5D31rnZNA3jRo1__7dca61b2e96c5516c49f8969ebabb93c.webp"
+        }
+      },
+      "hls_480": null,
+      "hls_720": null,
+      "hls_1080": null,
+      "duration": 1421,
+      "rutube_id": null,
+      "youtube_id": null,
+      "updated_at": "2026-12-08T13:09:03+00:00",
+      "published_at": "2026-12-08T13:02:36+00:00",
+      "sort_order": 9,
+      "release_id": 10329,
+      "name_english": null
+    },
+    {
+      "id": "a3857806-4f4f-49da-9320-78bdf505b2e5",
+      "name": "Каэдэ Иботанакикодзи",
+      "ordinal": 10,
+      "opening": {
+        "stop": 188,
+        "start": 99
+      },
+      "ending": {
+        "stop": 1415,
+        "start": 1325
+      },
+      "preview": {
+        "src": "/storage/releases/episodes/previews/10329/10/V1CUAnVsFXwIX0jy.jpg",
+        "preview": "/storage/releases/episodes/previews/10329/10/V1CUAnVsFXwIX0jy.jpg",
+        "thumbnail": "/storage/releases/episodes/previews/10329/10/V1CUAnVsFXwIX0jy__6f64f076ea6bb89e47bb2267024b6dde.jpg",
+        "optimized": {
+          "src": "/storage/releases/episodes/previews/10329/10/V1CUAnVsFXwIX0jy__d0738dbd7d4d75991c163b85c05137c5.webp",
+          "preview": "/storage/releases/episodes/previews/10329/10/V1CUAnVsFXwIX0jy__d0738dbd7d4d75991c163b85c05137c5.webp",
+          "thumbnail": "/storage/releases/episodes/previews/10329/10/V1CUAnVsFXwIX0jy__53884ccb564f5af9c48e962210772a87.webp"
+        }
+      },
+      "hls_480": null,
+      "hls_720": null,
+      "hls_1080": null,
+      "duration": 1421,
+      "rutube_id": null,
+      "youtube_id": null,
+      "updated_at": "2026-12-22T11:09:42+00:00",
+      "published_at": "2026-12-22T10:54:15+00:00",
+      "sort_order": 10,
+      "release_id": 10329,
+      "name_english": null
+    }
+  ],
+  "torrents": [
+    {
+      "id": 41093,
+      "hash": "7abee5d84b71d09cfaf95e337d2754046ce3d4f3",
+      "size": 1968255872,
+      "type": {
+        "value": "WEB-DL",
+        "description": "WEB-DL"
+      },
+      "label": "Toaru Anbu no Item - AniLiberty.TOP [WEB-DL 1080p][HEVC][1-9]",
+      "codec": {
+        "value": "x265/HEVC",
+        "label": "HEVC",
+        "description": "x265/HEVC",
+        "label_color": "#FFEB3B",
+        "label_is_visible": true
+      },
+      "color": {
+        "value": "10Bit",
+        "description": "10-bit"
+      },
+      "magnet": "magnet:?xt=urn:btih:7abee5d84b71d09cfaf95e337d2754046ce3d4f3&dn=Toaru+Anbu+no+Item+-+AniLiberty.TOP+%5BWEB-DL+1080p%5D%5BHEVC%5D%5B1-9%5D&xl=1968255872&tr=http://tr.libria.fun:2710/announce&tr=http://retracker.local/announce",
+      "seeders": 37,
+      "quality": {
+        "value": "1080p",
+        "description": "1080p"
+      },
+      "bitrate": null,
+      "filename": "Toaru Anbu no Item - AniLiberty.TOP [WEB-DL 1080p][HEVC][1-9].torrent",
+      "leechers": 4,
+      "sort_order": 0,
+      "created_at": "2026-10-13T16:02:37+00:00",
+      "updated_at": "2026-12-08T14:16:11+00:00",
+      "is_hardsub": true,
+      "description": "1-9",
+      "completed_times": 1614,
+      "release": {
+        "id": 10329,
+        "type": {
+          "value": "TV",
+          "description": "ТВ"
+        },
+        "year": 2026,
+        "name": {
+          "main": "Некий ITEM тёмной стороны",
+          "english": "Toaru Anbu no Item",
+          "alternative": null
+        },
+        "alias": "toaru-anbu-no-item",
+        "season": {
+          "value": "autumn",
+          "description": "Осень"
+        },
+        "shikimori": {
+          "id": 61014,
+          "url": "https://shikimori.io/animes/61014",
+          "votes": 246,
+          "rating": 7.67
+        },
+        "mal": {
+          "id": 61014,
+          "url": "https://myanimelist.net/anime/61014",
+          "votes": 3817,
+          "rating": 7.36
+        },
+        "rating": {
+          "average": 8.83,
+          "votes": 65,
+          "distribution": {
+            "1": 1,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 4,
+            "7": 4,
+            "8": 9,
+            "9": 14,
+            "10": 32
+          }
+        },
+        "poster": {
+          "src": "/storage/releases/posters/10329/HkOfY3XFdQytm3vAzpaQDoSX1vOQt1Hv.jpg",
+          "preview": "/storage/releases/posters/10329/HkOfY3XFdQytm3vAzpaQDoSX1vOQt1Hv.jpg",
+          "thumbnail": "/storage/releases/posters/10329/GG6ZlYsbbIZbMwl64lUpRSP2WfwsWRWI.jpg",
+          "optimized": {
+            "src": "/storage/releases/posters/10329/30MvQ6w8d7PgoxednzfGEZmZ2gjOMdPt.webp",
+            "preview": "/storage/releases/posters/10329/30MvQ6w8d7PgoxednzfGEZmZ2gjOMdPt.webp",
+            "thumbnail": "/storage/releases/posters/10329/Czs2Mtq0wMSVm2ibn9Wpb5ffIe3I03uA.webp"
+          }
+        },
+        "fresh_at": "2026-12-22T13:16:22+00:00",
+        "created_at": "2026-08-18T22:55:37+00:00",
+        "updated_at": "2026-12-22T11:15:05+00:00",
+        "is_ongoing": true,
+        "age_rating": {
+          "value": "R16_PLUS",
+          "label": "16+",
+          "is_adult": false,
+          "description": "Для людей, достигших возраста шестнадцати лет (16+)"
+        },
+        "publish_day": {
+          "value": 2,
+          "description": "Вторник"
+        },
+        "description": "История разворачивается в Академии-сити — городе, где сверхспособности признаны официальной наукой. Но за внешним спокойствием скрывается тёмная сторона, где выполняются секретные миссии, о которых никогда не узнает публика.\r\nВ этом подполье действует элитный отряд «ITEM». В него входят четыре девушки: Рико, которая может отслеживать сигналы способностей; Френда, специалистка по взрывчатке и ловушкам; Саяи, управляющая азотом и отвечающая за защиту; и лидер группы — Сизури, одна из семи сильнейших экстрасенсов города.\r\nДевушки живут во тьме Академии-сити и без лишних слов выполняют приказы. Их история — это встреча, дружба и тень надвигающейся трагедии, которая заставит поставить на кон всё.",
+        "notification": null,
+        "episodes_total": 11,
+        "external_player": null,
+        "is_in_production": true,
+        "is_blocked_by_geo": false,
+        "is_blocked_by_copyrights": false,
+        "is_comments_closed": false,
+        "comments_count": 14,
+        "added_in_users_favorites": 2956,
+        "average_duration_of_episode": 24,
+        "added_in_planned_collection": 322,
+        "added_in_watched_collection": 6,
+        "added_in_watching_collection": 281,
+        "added_in_postponed_collection": 22,
+        "added_in_abandoned_collection": 17
+      }
+    },
+    {
+      "id": 41254,
+      "hash": "d842afd0aecc2c6bb8a4e7ebfca1e7c482e11338",
+      "size": 14802271241,
+      "type": {
+        "value": "WEB-DL",
+        "description": "WEB-DL"
+      },
+      "label": "Toaru Anbu no Item - AniLiberty.TOP [WEB-DL 1080p][AVC][1-10]",
+      "codec": {
+        "value": "x264/AVC",
+        "label": "AVC",
+        "description": "x264/AVC",
+        "label_color": null,
+        "label_is_visible": false
+      },
+      "color": {
+        "value": "8bit",
+        "description": "8-bit"
+      },
+      "magnet": "magnet:?xt=urn:btih:d842afd0aecc2c6bb8a4e7ebfca1e7c482e11338&dn=Toaru+Anbu+no+Item+-+AniLiberty.TOP+%5BWEB-DL+1080p%5D%5BAVC%5D%5B1-10%5D&xl=14802271241&tr=http://tr.libria.fun:2710/announce&tr=http://retracker.local/announce",
+      "seeders": 19,
+      "quality": {
+        "value": "1080p",
+        "description": "1080p"
+      },
+      "bitrate": null,
+      "filename": "Toaru Anbu no Item - AniLiberty.TOP [WEB-DL 1080p][AVC][1-10].torrent",
+      "leechers": 11,
+      "sort_order": 0,
+      "created_at": "2026-10-13T15:12:01+00:00",
+      "updated_at": "2026-12-22T11:15:05+00:00",
+      "is_hardsub": true,
+      "description": "1-10",
+      "completed_times": 897,
+      "release": {
+        "id": 10329,
+        "type": {
+          "value": "TV",
+          "description": "ТВ"
+        },
+        "year": 2026,
+        "name": {
+          "main": "Некий ITEM тёмной стороны",
+          "english": "Toaru Anbu no Item",
+          "alternative": null
+        },
+        "alias": "toaru-anbu-no-item",
+        "season": {
+          "value": "autumn",
+          "description": "Осень"
+        },
+        "shikimori": {
+          "id": 61014,
+          "url": "https://shikimori.io/animes/61014",
+          "votes": 246,
+          "rating": 7.67
+        },
+        "mal": {
+          "id": 61014,
+          "url": "https://myanimelist.net/anime/61014",
+          "votes": 3817,
+          "rating": 7.36
+        },
+        "rating": {
+          "average": 8.83,
+          "votes": 65,
+          "distribution": {
+            "1": 1,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 4,
+            "7": 4,
+            "8": 9,
+            "9": 14,
+            "10": 32
+          }
+        },
+        "poster": {
+          "src": "/storage/releases/posters/10329/HkOfY3XFdQytm3vAzpaQDoSX1vOQt1Hv.jpg",
+          "preview": "/storage/releases/posters/10329/HkOfY3XFdQytm3vAzpaQDoSX1vOQt1Hv.jpg",
+          "thumbnail": "/storage/releases/posters/10329/GG6ZlYsbbIZbMwl64lUpRSP2WfwsWRWI.jpg",
+          "optimized": {
+            "src": "/storage/releases/posters/10329/30MvQ6w8d7PgoxednzfGEZmZ2gjOMdPt.webp",
+            "preview": "/storage/releases/posters/10329/30MvQ6w8d7PgoxednzfGEZmZ2gjOMdPt.webp",
+            "thumbnail": "/storage/releases/posters/10329/Czs2Mtq0wMSVm2ibn9Wpb5ffIe3I03uA.webp"
+          }
+        },
+        "fresh_at": "2026-12-22T13:16:22+00:00",
+        "created_at": "2026-08-18T22:55:37+00:00",
+        "updated_at": "2026-12-22T11:15:05+00:00",
+        "is_ongoing": true,
+        "age_rating": {
+          "value": "R16_PLUS",
+          "label": "16+",
+          "is_adult": false,
+          "description": "Для людей, достигших возраста шестнадцати лет (16+)"
+        },
+        "publish_day": {
+          "value": 2,
+          "description": "Вторник"
+        },
+        "description": "История разворачивается в Академии-сити — городе, где сверхспособности признаны официальной наукой. Но за внешним спокойствием скрывается тёмная сторона, где выполняются секретные миссии, о которых никогда не узнает публика.\r\nВ этом подполье действует элитный отряд «ITEM». В него входят четыре девушки: Рико, которая может отслеживать сигналы способностей; Френда, специалистка по взрывчатке и ловушкам; Саяи, управляющая азотом и отвечающая за защиту; и лидер группы — Сизури, одна из семи сильнейших экстрасенсов города.\r\nДевушки живут во тьме Академии-сити и без лишних слов выполняют приказы. Их история — это встреча, дружба и тень надвигающейся трагедии, которая заставит поставить на кон всё.",
+        "notification": null,
+        "episodes_total": 11,
+        "external_player": null,
+        "is_in_production": true,
+        "is_blocked_by_geo": false,
+        "is_blocked_by_copyrights": false,
+        "is_comments_closed": false,
+        "comments_count": 14,
+        "added_in_users_favorites": 2956,
+        "average_duration_of_episode": 24,
+        "added_in_planned_collection": 322,
+        "added_in_watched_collection": 6,
+        "added_in_watching_collection": 281,
+        "added_in_postponed_collection": 22,
+        "added_in_abandoned_collection": 17
+      }
+    }
+  ]
+}

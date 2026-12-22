@@ -1,0 +1,435 @@
+"""Чтение данных из зеркала PostgreSQL.
+
+Здесь только SELECT-запросы: API не изменяет нормализованные сущности, кроме
+постановки задач в очередь (это делает freshness-слой).
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterable, Sequence
+from datetime import datetime
+from typing import Any
+
+from sqlalchemy import case, exists, func, literal_column, or_, select, text
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.core.config import ALL_SOURCES
+from app.domain.freshness import ensure_utc, utcnow
+from app.domain.models import (
+    Anime,
+    AnimeExternalId,
+    AnimeTitle,
+    Episode,
+    ScheduleEntry,
+    SourceState,
+    Translation,
+    UpdateEntry,
+    VideoSource,
+)
+
+CATALOG_SORTS = ("popular", "score", "year", "updated", "title")
+
+
+def _escape_like(value: str) -> str:
+    return value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
+async def get_anime(session: AsyncSession, ref: int | str) -> Anime | None:
+    if isinstance(ref, int) or (isinstance(ref, str) and ref.isdigit()):
+        return await session.get(Anime, int(ref))
+    if not isinstance(ref, str) or not ref.strip():
+        return None
+    stmt = select(Anime).where(Anime.slug == ref.strip()).limit(1)
+    return (await session.scalars(stmt)).first()
+
+
+async def get_anime_by_external(
+    session: AsyncSession,
+    source: str,
+    external_id: str,
+    *,
+    id_type: str | None = None,
+) -> Anime | None:
+    stmt = (
+        select(Anime)
+        .join(AnimeExternalId, AnimeExternalId.anime_id == Anime.id)
+        .where(AnimeExternalId.source == source, AnimeExternalId.external_id == external_id)
+    )
+    if id_type is not None:
+        stmt = stmt.where(AnimeExternalId.id_type == id_type)
+    stmt = stmt.order_by(AnimeExternalId.id).limit(1)
+    return (await session.scalars(stmt)).first()
+
+
+async def get_external_ids(session: AsyncSession, anime_id: int) -> list[AnimeExternalId]:
+    stmt = (
+        select(AnimeExternalId)
+        .where(AnimeExternalId.anime_id == anime_id)
+        .order_by(AnimeExternalId.source, AnimeExternalId.id_type, AnimeExternalId.external_id)
+    )
+    return list((await session.scalars(stmt)).all())
+
+
+async def get_titles(session: AsyncSession, anime_id: int) -> list[AnimeTitle]:
+    stmt = (
+        select(AnimeTitle)
+        .where(AnimeTitle.anime_id == anime_id)
+        .order_by(AnimeTitle.kind, AnimeTitle.lang, AnimeTitle.title)
+    )
+    return list((await session.scalars(stmt)).all())
+
+
+async def get_episodes(session: AsyncSession, anime_id: int, *, season: int | None = None) -> list[Episode]:
+    stmt = select(Episode).where(Episode.anime_id == anime_id)
+    if season is not None:
+        stmt = stmt.where(Episode.season == season)
+    stmt = stmt.order_by(Episode.season, Episode.number, Episode.id)
+    return list((await session.scalars(stmt)).all())
+
+
+async def get_episode(session: AsyncSession, anime_id: int, season: int, number: int) -> Episode | None:
+    stmt = (
+        select(Episode).where(Episode.anime_id == anime_id, Episode.season == season, Episode.number == number).limit(1)
+    )
+    return (await session.scalars(stmt)).first()
+
+
+async def get_translations(session: AsyncSession, anime_id: int) -> list[Translation]:
+    stmt = (
+        select(Translation)
+        .where(Translation.anime_id == anime_id)
+        .order_by(Translation.source, Translation.name, Translation.id)
+    )
+    return list((await session.scalars(stmt)).all())
+
+
+async def get_streams(
+    session: AsyncSession,
+    *,
+    anime_id: int,
+    episode_id: int,
+    translation_id: int | None = None,
+    source: str | None = None,
+    quality: int | None = None,
+    now: datetime | None = None,
+) -> list[tuple[VideoSource, Translation | None]]:
+    current = ensure_utc(now) if now is not None else utcnow()
+    stmt = (
+        select(VideoSource, Translation)
+        .outerjoin(Translation, VideoSource.translation_id == Translation.id)
+        .where(
+            VideoSource.anime_id == anime_id,
+            VideoSource.episode_id == episode_id,
+            VideoSource.state == "ready",
+            VideoSource.source.in_(ALL_SOURCES),
+            or_((VideoSource.kind == "embed") & VideoSource.expires_at.is_(None), VideoSource.expires_at > current),
+        )
+    )
+    if translation_id is not None:
+        stmt = stmt.where(VideoSource.translation_id == translation_id)
+    if source is not None:
+        stmt = stmt.where(VideoSource.source == source)
+    if quality is not None:
+        stmt = stmt.where(or_(VideoSource.quality == quality, VideoSource.kind == "embed"))
+    stmt = stmt.order_by(VideoSource.kind, VideoSource.quality.desc().nullslast(), VideoSource.id)
+    rows = (await session.execute(stmt)).all()
+    return [(row[0], row[1]) for row in rows]
+
+
+async def search_anime(
+    session: AsyncSession,
+    *,
+    q: str,
+    limit: int,
+    offset: int,
+    kind: str | None = None,
+    status: str | None = None,
+    year: int | None = None,
+    source: str | None = None,
+) -> tuple[list[Anime], int]:
+    query = q.strip()
+    if not query:
+        return [], 0
+    q_lower = query.lower()
+    pattern = f"%{_escape_like(query)}%"
+
+    title_similarity = (
+        select(func.coalesce(func.max(func.similarity(AnimeTitle.title, query)), 0.0))
+        .where(AnimeTitle.anime_id == Anime.id)
+        .correlate(Anime)
+        .scalar_subquery()
+    )
+    similarity_expr = func.greatest(
+        func.coalesce(func.similarity(Anime.title_ru, query), 0.0),
+        func.coalesce(func.similarity(Anime.title_en, query), 0.0),
+        func.coalesce(func.similarity(Anime.title_jp, query), 0.0),
+        title_similarity,
+    )
+
+    direct_match = or_(
+        Anime.title_ru.ilike(pattern, escape="\\"),
+        Anime.title_en.ilike(pattern, escape="\\"),
+        Anime.title_jp.ilike(pattern, escape="\\"),
+        Anime.slug.ilike(pattern, escape="\\"),
+    )
+    title_match = exists(
+        select(AnimeTitle.id).where(
+            AnimeTitle.anime_id == Anime.id,
+            AnimeTitle.title.ilike(pattern, escape="\\"),
+        )
+    )
+    # Preselect with GIN before ranking. The connection threshold matches
+    # the exact similarity cutoff below (the % operator is inclusive).
+    names = (Anime.title_ru, Anime.title_en, Anime.title_jp)
+    candidates = (
+        select(Anime.id)
+        .where(or_(direct_match, *(name.bool_op("%")(query) for name in names)))
+        .union_all(
+            select(AnimeTitle.anime_id).where(
+                or_(AnimeTitle.title.ilike(pattern, escape="\\"), AnimeTitle.title.bool_op("%")(query))
+            )
+        )
+    )
+    # Materialize small index matches before evaluating correlated title
+    # scores. Count the filtered set in the same snapshot as the page.
+    matched = candidates.cte("matched").prefix_with("MATERIALIZED")
+    conditions: list[Any] = [
+        Anime.id.in_(select(matched.c.id)),
+        or_(direct_match, title_match, similarity_expr > 0.25),
+    ]
+
+    if kind:
+        conditions.append(Anime.kind == kind)
+    if status:
+        conditions.append(Anime.status == status)
+    if year is not None:
+        conditions.append(Anime.year == year)
+    if source:
+        conditions.append(
+            exists(
+                select(AnimeExternalId.id).where(
+                    AnimeExternalId.anime_id == Anime.id,
+                    AnimeExternalId.source == source,
+                )
+            )
+        )
+
+    exact_ru = func.lower(func.coalesce(Anime.title_ru, "")) == q_lower
+    exact_en = func.lower(func.coalesce(Anime.title_en, "")) == q_lower
+    exact_slug = func.lower(func.coalesce(Anime.slug, "")) == q_lower
+    exact_title = exists(
+        select(AnimeTitle.id).where(
+            AnimeTitle.anime_id == Anime.id,
+            func.lower(AnimeTitle.title) == q_lower,
+        )
+    )
+    exact_rank = case((or_(exact_ru, exact_en, exact_slug, exact_title), 0), else_=1)
+
+    stmt = (
+        select(Anime, func.count().over())
+        .where(*conditions)
+        .order_by(exact_rank, similarity_expr.desc(), Anime.score.desc().nullslast(), Anime.id)
+        .limit(limit)
+        .offset(offset)
+    )
+    rows = (await session.execute(stmt)).all()
+    if rows:
+        return [row[0] for row in rows], int(rows[0][1])
+    if not offset:
+        return [], 0
+    total_stmt = select(func.count()).select_from(Anime).where(*conditions)
+    return [], int((await session.scalar(total_stmt)) or 0)
+
+
+async def catalog_anime(
+    session: AsyncSession,
+    *,
+    genres: Sequence[str] | None = None,
+    types: Sequence[str] | None = None,
+    seasons: Sequence[str] | None = None,
+    year_from: int | None = None,
+    year_to: int | None = None,
+    sort: str = "popular",
+    page: int = 1,
+    limit: int = 20,
+) -> tuple[list[Anime], int]:
+    conditions: list[Any] = []
+    if genres:
+        # Жанры в источниках приходят в разном регистре ("Drama"/"drama"),
+        # поэтому матчим без учёта регистра: тайтл должен содержать каждый жанр.
+        for genre in dict.fromkeys(g.strip().lower() for g in genres if g and g.strip()):
+            conditions.append(
+                exists(
+                    select(1)
+                    .select_from(func.unnest(Anime.genres).alias("g"))
+                    .where(func.lower(literal_column("g")) == genre)
+                )
+            )
+    if types:
+        conditions.append(Anime.kind.in_(list(types)))
+    if seasons:
+        conditions.append(Anime.season.in_(list(seasons)))
+    if year_from is not None:
+        conditions.append(Anime.year >= year_from)
+    if year_to is not None:
+        conditions.append(Anime.year <= year_to)
+
+    total_stmt = select(func.count()).select_from(Anime)
+    if conditions:
+        total_stmt = total_stmt.where(*conditions)
+    total = int((await session.scalar(total_stmt)) or 0)
+
+    order_by: list[Any]
+    if sort == "score":
+        order_by = [Anime.score.desc().nullslast(), Anime.id]
+    elif sort == "year":
+        order_by = [Anime.year.desc().nullslast(), Anime.id]
+    elif sort == "updated":
+        order_by = [Anime.updated_at.desc(), Anime.id]
+    elif sort == "title":
+        order_by = [Anime.title_ru.asc().nullslast(), Anime.id]
+    else:  # popular
+        order_by = [Anime.score.desc().nullslast(), Anime.updated_at.desc(), Anime.id]
+
+    stmt = select(Anime)
+    if conditions:
+        stmt = stmt.where(*conditions)
+    stmt = stmt.order_by(*order_by).limit(limit).offset((page - 1) * limit)
+    items = list((await session.scalars(stmt)).all())
+    return items, total
+
+
+async def random_anime(session: AsyncSession, limit: int) -> list[Anime]:
+    stmt = select(Anime).order_by(func.random()).limit(limit)
+    return list((await session.scalars(stmt)).all())
+
+
+async def catalog_filters(session: AsyncSession) -> dict[str, Any]:
+    genres = [
+        value
+        for value in (
+            await session.scalars(
+                text(
+                    "SELECT DISTINCT g FROM anime CROSS JOIN LATERAL unnest(anime.genres) AS g "
+                    "WHERE g IS NOT NULL ORDER BY g"
+                )
+            )
+        ).all()
+        if value
+    ]
+    studios = [
+        value
+        for value in (
+            await session.scalars(
+                text(
+                    "SELECT DISTINCT s FROM anime CROSS JOIN LATERAL unnest(anime.studios) AS s "
+                    "WHERE s IS NOT NULL ORDER BY s"
+                )
+            )
+        ).all()
+        if value
+    ]
+    kinds = [
+        value for value in (await session.scalars(select(Anime.kind).distinct().order_by(Anime.kind))).all() if value
+    ]
+    statuses = [
+        value
+        for value in (await session.scalars(select(Anime.status).distinct().order_by(Anime.status))).all()
+        if value
+    ]
+    seasons = [
+        value
+        for value in (await session.scalars(select(Anime.season).distinct().order_by(Anime.season))).all()
+        if value
+    ]
+    year_min, year_max = (await session.execute(select(func.min(Anime.year), func.max(Anime.year)))).one()
+    return {
+        "genres": genres,
+        "studios": studios,
+        "kinds": kinds,
+        "statuses": statuses,
+        "seasons": seasons,
+        "year_min": int(year_min) if year_min is not None else None,
+        "year_max": int(year_max) if year_max is not None else None,
+    }
+
+
+async def get_schedule(
+    session: AsyncSession,
+    *,
+    start: datetime,
+    end: datetime,
+    source: str | None = None,
+    limit: int = 100,
+) -> list[tuple[ScheduleEntry, Anime | None]]:
+    stmt = (
+        select(ScheduleEntry, Anime)
+        .outerjoin(Anime, ScheduleEntry.anime_id == Anime.id)
+        .where(ScheduleEntry.air_at >= start, ScheduleEntry.air_at <= end)
+    )
+    if source:
+        stmt = stmt.where(ScheduleEntry.source == source)
+    stmt = stmt.order_by(ScheduleEntry.air_at, ScheduleEntry.id).limit(limit)
+    rows = (await session.execute(stmt)).all()
+    return [(row[0], row[1]) for row in rows]
+
+
+async def get_updates(
+    session: AsyncSession,
+    *,
+    source: str | None = None,
+    limit: int = 50,
+) -> list[tuple[UpdateEntry, Anime | None]]:
+    stmt = select(UpdateEntry, Anime).outerjoin(Anime, UpdateEntry.anime_id == Anime.id)
+    if source:
+        stmt = stmt.where(UpdateEntry.source == source)
+    stmt = stmt.order_by(UpdateEntry.published_at.desc(), UpdateEntry.id.desc()).limit(limit)
+    rows = (await session.execute(stmt)).all()
+    return [(row[0], row[1]) for row in rows]
+
+
+async def season_anime(
+    session: AsyncSession,
+    *,
+    year: int,
+    season: str,
+    limit: int = 100,
+) -> list[Anime]:
+    stmt = (
+        select(Anime)
+        .where(Anime.year == year, Anime.season == season)
+        .order_by(Anime.score.desc().nullslast(), Anime.id)
+        .limit(limit)
+    )
+    return list((await session.scalars(stmt)).all())
+
+
+async def get_source_states(session: AsyncSession) -> list[SourceState]:
+    stmt = select(SourceState).where(SourceState.source.in_(ALL_SOURCES)).order_by(SourceState.source)
+    return list((await session.scalars(stmt)).all())
+
+
+async def get_source_state(session: AsyncSession, source: str) -> SourceState | None:
+    return await session.get(SourceState, source)
+
+
+__all__: Iterable[str] = (
+    "CATALOG_SORTS",
+    "catalog_anime",
+    "catalog_filters",
+    "get_anime",
+    "get_anime_by_external",
+    "get_episode",
+    "get_episodes",
+    "get_external_ids",
+    "get_schedule",
+    "get_source_state",
+    "get_source_states",
+    "get_streams",
+    "get_titles",
+    "get_translations",
+    "get_updates",
+    "random_anime",
+    "search_anime",
+    "season_anime",
+)
