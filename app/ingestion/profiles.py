@@ -212,3 +212,8 @@ async def save_profile(session, anime_id, source, data, refs=None, fetched_at=No
             if ref and str(ref).isdecimal()
         ],
     )
+    anime = await session.scalar(
+        select(Anime).where(Anime.id == anime_id).with_for_update().execution_options(populate_existing=True)
+    )
+    if not anime:
+        return False
