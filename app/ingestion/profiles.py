@@ -234,3 +234,10 @@ async def save_profile(session, anime_id, source, data, refs=None, fetched_at=No
                 AnimeExternalId.source == provider, AnimeExternalId.anime_id == anime_id
             )
         )
+        if owned not in (None, anime_id) or other not in (None, str(ref)):
+            return False
+    for provider, ref in sorted((refs or {}).items()):
+        if ref and str(ref).isdigit() and int(ref) > 0:
+            stmt = insert(AnimeExternalId).values(
+                anime_id=anime_id, source=provider, external_id=str(ref), id_type="id"
+            )
