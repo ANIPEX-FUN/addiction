@@ -133,3 +133,20 @@ async def merge_result(session, bundle):
         )
     if len(known) > 1:
         return
+    if not known and fields["year"]:
+        matches = (
+            (
+                await session.execute(
+                    text("""
+            SELECT DISTINCT n.anime_id FROM search_names n JOIN anime a ON a.id=n.anime_id
+            WHERE a.year=:year AND n.folded IN (search_key(:en),search_key(:ru),search_key(:jp))
+            AND n.folded <> '' LIMIT 2
+        """),
+                    dict(year=fields["year"], en=fields["title_en"], ru=fields["title_ru"], jp=fields["title_jp"]),
+                )
+            )
+            .scalars()
+            .all()
+        )
+        if len(matches) > 1:
+            return
