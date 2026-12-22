@@ -33,3 +33,9 @@ INFO = ("country", "rating", "aired_on", "backdrop_url", "franchise", "screensho
 def clean(value):
     if not isinstance(value, str):
         return None
+    return unescape(re.sub(r"<[^>]*>", "", re.sub(r"<br\s*/?>", "\n", value, flags=re.I))).strip() or None
+
+
+def strings(values):
+    if isinstance(values, str):
+        values = [values]
