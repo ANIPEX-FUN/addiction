@@ -153,3 +153,8 @@ async def merge_result(session, bundle):
         known.update(matches)
     if known:
         anime_id = known.pop()
+        refs = (await session.scalars(select(AnimeExternalId).where(AnimeExternalId.anime_id == anime_id))).all()
+        if not refs or any(
+            a.source == b.source and a.external_id != b.external_id for a in refs for b in item.external_ids
+        ):
+            return
