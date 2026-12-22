@@ -9,3 +9,5 @@ from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 
 from app.domain.airing import apply_airing
+from app.domain.freshness import utcnow
+from app.domain.genres import media_tags
