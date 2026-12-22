@@ -158,3 +158,5 @@ async def merge_result(session, bundle):
             a.source == b.source and a.external_id != b.external_id for a in refs for b in item.external_ids
         ):
             return
+        anchor = refs[0]
+        item.external_ids.append(NormalizedExternalId(anchor.source, anchor.external_id, anchor.id_type))
