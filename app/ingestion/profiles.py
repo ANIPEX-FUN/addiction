@@ -217,3 +217,5 @@ async def save_profile(session, anime_id, source, data, refs=None, fetched_at=No
     )
     if not anime:
         return False
+    section = "profile:" + source
+    previous = await session.get(AnimeSection, (anime_id, section))
