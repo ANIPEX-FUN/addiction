@@ -186,3 +186,6 @@ async def discover(context, job):
             bundles, key=lambda b: b.anime.fields.get("title_en") or b.anime.fields.get("title_ru") or ""
         ):
             await merge_result(session, bundle)
+        return {"operation": "remote_search", "items": len(bundles)}
+
+    await _execute(context, client, work)
