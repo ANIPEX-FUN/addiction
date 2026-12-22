@@ -42,3 +42,14 @@ def strings(values):
     if not isinstance(values, Iterable) or isinstance(values, dict):
         return []
     return list(dict.fromkeys(v.strip() for v in values or [] if isinstance(v, str) and v.strip()))
+
+
+def iso(parts):
+    try:
+        return date(parts["year"], parts["month"], parts["day"]).isoformat()
+    except (TypeError, ValueError, KeyError):
+        return None
+
+
+def compact(data):
+    return {k: v for k, v in data.items() if v is not None and v not in ("", [], {})}
