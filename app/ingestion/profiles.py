@@ -60,3 +60,12 @@ def from_anilist(m):
     start = m.get("startDate") or {}
     trailer = m.get("trailer") or {}
     trailers = []
+    if trailer.get("site") == "youtube" and re.fullmatch(r"[\w-]{11}", trailer.get("id") or ""):
+        trailers = [
+            dict(
+                kind="trailer",
+                url="https://www.youtube.com/watch?v=" + trailer["id"],
+                image_url=trailer.get("thumbnail"),
+            )
+        ]
+    characters = []
