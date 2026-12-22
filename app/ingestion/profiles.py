@@ -97,3 +97,46 @@ def from_anilist(m):
         )
         for e in (m.get("relations") or {}).get("edges", [])
     ]
+    return compact(
+        dict(
+            title_en=titles.get("english") or titles.get("romaji"),
+            title_jp=titles.get("native"),
+            aliases=strings([*titles.values(), *(m.get("synonyms") or [])]),
+            description=clean(m.get("description")),
+            language="en",
+            country=m.get("countryOfOrigin"),
+            year=start.get("year"),
+            season=(m.get("season") or "").lower(),
+            aired_on=iso(start),
+            released_on=iso(m.get("endDate")),
+            kind=(m.get("format") or "").lower(),
+            status={"FINISHED": "released", "RELEASING": "ongoing", "NOT_YET_RELEASED": "anons"}.get(m.get("status")),
+            episodes_total=m.get("episodes"),
+            episode_duration=m.get("duration"),
+            genres=media_tags(m),
+            tags=strings(t.get("name") for t in m.get("tags") or [] if not t.get("isMediaSpoiler")),
+            studios=strings(n.get("name") for n in (m.get("studios") or {}).get("nodes", [])),
+            source_material=m.get("source"),
+            website=m.get("siteUrl"),
+            external_links=[
+                dict(site=e.get("site"), url=e["url"], type=e.get("type"))
+                for e in m.get("externalLinks") or []
+                if str(e.get("url") or "").startswith("https://")
+            ],
+            next_episode=m.get("nextAiringEpisode"),
+            backdrop_url=m.get("bannerImage"),
+            poster_url=(m.get("coverImage") or {}).get("extraLarge"),
+            trailers=trailers,
+            score=m["averageScore"] / 10 if m.get("averageScore") else None,
+            votes=distribution_total((m.get("stats") or {}).get("scoreDistribution"), "amount"),
+            popularity=m.get("popularity"),
+            favorites=m.get("favourites"),
+            staff=staff,
+            characters=characters,
+            related=related,
+        )
+    )
+
+
+def from_shiki(m):
+    staff = []
