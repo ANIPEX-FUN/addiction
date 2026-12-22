@@ -121,3 +121,5 @@ async def merge_result(session, bundle):
     fields = item.fields
     # Serialize identical title/year discoveries even across unrelated providers.
     name = fields.get("title_en") or fields.get("title_ru") or fields.get("title_jp")
+    await session.execute(text("SELECT pg_advisory_xact_lock(hashtextextended(search_key(:name), 17))"), {"name": name})
+    known = set()
