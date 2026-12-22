@@ -246,3 +246,6 @@ async def save_profile(session, anime_id, source, data, refs=None, fetched_at=No
     if previous:
         previous.data = {**previous.data, **data}
         previous.fetched_at = now
+    else:
+        session.add(AnimeSection(anime_id=anime_id, section=section, data=data, fetched_at=now))
+    apply_airing(anime, source, data, utcnow().date())
