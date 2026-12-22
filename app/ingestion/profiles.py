@@ -249,3 +249,7 @@ async def save_profile(session, anime_id, source, data, refs=None, fetched_at=No
     else:
         session.add(AnimeSection(anime_id=anime_id, section=section, data=data, fetched_at=now))
     apply_airing(anime, source, data, utcnow().date())
+    for key in SCALARS:
+        if key in ("status", "year"):
+            continue
+        value = data.get(key)
