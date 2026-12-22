@@ -241,3 +241,5 @@ async def save_profile(session, anime_id, source, data, refs=None, fetched_at=No
             stmt = insert(AnimeExternalId).values(
                 anime_id=anime_id, source=provider, external_id=str(ref), id_type="id"
             )
+            await session.execute(stmt.on_conflict_do_nothing())
+    data = compact(data)
