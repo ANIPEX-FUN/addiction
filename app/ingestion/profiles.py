@@ -224,3 +224,13 @@ async def save_profile(session, anime_id, source, data, refs=None, fetched_at=No
     for provider, ref in sorted((refs or {}).items()):
         if not ref or not str(ref).isdigit() or int(ref) <= 0:
             continue
+        owned = await session.scalar(
+            select(AnimeExternalId.anime_id).where(
+                AnimeExternalId.source == provider, AnimeExternalId.external_id == str(ref)
+            )
+        )
+        other = await session.scalar(
+            select(AnimeExternalId.external_id).where(
+                AnimeExternalId.source == provider, AnimeExternalId.anime_id == anime_id
+            )
+        )
