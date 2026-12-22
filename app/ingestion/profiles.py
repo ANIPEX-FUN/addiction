@@ -53,3 +53,8 @@ def iso(parts):
 
 def compact(data):
     return {k: v for k, v in data.items() if v is not None and v not in ("", [], {})}
+
+
+def from_anilist(m):
+    titles = m.get("title") or {}
+    start = m.get("startDate") or {}
