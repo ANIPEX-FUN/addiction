@@ -123,3 +123,13 @@ async def merge_result(session, bundle):
     name = fields.get("title_en") or fields.get("title_ru") or fields.get("title_jp")
     await session.execute(text("SELECT pg_advisory_xact_lock(hashtextextended(search_key(:name), 17))"), {"name": name})
     known = set()
+    for ref in item.external_ids:
+        known.update(
+            await session.scalars(
+                select(AnimeExternalId.anime_id).where(
+                    AnimeExternalId.source == ref.source, AnimeExternalId.external_id == ref.external_id
+                )
+            )
+        )
+    if len(known) > 1:
+        return
