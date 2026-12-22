@@ -58,3 +58,5 @@ def compact(data):
 def from_anilist(m):
     titles = m.get("title") or {}
     start = m.get("startDate") or {}
+    trailer = m.get("trailer") or {}
+    trailers = []
