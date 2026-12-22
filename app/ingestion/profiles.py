@@ -39,3 +39,6 @@ def clean(value):
 def strings(values):
     if isinstance(values, str):
         values = [values]
+    if not isinstance(values, Iterable) or isinstance(values, dict):
+        return []
+    return list(dict.fromkeys(v.strip() for v in values or [] if isinstance(v, str) and v.strip()))
