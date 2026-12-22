@@ -203,3 +203,12 @@ def from_shiki(m):
 
 async def save_profile(session, anime_id, source, data, refs=None, fetched_at=None):
     """Merge under a row lock. Never reassign a provider ID or replace a newer snapshot."""
+    now = fetched_at or utcnow()
+    await _lock_external_ids(
+        session,
+        [
+            NormalizedExternalId(provider, str(ref))
+            for provider, ref in sorted((refs or {}).items())
+            if ref and str(ref).isdecimal()
+        ],
+    )
