@@ -154,3 +154,13 @@ def from_shiki(m):
                         roles_ru=edge.get("rolesRu") or [],
                     )
                 )
+    related = [
+        dict(
+            shikimori_id=int(e["anime"]["id"]),
+            title=e["anime"].get("russian") or e["anime"].get("name"),
+            relation=e.get("relationKind"),
+        )
+        for e in m.get("related") or []
+        if e.get("anime")
+    ]
+    start = m.get("airedOn") or {}
