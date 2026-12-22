@@ -268,6 +268,9 @@ async def upsert_anime_bundle(
     anime_id = await _resolve_anime_id(session, external_ids)
     fields = {key: value for key, value in normalized.fields.items() if key in ANIME_COLUMNS}
 
+    airing = {k: fields.pop(k, None) for k in ("year", "status", "released_on")}
+    info = dict(normalized.fields.get("info") or {})
+    airing["aired_on"] = info.pop("aired_on", None)
     genres = fields.pop("genres", None)
     poster = fields.pop("poster_url", None)
     if anime_id is None:
@@ -276,7 +279,7 @@ async def upsert_anime_bundle(
         await session.flush()
         anime_id = int(anime.id)
     else:
-        anime = await session.get(Anime, anime_id)
+        anime = await session.get(Anime, anime_id, with_for_update=True, populate_existing=True)
         if anime is None:
             anime = Anime(**{key: value for key, value in fields.items() if value is not None})
             session.add(anime)
