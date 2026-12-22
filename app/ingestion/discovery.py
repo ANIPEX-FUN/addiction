@@ -171,3 +171,13 @@ async def discover(context, job):
     from app.workers.handlers import _execute
 
     source = context.source
+    client = ResilientClient(
+        source=source,
+        base_url=context.settings.jikan_base_url if source == "jikan" else HOSTS[source],
+        session_factory=context.session_factory,
+        settings=context.settings,
+        transport=context.transport,
+    )
+
+    async def work(adapter, session):
+        rows = await fetch(adapter, source, job.payload["query"], context.settings.anilib_token)
