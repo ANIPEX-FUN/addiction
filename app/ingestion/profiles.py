@@ -6,3 +6,6 @@ from datetime import date
 from html import unescape
 
 from sqlalchemy import select
+from sqlalchemy.dialects.postgresql import insert
+
+from app.domain.airing import apply_airing
