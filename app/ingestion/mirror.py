@@ -302,7 +302,7 @@ async def upsert_anime_bundle(
     apply_airing(anime, bundle.source, airing, current.date())
     await session.flush()
     await merge_catalog(session, anime_id, bundle.source, genres, poster)
-    if info := normalized.fields.get("info"):
+    if info:
         await merge_info(session, anime_id, info)
 
     for ext in external_ids:
@@ -591,8 +591,9 @@ async def merge_info(session, anime_id, info):
     ).one_or_none()
     if current is None:
         return
-    if patch.get("score_stats") == [] and current.info.get("score_stats"):
-        patch.pop("score_stats")
+    for key in ("score_stats","screenshots","trailers","kodik_screenshots"):
+        if patch.get(key) == [] and current.info.get(key):
+            patch.pop(key)
     merged = {**current.info, **patch}
     score = anipex_score(merged) if any(f"score_{s}" in merged for s in SOURCES) else current.score
     if merged == current.info and score == current.score:
