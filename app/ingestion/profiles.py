@@ -253,3 +253,7 @@ async def save_profile(session, anime_id, source, data, refs=None, fetched_at=No
         if key in ("status", "year"):
             continue
         value = data.get(key)
+        if not value or getattr(anime, key):
+            continue
+        if key == "description" and data.get("language") != "ru":
+            continue
