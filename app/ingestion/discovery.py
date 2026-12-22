@@ -113,3 +113,8 @@ def normalize(source, row):
         for s, lang in [(ru, "ru"), (en, "en"), (native, "ja"), *((a, "und") for a in aliases)]
         if isinstance(s, str) and s.strip()
     ]
+    return AnimeBundle(source=source, anime=NormalizedAnime(fields, refs, titles))
+
+
+async def merge_result(session, bundle):
+    item = bundle.anime
