@@ -288,7 +288,7 @@ async def upsert_anime_bundle(
         else:
             changed = False
             for key, value in fields.items():
-                if value is None:
+                if value is None or value == "" or value == []:
                     continue
                 if key == "slug" and anime.slug:
                     continue
@@ -299,6 +299,8 @@ async def upsert_anime_bundle(
                 anime.updated_at = current
                 await session.flush()
     assert anime_id is not None
+    apply_airing(anime, bundle.source, airing, current.date())
+    await session.flush()
     await merge_catalog(session, anime_id, bundle.source, genres, poster)
     if info := normalized.fields.get("info"):
         await merge_info(session, anime_id, info)
