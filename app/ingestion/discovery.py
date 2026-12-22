@@ -165,3 +165,9 @@ async def merge_result(session, bundle):
     elif not fields["year"] and bundle.source in {"anixart", "dreamcast", "anilib"}:
         return
     await upsert_anime_bundle(session, bundle)
+
+
+async def discover(context, job):
+    from app.workers.handlers import _execute
+
+    source = context.source
