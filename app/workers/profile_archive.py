@@ -73,3 +73,6 @@ def parse(source, payload, url):
         seen = set()
         for row in payload.get("results", []):
             data = row.get("material_data") or {}
+            group = row.get("shikimori_id") or row.get("id")
+            if not data or group in seen or not row.get("id"):
+                continue
