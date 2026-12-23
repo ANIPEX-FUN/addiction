@@ -5,7 +5,7 @@ import logging
 from datetime import UTC, datetime, timedelta
 
 import httpx
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 
 from app.core.config import get_settings
 from app.core.db import create_engine, create_session_factory
