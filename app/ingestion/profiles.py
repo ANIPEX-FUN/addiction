@@ -270,3 +270,6 @@ async def save_profile(session, anime_id, source, data, refs=None, fetched_at=No
             for t in aliases
             if t not in known and len(t) < 512
         ]
+        if additions:
+            await session.execute(insert(AnimeTitle).values(additions).on_conflict_do_nothing())
+    info = {k: data[k] for k in INFO if data.get(k) and not anime.info.get(k)}
