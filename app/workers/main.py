@@ -220,6 +220,8 @@ async def run_worker(
 
     wake = asyncio.Event()
     listener = asyncio.create_task(listen_jobs(resolved_settings, source, wake)) if handlers else None
+    from app.workers.profile_lookup import HOSTS, lookup_loop
+    profiles = asyncio.create_task(lookup_loop(context)) if resolved_settings.profile_sync_enabled and source in HOSTS else None
     last_heartbeat = 0.0
     try:
         while not stop.is_set():
@@ -299,6 +301,9 @@ async def run_worker(
             else:
                 await _wait_or_stop(stop, resolved_settings.worker_heartbeat_seconds)
     finally:
+        if profiles:
+            profiles.cancel()
+            await asyncio.gather(profiles,return_exceptions=True)
         if listener:
             listener.cancel()
             await asyncio.gather(listener, return_exceptions=True)
