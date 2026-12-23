@@ -80,6 +80,8 @@ async def schedule_due(session, settings, due, now):
                     "page_from": last["page_from"] + 1 if last else 1,
                     **({"cursor": last["next_cursor"]} if last and last.get("next_cursor") else {}),
                 },
+                # Fetch the next page before the queue of individual background details.
+                priority=85,
             )
             room -= 1
         ext = AnimeExternalId
