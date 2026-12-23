@@ -6,3 +6,6 @@ import logging
 from urllib.parse import urlsplit
 
 from sqlalchemy import select, tuple_
+from sqlalchemy.exc import OperationalError
+
+from app.domain.models import AnimeExternalId, RawSnapshot
