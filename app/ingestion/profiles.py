@@ -263,3 +263,10 @@ async def save_profile(session, anime_id, source, data, refs=None, fetched_at=No
     if not anime.studios and data.get("studios"):
         anime.studios = data["studios"]
     aliases = strings([*(data.get("aliases") or []), data.get("title_en"), data.get("title_jp"), data.get("title_ru")])
+    if aliases:
+        known = set(await session.scalars(select(AnimeTitle.title).where(AnimeTitle.anime_id == anime_id)))
+        additions = [
+            dict(anime_id=anime_id, title=t, lang="und", kind="synonym")
+            for t in aliases
+            if t not in known and len(t) < 512
+        ]
