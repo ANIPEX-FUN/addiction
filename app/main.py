@@ -212,6 +212,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(streams.router, prefix="/api/v2")
     app.include_router(schedule.router, prefix="/api/v2")
     app.include_router(catalog.router, prefix="/api/v2")
+    app.include_router(studios.router, prefix="/api/v2")
     app.include_router(jobs.router, prefix="/api/v2")
     app.include_router(sources.router, prefix="/api/v2")
     app.include_router(admin.router, prefix="/api/v2")
@@ -227,6 +228,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 "anime": "/api/v2/anime/{id}",
                 "schedule": "/api/v2/schedule",
                 "catalog": "/api/v2/catalog",
+                "studios": "/api/v2/studios",
                 "jobs": "/api/v2/jobs/{id}",
                 "sources": "/api/v2/sources",
             },
