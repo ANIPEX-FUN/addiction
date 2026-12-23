@@ -14,7 +14,20 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from app import __version__
 from app.api.hot import HotMetadata
-from app.api.routes import admin, alloha, anime, anipex, catalog, jobs, schedule, search, sources, streams, system
+from app.api.routes import (
+    admin,
+    alloha,
+    anime,
+    anipex,
+    catalog,
+    jobs,
+    schedule,
+    search,
+    sources,
+    streams,
+    studios,
+    system,
+)
 from app.core.admission import Admission, Quota
 from app.core.config import Settings, get_settings
 from app.core.db import check_db, dispose_db, init_db
