@@ -132,7 +132,10 @@ async def batch(factory, client, token):
             "https://graphql.anilist.co", json={"query": QUERY, "variables": {"ids": sorted(set(ids.values()))}}
         )
         response.raise_for_status()
-        media = response.json()["data"]["Page"]["media"]
+        body = response.json()
+        if body.get("errors"):
+            raise ValueError("Invalid AniList response")
+        media = body["data"]["Page"]["media"]
         found = {x["idMal"]: x for x in media}
     for row in rows:
         item = found.get(ids.get(row.id))
@@ -149,7 +152,14 @@ async def batch(factory, client, token):
             if not item:
                 await merge_catalog(session, row.id, "legacy", None, None)
             if item:
-                await merge_catalog(session, row.id, "anilist", media_tags(item), poster)
+                await save_profile(
+                    session,
+                    row.id,
+                    "anilist",
+                    from_anilist(item),
+                    {"anilist": item.get("id"), "mal": item.get("idMal")},
+                    now,
+                )
             if alternative:
                 await merge_catalog(session, row.id, "tmdb", poster=alternative)
             await merge_info(session, row.id, {"enrichment_checked": now.isoformat()})
