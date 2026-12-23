@@ -27,3 +27,6 @@ def identify(source, rows, anime, ids):
             continue
         fields = bundle.anime.fields
         refs = {r.source: r.external_id for r in bundle.anime.external_ids}
+        if any(s in ids and ids[s] != v for s, v in refs.items()):
+            continue
+        exact = any(ids.get(s) == v for s, v in refs.items())
