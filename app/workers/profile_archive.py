@@ -28,3 +28,5 @@ def parse(source, payload, url):
                 continue
             if not isinstance(item, dict) or item.get("@type") not in ("Movie", "TVSeries", "TVSeason", "CreativeWork"):
                 continue
+            year = str(item.get("datePublished") or "")[:4]
+            alt = strings(item.get("alternateName"))
