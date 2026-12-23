@@ -25,3 +25,5 @@ def identify(source, rows, anime, ids):
         bundle = normalize(source, row)
         if not bundle:
             continue
+        fields = bundle.anime.fields
+        refs = {r.source: r.external_id for r in bundle.anime.external_ids}
