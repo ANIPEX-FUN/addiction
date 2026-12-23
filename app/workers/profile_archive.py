@@ -50,3 +50,22 @@ def parse(source, payload, url):
     elif source == "aniliberty":
         normalized = aniliberty.normalize_release(payload).anime
         f = normalized.fields
+        info = f.get("info") or {}
+        yield (
+            str(payload["id"]),
+            compact(
+                dict(
+                    **{k: f.get(k) for k in (*SCALARS, "genres", "poster_url")},
+                    aliases=strings(t.title for t in normalized.titles),
+                    language="ru",
+                    backdrop_url=info.get("backdrop_url"),
+                    score=info.get("score_aniliberty"),
+                    votes=info.get("votes_aniliberty"),
+                    dubbing_team=[
+                        dict(name=p["nickname"], role=(p.get("role") or {}).get("description"))
+                        for p in payload.get("members") or []
+                        if p.get("nickname")
+                    ],
+                )
+            ),
+        )
