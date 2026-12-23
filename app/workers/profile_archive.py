@@ -78,3 +78,59 @@ def parse(source, payload, url):
                 continue
             seen.add(group)
             f = kodik.normalize({"results": [row]})[0].anime.fields
+            yield (
+                str(row["id"]),
+                compact(
+                    dict(
+                        **{
+                            k: f.get(k)
+                            for k in (*SCALARS, "genres", "studios", "poster_url")
+                            if k not in ("episode_duration", "description")
+                        },
+                        language="ru",
+                        description=clean(f.get("description") or data.get("description")),
+                        episode_duration=kodik.clean_int(data.get("duration")),
+                        aliases=strings(
+                            s
+                            for key in ("other_titles", "other_titles_en", "other_titles_jp")
+                            for s in strings(data.get(key))
+                        ),
+                        country=(data.get("countries") or [None])[0],
+                        directors=strings(data.get("directors")),
+                        actors=strings(data.get("actors")),
+                        minimum_age=data.get("minimal_age"),
+                        rating=data.get("rating_mpaa"),
+                        imdb_score=data.get("imdb_rating"),
+                        imdb_votes=data.get("imdb_votes"),
+                        kinopoisk_score=data.get("kinopoisk_rating"),
+                        kinopoisk_votes=data.get("kinopoisk_votes"),
+                        screenshots=[
+                            {"original": u}
+                            for u in data.get("screenshots") or []
+                            if isinstance(u, str) and u.startswith("https://")
+                        ],
+                    )
+                ),
+            )
+
+
+async def replay(factory, low, high):
+    async with factory() as session:
+        rows = (
+            await session.execute(
+                select(
+                    RawSnapshot.id,
+                    RawSnapshot.source,
+                    RawSnapshot.payload,
+                    RawSnapshot.source_url,
+                    RawSnapshot.fetched_at,
+                )
+                .where(
+                    RawSnapshot.id > low,
+                    RawSnapshot.id <= high,
+                    tuple_(RawSnapshot.source, RawSnapshot.operation).in_(OPERATIONS),
+                )
+                .order_by(RawSnapshot.id.desc())
+                .limit(20)
+            )
+        ).all()
