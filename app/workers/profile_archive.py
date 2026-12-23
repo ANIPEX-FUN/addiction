@@ -69,3 +69,7 @@ def parse(source, payload, url):
                 )
             ),
         )
+    elif source == "kodik":
+        seen = set()
+        for row in payload.get("results", []):
+            data = row.get("material_data") or {}
