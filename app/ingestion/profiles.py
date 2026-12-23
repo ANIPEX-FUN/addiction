@@ -278,3 +278,5 @@ async def save_profile(session, anime_id, source, data, refs=None, fetched_at=No
         for metric in ("score", "votes"):
             if data.get(metric) and (source != "shikimori" or not anime.info.get("score_shikimori")):
                 info[f"{metric}_{key}"] = data[metric]
+    await session.flush()
+    await merge_catalog(session, anime_id, source, data.get("genres"), data.get("poster_url"))
