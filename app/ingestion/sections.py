@@ -82,6 +82,8 @@ async def sync_section(context, job):
     from app.workers.handlers import _execute
 
     section = job.payload["section"]
+    if context.source == "jikan" and section != "mal_score":
+        raise InvalidPayloadError("Unsupported Jikan section")
     if section not in ("related", "similar", "roles", "franchise", "cast", "mal_score"):
         raise InvalidPayloadError("Unsupported section")
     anime_id = int(job.payload["anime_id"])
@@ -92,7 +94,7 @@ async def sync_section(context, job):
     storage_key = f"cast-{page}" if cast and page > 1 else section
     mal_score = section == "mal_score"
     source = {"cast": "anilist", "mal_score": "jikan"}.get(section, "shikimori")
-    urls = {"anilist": "https://graphql.anilist.co", "jikan": "https://api.jikan.moe"}
+    urls = {"anilist": "https://graphql.anilist.co", "jikan": context.settings.jikan_base_url}
     settings = context.settings
     if mal_score:
         settings = settings.model_copy(update={"upstream_max_attempts": 1})
