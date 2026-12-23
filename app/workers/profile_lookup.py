@@ -30,3 +30,8 @@ def identify(source, rows, anime, ids):
         if any(s in ids and ids[s] != v for s, v in refs.items()):
             continue
         exact = any(ids.get(s) == v for s, v in refs.items())
+        if not exact:
+            if not anime.year or anime.year != fields.get("year"):
+                continue
+            if anime.kind and fields.get("kind") and anime.kind != fields["kind"]:
+                continue
