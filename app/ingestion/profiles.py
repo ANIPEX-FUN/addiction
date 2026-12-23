@@ -280,3 +280,5 @@ async def save_profile(session, anime_id, source, data, refs=None, fetched_at=No
                 info[f"{metric}_{key}"] = data[metric]
     await session.flush()
     await merge_catalog(session, anime_id, source, data.get("genres"), data.get("poster_url"))
+    await merge_info(session, anime_id, info)
+    return True
