@@ -9,9 +9,9 @@ from sqlalchemy import func, or_, select
 
 from app.core.config import get_settings
 from app.core.db import create_engine, create_session_factory
-from app.domain.genres import media_tags
-from app.domain.models import Anime, AnimeExternalId
+from app.domain.models import Anime, AnimeExternalId, AnimeSection, SourceState
 from app.ingestion.mirror import merge_catalog, merge_info
+from app.ingestion.profiles import from_anilist, from_shiki, save_profile
 from app.workers.poster_sizes import measure_loop
 
 QUERY = """query($ids:[Int]) {
