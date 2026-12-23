@@ -391,7 +391,7 @@ class ResilientClient:
                     )
                     UPSTREAM_REQUESTS_TOTAL.labels(source=self.source, operation=operation, result="timeout").inc()
                     last_error = UpstreamTimeoutError(
-                        f"{operation} timed out after {settings.upstream_http_timeout_s:.1f}s: {exc}"
+                        f"{operation} timed out after {settings.upstream_http_timeout_s:.1f}s ({type(exc).__name__}): {exc}"
                     )
                     retry_after = None
                 except httpx.HTTPError as exc:
