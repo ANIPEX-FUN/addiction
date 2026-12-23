@@ -273,3 +273,8 @@ async def save_profile(session, anime_id, source, data, refs=None, fetched_at=No
         if additions:
             await session.execute(insert(AnimeTitle).values(additions).on_conflict_do_nothing())
     info = {k: data[k] for k in INFO if data.get(k) and not anime.info.get(k)}
+    if source in {"anilist", "jikan", "shikimori", "aniliberty"}:
+        key = "mal" if source == "jikan" else source
+        for metric in ("score", "votes"):
+            if data.get(metric) and (source != "shikimori" or not anime.info.get("score_shikimori")):
+                info[f"{metric}_{key}"] = data[metric]
