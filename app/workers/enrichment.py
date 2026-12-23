@@ -101,8 +101,11 @@ async def batch(factory, client, token):
         )
 
     now = datetime.now(UTC)
-    checked = Anime.info["enrichment_checked"].astext
+    checked = Anime.info["enrichment_v2"].astext
     async with factory() as session:
+        state = await session.get(SourceState, "anilist")
+        if state and (not state.enabled or (state.circuit_open_until and state.circuit_open_until > now)):
+            return False
         rows = (
             await session.execute(
                 select(
