@@ -134,3 +134,22 @@ async def replay(factory, low, high):
                 .limit(20)
             )
         ).all()
+    for row in rows:
+        try:
+            records = await asyncio.to_thread(list, parse(row.source, row.payload, row.source_url))
+            for external, data in records:
+                async with factory.begin() as session:
+                    aid = await session.scalar(
+                        select(AnimeExternalId.anime_id).where(
+                            AnimeExternalId.source == row.source, AnimeExternalId.external_id == external
+                        )
+                    )
+                    if aid:
+                        await save_profile(session, aid, row.source, data, fetched_at=row.fetched_at)
+                # Avoid bursts of concurrent writes with the live ingestion workers.
+                await asyncio.sleep(0.15)
+        except OperationalError:
+            # Retry this page after transient database failures, including lock timeouts.
+            raise
+        except Exception as exc:
+            logging.warning("Skipped metadata snapshot %s (%s)", row.id, type(exc).__name__)
