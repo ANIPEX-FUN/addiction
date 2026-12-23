@@ -162,8 +162,22 @@ async def batch(factory, client, token):
                 )
             if alternative:
                 await merge_catalog(session, row.id, "tmdb", poster=alternative)
-            await merge_info(session, row.id, {"enrichment_checked": now.isoformat()})
+            await merge_info(session, row.id, {"enrichment_v2": now.isoformat()})
     return True
+
+
+async def run_batches(factory, settings, provider):
+    async with httpx.AsyncClient(timeout=25, headers={"User-Agent": settings.upstream_user_agent}) as client:
+        while True:
+            try:
+                if provider == "shikimori":
+                    more = await shiki_batch(factory, client)
+                else:
+                    more = await batch(factory, client, settings.tmdb_token)
+                await asyncio.sleep(5 if more else 600)
+            except Exception:
+                logging.exception("%s catalog enrichment failed", provider)
+                await asyncio.sleep(90)
 
 
 async def main():
