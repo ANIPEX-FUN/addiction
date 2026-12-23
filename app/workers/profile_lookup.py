@@ -21,3 +21,7 @@ def key(value):
 def identify(source, rows, anime, ids):
     matches = {}
     names = {key(n) for n in [anime.title_ru, anime.title_en, anime.title_jp] if key(n)}
+    for row in rows:
+        bundle = normalize(source, row)
+        if not bundle:
+            continue
