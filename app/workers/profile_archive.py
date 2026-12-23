@@ -30,3 +30,20 @@ def parse(source, payload, url):
                 continue
             year = str(item.get("datePublished") or "")[:4]
             alt = strings(item.get("alternateName"))
+            yield (
+                match[1],
+                compact(
+                    dict(
+                        title_ru=clean(item.get("name")),
+                        title_en=alt[0] if alt else None,
+                        aliases=alt,
+                        kind={"Movie": "movie", "TVSeries": "tv"}.get(item.get("@type")),
+                        year=int(year) if year.isdecimal() else None,
+                        poster_url=item.get("image") if isinstance(item.get("image"), str) else None,
+                        genres=strings(item.get("genre")),
+                        description=clean(item.get("description")),
+                        language="ru",
+                    )
+                ),
+            )
+            return
