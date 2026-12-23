@@ -16,3 +16,8 @@ from app.ingestion.resilience import ResilientClient
 
 def key(value):
     return re.sub(r"[\W_]+", "", (value or "").casefold().replace("ё", "е"))
+
+
+def identify(source, rows, anime, ids):
+    matches = {}
+    names = {key(n) for n in [anime.title_ru, anime.title_en, anime.title_jp] if key(n)}
