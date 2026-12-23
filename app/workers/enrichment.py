@@ -187,17 +187,13 @@ async def main():
     engine = create_engine(settings)
     factory = create_session_factory(engine)
     try:
-        async with httpx.AsyncClient(timeout=15) as client:
-            while True:
-                try:
-                    more = await batch(factory, client, settings.tmdb_token)
-                    await asyncio.sleep(4 if more else 600)
-                except Exception:
-                    logging.exception("Catalogue enrichment failed")
-                    await asyncio.sleep(90)
+        async with asyncio.TaskGroup() as group:
+            group.create_task(measure_loop(factory, settings, tmdb))
+            group.create_task(studio_loop(factory, settings))
+            group.create_task(archive_loop(factory))
+            for provider in ("shikimori", "anilist"):
+                group.create_task(run_batches(factory, settings, provider))
     finally:
-        measurements.cancel()
-        await asyncio.gather(measurements, return_exceptions=True)
         await engine.dispose()
 
 
