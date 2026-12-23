@@ -18,3 +18,6 @@ OPERATIONS = (("kodik", "detail"), ("aniliberty", "anime.release"), ("animego", 
 def parse(source, payload, url):
     if source == "animego":
         match = animego.PATH.fullmatch(urlsplit(url or "").path)
+        if not match:
+            return
+        doc = animego.soup(payload)
