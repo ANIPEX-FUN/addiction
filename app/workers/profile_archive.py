@@ -158,3 +158,22 @@ async def replay(factory, low, high):
 
 async def archive_loop(factory):
     low = 0
+    while True:
+        try:
+            async with factory() as session:
+                high = await session.scalar(select(RawSnapshot.id).order_by(RawSnapshot.id.desc()).limit(1)) or 0
+            cursor = high
+            while cursor and cursor > low:
+                try:
+                    cursor = await replay(factory, low, cursor)
+                except OperationalError:
+                    logging.warning("Database unavailable during archive replay, retrying page")
+                    await asyncio.sleep(60)
+                    continue
+                await asyncio.sleep(1)
+            # Recheck an overlap for concurrent transactions committing out of order.
+            low = max(0, high - 100)
+            await asyncio.sleep(300)
+        except Exception:
+            logging.exception("Metadata replay failed")
+            await asyncio.sleep(60)
