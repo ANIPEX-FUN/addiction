@@ -11,3 +11,8 @@ from app.domain.freshness import utcnow
 from app.domain.models import Anime, AnimeExternalId, AnimeSection, Job, SourceState
 from app.ingestion.discovery import HOSTS, fetch, normalize
 from app.ingestion.profiles import clean, compact, save_profile, strings
+from app.ingestion.resilience import ResilientClient
+
+
+def key(value):
+    return re.sub(r"[\W_]+", "", (value or "").casefold().replace("ё", "е"))
