@@ -13,13 +13,50 @@ from app.domain.models import Anime, AnimeExternalId, AnimeSection, SourceState
 from app.ingestion.mirror import merge_catalog, merge_info
 from app.ingestion.profiles import from_anilist, from_shiki, save_profile
 from app.workers.poster_sizes import measure_loop
+from app.workers.studios import studio_loop
 
-QUERY = """query($ids:[Int]) {
- Page(perPage:25) { media(type:ANIME,idMal_in:$ids) {
- idMal countryOfOrigin genres title { romaji english native } startDate { year }
- coverImage { extraLarge } tags { name rank isMediaSpoiler }
- } }
-}"""
+QUERY = """query($ids:[Int]) {Page(perPage:25){media(type:ANIME,idMal_in:$ids){id idMal title{romaji english native} synonyms description(asHtml:false) countryOfOrigin format status season seasonYear nextAiringEpisode{airingAt episode} episodes duration startDate{year month day} endDate{year month day} bannerImage coverImage{extraLarge color} genres tags{name rank isMediaSpoiler} studios(isMain:true){nodes{id name}} source siteUrl externalLinks{site url type} trailer{id site thumbnail} averageScore popularity favourites stats{scoreDistribution{amount}} relations{edges{relationType node{id idMal type title{romaji}}}} staff(perPage:20,sort:RELEVANCE){edges{role node{id name{full} image{large}}}} characters(perPage:20,sort:[ROLE,RELEVANCE]){edges{role node{id name{full} image{large}} voiceActors(language:JAPANESE){id name{full} image{large}}}}}}}"""
+SHIKI = """{animes(ids:"IDS",limit:12){id malId name russian english japanese synonyms kind status rating episodes episodesAired duration score description franchise airedOn{year month day} releasedOn{year month day} poster{originalUrl} genres{name russian} studios{id name} screenshots{originalUrl x332Url} videos{id url name kind} characterRoles{rolesEn character{id name russian}} personRoles{rolesEn rolesRu person{id name russian}} related{relationKind anime{id name russian}}}}"""
+
+
+async def shiki_batch(factory, client):
+    now = datetime.now(UTC)
+    async with factory() as session:
+        state = await session.get(SourceState, "shikimori")
+        if state and (not state.enabled or (state.circuit_open_until and state.circuit_open_until > now)):
+            return False
+        rows = (
+            await session.execute(
+                select(AnimeExternalId.anime_id, AnimeExternalId.external_id)
+                .outerjoin(
+                    AnimeSection,
+                    (AnimeSection.anime_id == AnimeExternalId.anime_id) & (AnimeSection.section == "profile:shikimori"),
+                )
+                .where(
+                    AnimeExternalId.source == "shikimori",
+                    or_(AnimeSection.fetched_at.is_(None), AnimeSection.fetched_at < now - timedelta(days=14)),
+                )
+                .order_by(AnimeExternalId.anime_id)
+                .limit(12)
+            )
+        ).all()
+    if not rows:
+        return False
+    ids = ",".join(sid for _, sid in rows if sid.isdecimal())
+    result = await client.post("https://shikimori.io/api/graphql", json={"query": SHIKI.replace("IDS", ids)})
+    result.raise_for_status()
+    payload = result.json()
+    if payload.get("errors"):
+        raise ValueError("Invalid Shikimori response")
+    found = {str(m["id"]): m for m in payload["data"]["animes"]}
+    for aid, sid in rows:
+        media = found.get(sid)
+        async with factory.begin() as session:
+            profile = from_shiki(media) if media else {}
+            refs = {"mal": media.get("malId")} if media else {}
+            if not await save_profile(session, aid, "shikimori", profile, refs, now):
+                await save_profile(session, aid, "shikimori", profile, fetched_at=now)
+    return True
 
 
 def matches(row, media):
