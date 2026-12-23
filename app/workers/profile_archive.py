@@ -76,3 +76,5 @@ def parse(source, payload, url):
             group = row.get("shikimori_id") or row.get("id")
             if not data or group in seen or not row.get("id"):
                 continue
+            seen.add(group)
+            f = kodik.normalize({"results": [row]})[0].anime.fields
