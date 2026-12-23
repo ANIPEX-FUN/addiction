@@ -260,3 +260,6 @@ async def save_profile(session, anime_id, source, data, refs=None, fetched_at=No
         if key in {"episodes_total", "episode_duration", "year"} and (type(value) is not int or not 0 < value < 32768):
             continue
         setattr(anime, key, value)
+    if not anime.studios and data.get("studios"):
+        anime.studios = data["studios"]
+    aliases = strings([*(data.get("aliases") or []), data.get("title_en"), data.get("title_jp"), data.get("title_ru")])
