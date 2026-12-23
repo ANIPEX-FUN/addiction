@@ -21,3 +21,10 @@ def parse(source, payload, url):
         if not match:
             return
         doc = animego.soup(payload)
+        for script in doc.select('script[type="application/ld+json"]'):
+            try:
+                item = json.loads(script.get_text())
+            except ValueError:
+                continue
+            if not isinstance(item, dict) or item.get("@type") not in ("Movie", "TVSeries", "TVSeason", "CreativeWork"):
+                continue
