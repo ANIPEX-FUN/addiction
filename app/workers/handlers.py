@@ -685,9 +685,13 @@ DEFAULT_HANDLERS: dict[str, dict[str, Callable[[WorkerContext, Job], Awaitable[N
 
 def register_default_handlers() -> None:
     """Register built-in jobs without overriding custom test handlers."""
+    from app.ingestion.discovery import HOSTS, discover
     from app.workers.media import animego_job, kodik_job, resolve_links
     from app.workers.queue import SOURCE_JOB_KINDS
 
+    for source in HOSTS:
+        DEFAULT_HANDLERS[source] = {"remote_search": discover}
+    DEFAULT_HANDLERS["jikan"]["sync_section"] = sync_section
     for source, handler in (("animego", animego_job), ("kodik", kodik_job), ("links", resolve_links)):
         DEFAULT_HANDLERS[source] = dict.fromkeys(SOURCE_JOB_KINDS[source], handler)
     from app.workers.registry import handlers_for
