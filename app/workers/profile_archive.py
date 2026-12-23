@@ -47,3 +47,6 @@ def parse(source, payload, url):
                 ),
             )
             return
+    elif source == "aniliberty":
+        normalized = aniliberty.normalize_release(payload).anime
+        f = normalized.fields
