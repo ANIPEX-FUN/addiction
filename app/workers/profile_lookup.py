@@ -9,3 +9,5 @@ from sqlalchemy import or_, select
 
 from app.domain.freshness import utcnow
 from app.domain.models import Anime, AnimeExternalId, AnimeSection, Job, SourceState
+from app.ingestion.discovery import HOSTS, fetch, normalize
+from app.ingestion.profiles import clean, compact, save_profile, strings
