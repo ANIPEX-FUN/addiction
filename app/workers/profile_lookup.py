@@ -6,3 +6,6 @@ import re
 from datetime import timedelta
 
 from sqlalchemy import or_, select
+
+from app.domain.freshness import utcnow
+from app.domain.models import Anime, AnimeExternalId, AnimeSection, Job, SourceState
