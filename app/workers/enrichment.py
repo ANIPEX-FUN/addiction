@@ -181,10 +181,11 @@ async def run_batches(factory, settings, provider):
 
 
 async def main():
+    from app.workers.profile_archive import archive_loop
+
     settings = get_settings()
     engine = create_engine(settings)
     factory = create_session_factory(engine)
-    measurements = asyncio.create_task(measure_loop(factory, settings, tmdb))
     try:
         async with httpx.AsyncClient(timeout=15) as client:
             while True:
