@@ -153,3 +153,8 @@ async def replay(factory, low, high):
             raise
         except Exception as exc:
             logging.warning("Skipped metadata snapshot %s (%s)", row.id, type(exc).__name__)
+    return rows[-1].id - 1 if rows else None
+
+
+async def archive_loop(factory):
+    low = 0
