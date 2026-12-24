@@ -132,3 +132,12 @@ async def lookup_one(context, client, cursor):
         if not await save_profile(session, anime.id, source, data, refs, now):
             refs = {}
             await save_profile(session, anime.id, source, {}, fetched_at=now)
+        if source == "anilist" and refs.get("mal"):
+            # A newly confirmed MAL ID enables the richer batched AniList query.
+            from sqlalchemy import update
+
+            await session.execute(
+                update(Anime)
+                .where(Anime.id == anime.id)
+                .values(info=Anime.info.op("-")("enrichment_v2"), updated_at=Anime.updated_at)
+            )
