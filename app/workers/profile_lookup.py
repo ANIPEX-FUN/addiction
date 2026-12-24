@@ -160,3 +160,5 @@ async def lookup_loop(context):
                 delay = await lookup_one(context, client, cursor)
             except Exception as exc:
                 logging.warning("Metadata lookup failed for %s (%s)", context.source, type(exc).__name__)
+                delay = 180
+            await asyncio.sleep(delay)
