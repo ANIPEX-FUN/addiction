@@ -19,3 +19,12 @@ async def repair(factory, persist=False):
     cursor = 0
     async with factory() as session:
         end = await session.scalar(select(func.max(Anime.id))) or 0
+    while cursor < end:
+        async with factory.begin() as session:
+            stmt = (
+                select(Anime.id, Anime.year, Anime.status, Anime.released_on, Anime.info)
+                .where(Anime.id > cursor, Anime.id <= end)
+                .order_by(Anime.id)
+                .limit(100)
+            )
+            rows = (await session.execute(stmt.with_for_update() if persist else stmt)).all()
