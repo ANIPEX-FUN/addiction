@@ -31,3 +31,5 @@ async def repair(factory, persist=False):
             if not rows:
                 break
             cursor = rows[-1].id
+            fields = ("year", "aired_on", "released_on", "status")
+            profiles = {}
