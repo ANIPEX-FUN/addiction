@@ -43,3 +43,17 @@ def identify(source, rows, anime, ids):
         return {}, {}
     _, row, bundle, refs = chosen[0]
     profile = compact(bundle.anime.fields)
+    profile["aliases"] = strings(t.title for t in bundle.anime.titles)
+    if source == "jikan":
+        profile.update(
+            language="en",
+            description=clean(row.get("synopsis")),
+            score=row.get("score"),
+            votes=row.get("scored_by"),
+            source_material=row.get("source"),
+            episodes_total=row.get("episodes"),
+            popularity=row.get("popularity"),
+            favorites=row.get("favorites"),
+            genres=strings(x.get("name") for x in row.get("genres") or []),
+            studios=strings(x.get("name") for x in row.get("studios") or []),
+        )
