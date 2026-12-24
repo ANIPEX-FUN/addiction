@@ -79,3 +79,5 @@ async def repair(factory, persist=False):
 async def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", action="store_true")
+    args = parser.parse_args()
+    engine = create_engine(get_settings())
