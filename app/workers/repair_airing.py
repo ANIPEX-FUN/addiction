@@ -66,3 +66,9 @@ async def repair(factory, persist=False):
                     if getattr(anime, key) != getattr(r, key):
                         changes[key] = getattr(anime, key)
                         counts[key] += 1
+                if changes:
+                    if persist:
+                        await session.execute(
+                            update(Anime).where(Anime.id == r.id).values(**changes, updated_at=Anime.updated_at)
+                        )
+                    counts["rows"] += 1
