@@ -49,3 +49,5 @@ async def repair(factory, persist=False):
                         counts["liberty_profiles"] += 1
                         if persist:
                             record = await session.get(AnimeSection, (p.anime_id, p.section))
+                            record.data = {**record.data, "status": "anons"}
+                    continue
