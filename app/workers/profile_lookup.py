@@ -79,3 +79,8 @@ def identify(source, rows, anime, ids):
             score=row["rating"].get("average") if isinstance(row.get("rating"), dict) else None,
         )
     return compact(profile), refs
+
+
+async def lookup_one(context, client, cursor):
+    source = context.source
+    now = utcnow()
