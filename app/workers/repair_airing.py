@@ -43,3 +43,9 @@ async def repair(factory, persist=False):
             ):
                 source = p.section.split(":")[1]
                 data = {k: getattr(p, k) for k in fields}
+                if source == "aniliberty":
+                    # Old snapshots inferred completion from two false flags. Do not replay that inference.
+                    if (data["year"] or 0) > today.year and data["status"] != "anons":
+                        counts["liberty_profiles"] += 1
+                        if persist:
+                            record = await session.get(AnimeSection, (p.anime_id, p.section))
