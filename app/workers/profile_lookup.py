@@ -41,3 +41,5 @@ def identify(source, rows, anime, ids):
     chosen = [v for v in matches.values() if v[0]] or list(matches.values())
     if len(chosen) != 1:
         return {}, {}
+    _, row, bundle, refs = chosen[0]
+    profile = compact(bundle.anime.fields)
