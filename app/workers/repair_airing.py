@@ -72,3 +72,5 @@ async def repair(factory, persist=False):
                             update(Anime).where(Anime.id == r.id).values(**changes, updated_at=Anime.updated_at)
                         )
                     counts["rows"] += 1
+        await asyncio.sleep(0.05)
+    return dict(counts)
