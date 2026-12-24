@@ -147,3 +147,16 @@ async def lookup_one(context, client, cursor):
 async def lookup_loop(context):
     if context.source == "anilib" and not context.settings.anilib_token:
         return
+    async with ResilientClient(
+        source=context.source,
+        base_url=context.settings.jikan_base_url if context.source == "jikan" else HOSTS[context.source],
+        settings=context.settings,
+        session_factory=context.session_factory,
+        transport=context.transport,
+    ) as client:
+        cursor = {context.source: 0}
+        while True:
+            try:
+                delay = await lookup_one(context, client, cursor)
+            except Exception as exc:
+                logging.warning("Metadata lookup failed for %s (%s)", context.source, type(exc).__name__)
