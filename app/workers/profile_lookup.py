@@ -93,3 +93,10 @@ async def lookup_one(context, client, cursor):
             select(Job.id).where(Job.source == source, Job.state.in_(("queued", "running"))).limit(1)
         ):
             return 10
+        stmt = (
+            select(Anime.id, Anime.year, Anime.title_ru, Anime.title_en, Anime.title_jp, Anime.kind)
+            .outerjoin(AnimeSection, (AnimeSection.anime_id == Anime.id) & (AnimeSection.section == section))
+            .where(or_(AnimeSection.fetched_at.is_(None), AnimeSection.fetched_at < now - timedelta(days=30)))
+        )
+        if source == "jikan":
+            stmt = stmt.where(Anime.id.in_(select(AnimeExternalId.anime_id).where(AnimeExternalId.source == "mal")))
