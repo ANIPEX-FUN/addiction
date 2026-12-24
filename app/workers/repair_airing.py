@@ -11,3 +11,8 @@ from app.core.db import create_engine, create_session_factory
 from app.domain.airing import PRIORITY, apply_airing
 from app.domain.freshness import utcnow
 from app.domain.models import Anime, AnimeSection
+
+
+async def repair(factory, persist=False):
+    today = utcnow().date()
+    counts = Counter()
