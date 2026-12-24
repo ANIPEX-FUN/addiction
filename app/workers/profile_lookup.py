@@ -107,3 +107,6 @@ async def lookup_one(context, client, cursor):
                 .exists()
             )
         anime = (await session.execute(stmt.where(Anime.id > cursor[source]).order_by(Anime.id).limit(1))).first()
+        if not anime:
+            cursor[source] = 0
+            return 600
