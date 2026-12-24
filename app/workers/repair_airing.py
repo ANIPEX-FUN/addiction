@@ -74,3 +74,8 @@ async def repair(factory, persist=False):
                     counts["rows"] += 1
         await asyncio.sleep(0.05)
     return dict(counts)
+
+
+async def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--apply", action="store_true")
