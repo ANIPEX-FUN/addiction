@@ -81,3 +81,11 @@ async def main():
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
     engine = create_engine(get_settings())
+    try:
+        print(await repair(create_session_factory(engine), args.apply))
+    finally:
+        await engine.dispose()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
