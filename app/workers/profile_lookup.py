@@ -57,3 +57,6 @@ def identify(source, rows, anime, ids):
             genres=strings(x.get("name") for x in row.get("genres") or []),
             studios=strings(x.get("name") for x in row.get("studios") or []),
         )
+    if source in ("anixart", "dreamcast"):
+        duration = str(row.get("duration") or "")
+        episodes = str(row.get("episodes_total") or row.get("series") or "")
