@@ -141,3 +141,9 @@ async def lookup_one(context, client, cursor):
                 .where(Anime.id == anime.id)
                 .values(info=Anime.info.op("-")("enrichment_v2"), updated_at=Anime.updated_at)
             )
+    return 10 if rows else 3
+
+
+async def lookup_loop(context):
+    if context.source == "anilib" and not context.settings.anilib_token:
+        return
