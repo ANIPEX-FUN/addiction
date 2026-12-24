@@ -128,3 +128,7 @@ async def lookup_one(context, client, cursor):
     elif name and (anime.year or source in ids):
         rows = await fetch(client, source, name, context.settings.anilib_token)
     data, refs = identify(source, rows, anime, ids)
+    async with context.session_factory.begin() as session:
+        if not await save_profile(session, anime.id, source, data, refs, now):
+            refs = {}
+            await save_profile(session, anime.id, source, {}, fetched_at=now)
