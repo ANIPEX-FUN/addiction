@@ -54,3 +54,6 @@ async def repair(factory, persist=False):
                 profiles.setdefault(p.anime_id, {})[source] = data
             for r in rows:
                 anime = Anime(year=r.year, status=r.status, info=r.info, released_on=r.released_on)
+                sources = profiles.get(r.id, {})
+                # Don't replay an old snapshot over a field already refreshed by a live worker.
+                owners = r.info.get("airing_sources", {})
