@@ -87,3 +87,9 @@ async def lookup_one(context, client, cursor):
     section = "profile:" + source
     async with context.session_factory() as session:
         state = await session.get(SourceState, source)
+        if not state or not state.enabled or (state.circuit_open_until and state.circuit_open_until > now):
+            return 300
+        if await session.scalar(
+            select(Job.id).where(Job.source == source, Job.state.in_(("queued", "running"))).limit(1)
+        ):
+            return 10
