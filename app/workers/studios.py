@@ -5,3 +5,6 @@ import logging
 from datetime import date, datetime, timedelta
 from io import BytesIO
 from urllib.parse import urlsplit
+
+import httpx
+from bs4 import BeautifulSoup
