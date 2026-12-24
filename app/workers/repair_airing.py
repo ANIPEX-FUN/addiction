@@ -60,3 +60,5 @@ async def repair(factory, persist=False):
                 for source in sorted(sources, key=PRIORITY.get, reverse=True):
                     data = {k: v for k, v in sources[source].items() if owners.get(k) != source}
                     apply_airing(anime, source, data, today)
+                apply_airing(anime, "", {}, today)
+                changes = {}
