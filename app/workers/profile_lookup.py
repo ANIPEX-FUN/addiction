@@ -38,3 +38,6 @@ def identify(source, rows, anime, ids):
             if not any(key(t.title) in names for t in bundle.anime.titles):
                 continue
         matches[refs[source]] = (exact, row, bundle, refs)
+    chosen = [v for v in matches.values() if v[0]] or list(matches.values())
+    if len(chosen) != 1:
+        return {}, {}
