@@ -122,3 +122,6 @@ async def lookup_one(context, client, cursor):
         )
     name = (anime.title_en or anime.title_ru) if source == "anilist" else (anime.title_ru or anime.title_en)
     rows = []
+    if source == "jikan" and ids["mal"].isdecimal():
+        result = await client.request_json("GET", f"/v4/anime/{int(ids['mal'])}/full", operation="anime.metadata")
+        rows = [result.payload["data"]]
