@@ -51,3 +51,6 @@ async def repair(factory, persist=False):
                             record = await session.get(AnimeSection, (p.anime_id, p.section))
                             record.data = {**record.data, "status": "anons"}
                     continue
+                profiles.setdefault(p.anime_id, {})[source] = data
+            for r in rows:
+                anime = Anime(year=r.year, status=r.status, info=r.info, released_on=r.released_on)
