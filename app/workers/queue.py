@@ -80,6 +80,11 @@ SOURCE_JOB_KINDS: dict[str, frozenset[str]] = {
             "backfill",
         }
     ),
+    "anilib": frozenset({"remote_search"}),
+    "anilist": frozenset({"remote_search"}),
+    "jikan": frozenset({"remote_search", "sync_section"}),
+    "anixart": frozenset({"remote_search"}),
+    "dreamcast": frozenset({"remote_search"}),
     "links": frozenset({"resolve_stream"}),
 }
 
