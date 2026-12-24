@@ -28,3 +28,6 @@ async def repair(factory, persist=False):
                 .limit(100)
             )
             rows = (await session.execute(stmt.with_for_update() if persist else stmt)).all()
+            if not rows:
+                break
+            cursor = rows[-1].id
