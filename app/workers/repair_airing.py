@@ -62,3 +62,7 @@ async def repair(factory, persist=False):
                     apply_airing(anime, source, data, today)
                 apply_airing(anime, "", {}, today)
                 changes = {}
+                for key in ("year", "status", "released_on", "info"):
+                    if getattr(anime, key) != getattr(r, key):
+                        changes[key] = getattr(anime, key)
+                        counts[key] += 1
