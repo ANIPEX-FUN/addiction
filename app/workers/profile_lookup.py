@@ -35,3 +35,6 @@ def identify(source, rows, anime, ids):
                 continue
             if anime.kind and fields.get("kind") and anime.kind != fields["kind"]:
                 continue
+            if not any(key(t.title) in names for t in bundle.anime.titles):
+                continue
+        matches[refs[source]] = (exact, row, bundle, refs)
