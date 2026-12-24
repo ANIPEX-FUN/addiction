@@ -8,3 +8,5 @@ from urllib.parse import urlsplit
 
 import httpx
 from bs4 import BeautifulSoup
+from PIL import Image
+from sqlalchemy import select, update
