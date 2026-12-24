@@ -3,3 +3,5 @@
 import asyncio
 import logging
 from datetime import date, datetime, timedelta
+from io import BytesIO
+from urllib.parse import urlsplit
