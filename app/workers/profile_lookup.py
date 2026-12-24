@@ -110,3 +110,13 @@ async def lookup_one(context, client, cursor):
         if not anime:
             cursor[source] = 0
             return 600
+        cursor[source] = anime.id
+        ids = dict(
+            (
+                await session.execute(
+                    select(AnimeExternalId.source, AnimeExternalId.external_id).where(
+                        AnimeExternalId.anime_id == anime.id
+                    )
+                )
+            ).all()
+        )
