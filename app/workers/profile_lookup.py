@@ -84,3 +84,6 @@ def identify(source, rows, anime, ids):
 async def lookup_one(context, client, cursor):
     source = context.source
     now = utcnow()
+    section = "profile:" + source
+    async with context.session_factory() as session:
+        state = await session.get(SourceState, source)
