@@ -57,3 +57,6 @@ async def repair(factory, persist=False):
                 sources = profiles.get(r.id, {})
                 # Don't replay an old snapshot over a field already refreshed by a live worker.
                 owners = r.info.get("airing_sources", {})
+                for source in sorted(sources, key=PRIORITY.get, reverse=True):
+                    data = {k: v for k, v in sources[source].items() if owners.get(k) != source}
+                    apply_airing(anime, source, data, today)
