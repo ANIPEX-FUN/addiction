@@ -120,3 +120,5 @@ async def lookup_one(context, client, cursor):
                 )
             ).all()
         )
+    name = (anime.title_en or anime.title_ru) if source == "anilist" else (anime.title_ru or anime.title_en)
+    rows = []
