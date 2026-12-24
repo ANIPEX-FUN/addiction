@@ -16,3 +16,6 @@ from app.domain.models import Anime, AnimeSection
 async def repair(factory, persist=False):
     today = utcnow().date()
     counts = Counter()
+    cursor = 0
+    async with factory() as session:
+        end = await session.scalar(select(func.max(Anime.id))) or 0
