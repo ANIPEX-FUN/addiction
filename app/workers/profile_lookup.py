@@ -125,3 +125,6 @@ async def lookup_one(context, client, cursor):
     if source == "jikan" and ids["mal"].isdecimal():
         result = await client.request_json("GET", f"/v4/anime/{int(ids['mal'])}/full", operation="anime.metadata")
         rows = [result.payload["data"]]
+    elif name and (anime.year or source in ids):
+        rows = await fetch(client, source, name, context.settings.anilib_token)
+    data, refs = identify(source, rows, anime, ids)
