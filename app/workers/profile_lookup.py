@@ -60,3 +60,16 @@ def identify(source, rows, anime, ids):
     if source in ("anixart", "dreamcast"):
         duration = str(row.get("duration") or "")
         episodes = str(row.get("episodes_total") or row.get("series") or "")
+        genres = row.get("genres")
+        profile.update(
+            language="ru",
+            description=clean(row.get("description")),
+            episode_duration=int(duration) if duration.isdecimal() else None,
+            episodes_total=int(episodes) if episodes.isdecimal() else None,
+            genres=strings(genres.split(",") if isinstance(genres, str) else genres),
+            studios=strings(row.get("studio")),
+            directors=strings(row.get("director")),
+            country=row.get("country") if isinstance(row.get("country"), str) else None,
+            score=row.get("grade") or row.get("rating"),
+            votes=row.get("vote_count"),
+        )
