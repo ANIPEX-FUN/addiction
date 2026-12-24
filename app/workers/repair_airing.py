@@ -9,3 +9,5 @@ from sqlalchemy import func, select, update
 from app.core.config import get_settings
 from app.core.db import create_engine, create_session_factory
 from app.domain.airing import PRIORITY, apply_airing
+from app.domain.freshness import utcnow
+from app.domain.models import Anime, AnimeSection
