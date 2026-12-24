@@ -100,3 +100,10 @@ async def lookup_one(context, client, cursor):
         )
         if source == "jikan":
             stmt = stmt.where(Anime.id.in_(select(AnimeExternalId.anime_id).where(AnimeExternalId.source == "mal")))
+        elif source == "anilist":
+            stmt = stmt.where(
+                ~select(AnimeExternalId.anime_id)
+                .where(AnimeExternalId.anime_id == Anime.id, AnimeExternalId.source.in_(("mal", "shikimori")))
+                .exists()
+            )
+        anime = (await session.execute(stmt.where(Anime.id > cursor[source]).order_by(Anime.id).limit(1))).first()
