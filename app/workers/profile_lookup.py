@@ -73,3 +73,9 @@ def identify(source, rows, anime, ids):
             score=row.get("grade") or row.get("rating"),
             votes=row.get("vote_count"),
         )
+    if source == "anilib":
+        profile.update(
+            age_rating=row["ageRestriction"].get("label") if isinstance(row.get("ageRestriction"), dict) else None,
+            score=row["rating"].get("average") if isinstance(row.get("rating"), dict) else None,
+        )
+    return compact(profile), refs
