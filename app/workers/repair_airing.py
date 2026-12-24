@@ -33,3 +33,13 @@ async def repair(factory, persist=False):
             cursor = rows[-1].id
             fields = ("year", "aired_on", "released_on", "status")
             profiles = {}
+            for p in await session.execute(
+                select(
+                    AnimeSection.anime_id, AnimeSection.section, *(AnimeSection.data[k].label(k) for k in fields)
+                ).where(
+                    AnimeSection.anime_id.in_([r.id for r in rows]),
+                    AnimeSection.section.in_(["profile:" + s for s in PRIORITY]),
+                )
+            ):
+                source = p.section.split(":")[1]
+                data = {k: getattr(p, k) for k in fields}
