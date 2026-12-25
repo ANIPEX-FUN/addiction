@@ -95,3 +95,6 @@ async def producer(client, row, endpoint=JIKAN):
     response = await client.get(f"{endpoint}/{mal_id}/full")
     response.raise_for_status()
     data = response.json()["data"]
+    if data["mal_id"] != mal_id:
+        raise ValueError("Unexpected studio ID")
+    return data
