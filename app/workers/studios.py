@@ -38,3 +38,6 @@ class StudioSource:
             except httpx.TransportError:
                 logging.warning("Jikan unavailable, switching to Shikimori for 15 minutes")
                 self.retry_at = utcnow() + timedelta(minutes=15)
+        if not self.directory:
+            response = await client.get("https://shikimori.io/api/studios")
+            response.raise_for_status()
