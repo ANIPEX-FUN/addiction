@@ -59,3 +59,5 @@ def parse_company(html, studio):
     title = page.select_one("h1.title-name")
     if not title or title.get_text(strip=True).casefold() != studio["name"].strip().casefold():
         return None
+    data = {"mal_id": studio["id"]}
+    image = studio.get("image") or ""
