@@ -168,6 +168,15 @@ services:
 
   worker-shikimori:
     <<: *worker-base
+    networks: [edge, backend, jikan_net]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+      jikan: {condition: service_started}
+    environment:
+      <<: *app-env
+      ADDICTION_JIKAN_BASE_URL: "${ADDICTION_JIKAN_BASE_URL:-http://jikan:8080}"
+      ADDICTION_DB_STATEMENT_TIMEOUT_MS: 6000
     command: ["python", "-m", "app.workers.main", "--source", "shikimori"]
 
   worker-animego:
@@ -192,7 +201,7 @@ services:
           create_host_path: false
     command: ["python", "-m", "app.workers.main", "--source", "kodik"]
 
-  worker-enrichment:
+  worker-anilib:
     <<: *worker-base
     environment:
       <<: *app-env
