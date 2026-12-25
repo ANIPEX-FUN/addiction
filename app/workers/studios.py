@@ -91,3 +91,5 @@ async def producer(client, row, endpoint=JIKAN):
         }
         if len(matches) != 1:
             return None
+        mal_id = matches.pop()
+    response = await client.get(f"{endpoint}/{mal_id}/full")
