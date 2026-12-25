@@ -107,3 +107,8 @@ def to_webp(raw):
         image.thumbnail((768, 768))
         output = BytesIO()
         image.convert("RGBA").save(output, "WEBP", quality=90)
+        return output.getvalue()
+
+
+async def download_logo(client, url):
+    parts = urlsplit(url)
