@@ -119,3 +119,6 @@ async def download_logo(client, url):
         response.raise_for_status()
         async for chunk in response.aiter_bytes(16384):
             raw.extend(chunk)
+            if len(raw) > 2_000_000:
+                raise ValueError("Oversized studio logo")
+    return await asyncio.to_thread(to_webp, raw)
