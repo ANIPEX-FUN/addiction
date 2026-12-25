@@ -187,3 +187,8 @@ async def refresh_one(factory, client, settings, source=None):
     values["next_sync_at"] = now + (timedelta(days=1) if retry else timedelta(days=30 if data else 7))
     async with factory.begin() as session:
         await session.execute(update(Studio).where(Studio.id == row.id).values(**values))
+    return True
+
+
+async def studio_loop(factory, settings):
+    source = StudioSource(settings.jikan_base_url)
