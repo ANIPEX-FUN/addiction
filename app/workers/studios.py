@@ -160,3 +160,7 @@ async def refresh_one(factory, client, settings, source=None):
         values["mal_id"] = data["mal_id"]
         if data.get("established"):
             values["established"] = date.fromisoformat(data["established"][:10])
+        for link in data.get("external") or []:
+            url = link.get("url") or ""
+            if "official" in (link.get("name") or "").lower() and url.startswith(("https://", "http://")):
+                values["website"] = url
