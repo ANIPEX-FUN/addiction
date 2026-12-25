@@ -49,3 +49,5 @@ class StudioSource:
         candidate = int(studio["id"])
         if row.mal_id and candidate != row.mal_id:
             return None
+        response = await client.get(f"https://myanimelist.net/anime/producer/{candidate}")
+        response.raise_for_status()
