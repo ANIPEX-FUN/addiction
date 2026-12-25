@@ -150,3 +150,7 @@ async def refresh_one(factory, client, settings, source=None):
         ).first()
         if not row:
             return False
+        # A crashed worker or an unavailable provider should not block the queue.
+        await session.execute(update(Studio).where(Studio.id == row.id).values(next_sync_at=now + timedelta(hours=1)))
+
+    data = await (source or StudioSource(settings.jikan_base_url)).fetch(client, row)
