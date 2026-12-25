@@ -128,3 +128,5 @@ async def translate(client, settings, description):
     payload = {"q": description, "source": "en", "target": "ru", "format": "text"}
     if settings.studio_translate_key:
         payload["api_key"] = settings.studio_translate_key
+    response = await client.post(settings.studio_translate_url, json=payload)
+    response.raise_for_status()
