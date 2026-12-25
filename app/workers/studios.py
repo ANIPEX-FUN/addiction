@@ -46,3 +46,6 @@ class StudioSource:
         if len(matches) != 1:
             return None
         studio = matches[0]
+        candidate = int(studio["id"])
+        if row.mal_id and candidate != row.mal_id:
+            return None
