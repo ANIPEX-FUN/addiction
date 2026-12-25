@@ -105,3 +105,5 @@ def to_webp(raw):
         if image.width * image.height > 4000000:
             raise ValueError("Oversized studio logo")
         image.thumbnail((768, 768))
+        output = BytesIO()
+        image.convert("RGBA").save(output, "WEBP", quality=90)
