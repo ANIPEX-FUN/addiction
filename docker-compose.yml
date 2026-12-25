@@ -22,6 +22,7 @@ x-app-env: &app-env
   ADDICTION_REDIS_SOCKET_TIMEOUT_MS: 100
   ADDICTION_REDIS_CONNECT_TIMEOUT_MS: 100
   ADDICTION_WORKER_METRICS_PORT: 9101
+  ADDICTION_PROFILE_SYNC_ENABLED: "${ADDICTION_PROFILE_SYNC_ENABLED:-true}"
 
 # .env необязателен: без него используются значения по умолчанию из compose.
 x-env-file: &env-file
@@ -141,6 +142,25 @@ services:
     networks:
       - backend
     command: ["python", "-m", "app.workers.scheduler"]
+
+  jikan:
+    build: ./deploy/jikan
+    image: addiction-jikan:local
+    restart: unless-stopped
+    networks: [jikan_net]
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(file_get_contents('http://127.0.0.1:8080/health') ? 0 : 1);"]
+      interval: 30s
+      start_interval: 2s
+      start_period: 8s
+      timeout: 10s
+      retries: 3
 
   worker-aniliberty:
     <<: *worker-base
