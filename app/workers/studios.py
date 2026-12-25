@@ -122,3 +122,9 @@ async def download_logo(client, url):
             if len(raw) > 2_000_000:
                 raise ValueError("Oversized studio logo")
     return await asyncio.to_thread(to_webp, raw)
+
+
+async def translate(client, settings, description):
+    payload = {"q": description, "source": "en", "target": "ru", "format": "text"}
+    if settings.studio_translate_key:
+        payload["api_key"] = settings.studio_translate_key
