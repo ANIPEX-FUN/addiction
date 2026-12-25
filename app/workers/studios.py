@@ -135,3 +135,18 @@ async def translate(client, settings, description):
 
 async def refresh_one(factory, client, settings, source=None):
     now = utcnow()
+    async with factory.begin() as session:
+        row = (
+            await session.execute(
+                select(Studio.id, Studio.name, Studio.mal_id, Studio.description, Studio.description_ru)
+                .where(
+                    Studio.next_sync_at <= now,
+                    select(AnimeStudio.anime_id).where(AnimeStudio.studio_id == Studio.id).exists(),
+                )
+                .order_by(Studio.next_sync_at, Studio.id)
+                .limit(1)
+                .with_for_update(skip_locked=True)
+            )
+        ).first()
+        if not row:
+            return False
