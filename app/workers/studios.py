@@ -130,3 +130,8 @@ async def translate(client, settings, description):
         payload["api_key"] = settings.studio_translate_key
     response = await client.post(settings.studio_translate_url, json=payload)
     response.raise_for_status()
+    return response.json()["translatedText"].strip()
+
+
+async def refresh_one(factory, client, settings, source=None):
+    now = utcnow()
