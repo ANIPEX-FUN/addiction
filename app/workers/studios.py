@@ -76,3 +76,8 @@ def parse_company(html, studio):
     site = page.select_one(".user-profile-sns .fa-link + a[href]")
     if site:
         data["external"] = [{"name": "Official Site", "url": site["href"].strip()}]
+    return data
+
+
+async def producer(client, row, endpoint=JIKAN):
+    mal_id = row.mal_id
