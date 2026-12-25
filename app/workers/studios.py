@@ -23,3 +23,12 @@ class StudioSource:
     def __init__(self, base_url="https://api.jikan.moe"):
         self.producers = base_url.rstrip("/") + "/v4/producers"
         self.retry_at = None
+        self.directory = []
+
+    async def fetch(self, client, row):
+        if not self.retry_at or utcnow() >= self.retry_at:
+            try:
+                return await producer(client, row, self.producers)
+            except httpx.HTTPStatusError as exc:
+                if exc.response.status_code not in (404, 429) and exc.response.status_code < 500:
+                    raise
