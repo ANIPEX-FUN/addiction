@@ -84,3 +84,10 @@ async def producer(client, row, endpoint=JIKAN):
     if not mal_id:
         response = await client.get(endpoint, params={"q": row.name})
         response.raise_for_status()
+        matches = {
+            p["mal_id"]
+            for p in response.json()["data"]
+            if any((t.get("title") or "").strip().casefold() == row.name.casefold() for t in p["titles"])
+        }
+        if len(matches) != 1:
+            return None
