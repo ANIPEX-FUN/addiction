@@ -41,3 +41,5 @@ class StudioSource:
         if not self.directory:
             response = await client.get("https://shikimori.io/api/studios")
             response.raise_for_status()
+            self.directory = response.json()
+        matches = [s for s in self.directory if s["name"].strip().casefold() == row.name.casefold()]
