@@ -51,3 +51,8 @@ class StudioSource:
             return None
         response = await client.get(f"https://myanimelist.net/anime/producer/{candidate}")
         response.raise_for_status()
+        return await asyncio.to_thread(parse_company, response.text, studio)
+
+
+def parse_company(html, studio):
+    page = BeautifulSoup(html, "lxml")
