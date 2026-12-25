@@ -32,3 +32,6 @@ class StudioSource:
             except httpx.HTTPStatusError as exc:
                 if exc.response.status_code not in (404, 429) and exc.response.status_code < 500:
                     raise
+                logging.warning("Jikan studio lookup returned HTTP %s; using fallback", exc.response.status_code)
+                if exc.response.status_code != 404:
+                    self.retry_at = utcnow() + timedelta(minutes=2)
