@@ -175,3 +175,11 @@ async def refresh_one(factory, client, settings, source=None):
                 logging.warning("Translation unavailable for studio %s", row.id)
                 retry = True
         logo_url = ((data.get("images") or {}).get("jpg") or {}).get("image_url")
+        if logo_url:
+            try:
+                logo = await download_logo(client, logo_url)
+                if logo:
+                    values["logo"] = logo
+            except (httpx.HTTPError, ValueError, OSError, Image.DecompressionBombError):
+                logging.warning("Image unavailable for studio %s", row.id)
+                retry = True
