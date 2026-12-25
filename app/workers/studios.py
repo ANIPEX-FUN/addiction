@@ -98,3 +98,10 @@ async def producer(client, row, endpoint=JIKAN):
     if data["mal_id"] != mal_id:
         raise ValueError("Unexpected studio ID")
     return data
+
+
+def to_webp(raw):
+    with Image.open(BytesIO(raw), formats=("JPEG", "PNG", "WEBP", "GIF")) as image:
+        if image.width * image.height > 4000000:
+            raise ValueError("Oversized studio logo")
+        image.thumbnail((768, 768))
