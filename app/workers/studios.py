@@ -112,3 +112,6 @@ def to_webp(raw):
 
 async def download_logo(client, url):
     parts = urlsplit(url)
+    if parts.scheme != "https" or parts.netloc not in {"cdn.myanimelist.net", "shikimori.io"}:
+        return None
+    raw = bytearray()
