@@ -192,3 +192,11 @@ async def refresh_one(factory, client, settings, source=None):
 
 async def studio_loop(factory, settings):
     source = StudioSource(settings.jikan_base_url)
+    async with httpx.AsyncClient(timeout=15, headers={"User-Agent": settings.upstream_user_agent}) as client:
+        while True:
+            try:
+                more = await refresh_one(factory, client, settings, source)
+                await asyncio.sleep(5 if more else 300)
+            except Exception:
+                logging.exception("Studio enrichment failed")
+                await asyncio.sleep(90)
