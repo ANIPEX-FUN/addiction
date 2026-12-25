@@ -166,3 +166,10 @@ async def refresh_one(factory, client, settings, source=None):
                 values["website"] = url
                 break
         about = (data.get("about") or "").strip()
+        if about and about != row.description:
+            values.update(description=about, description_ru=None)
+        if about and settings.studio_translate_url and (about != row.description or not row.description_ru):
+            try:
+                values["description_ru"] = await translate(client, settings, about)
+            except (httpx.HTTPError, ValueError, KeyError, AttributeError):
+                logging.warning("Translation unavailable for studio %s", row.id)
