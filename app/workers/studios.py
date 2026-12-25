@@ -13,3 +13,9 @@ from sqlalchemy import select, update
 
 from app.domain.freshness import utcnow
 from app.domain.models import AnimeStudio, Studio
+
+JIKAN = "https://api.jikan.moe/v4/producers"
+
+
+class StudioSource:
+    """Use the Shikimori directory during Jikan outages. Verify IDs against MAL."""
