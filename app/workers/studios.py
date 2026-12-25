@@ -19,3 +19,7 @@ JIKAN = "https://api.jikan.moe/v4/producers"
 
 class StudioSource:
     """Use the Shikimori directory during Jikan outages. Verify IDs against MAL."""
+
+    def __init__(self, base_url="https://api.jikan.moe"):
+        self.producers = base_url.rstrip("/") + "/v4/producers"
+        self.retry_at = None
