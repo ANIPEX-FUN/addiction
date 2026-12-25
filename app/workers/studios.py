@@ -164,3 +164,5 @@ async def refresh_one(factory, client, settings, source=None):
             url = link.get("url") or ""
             if "official" in (link.get("name") or "").lower() and url.startswith(("https://", "http://")):
                 values["website"] = url
+                break
+        about = (data.get("about") or "").strip()
