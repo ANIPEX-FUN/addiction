@@ -73,3 +73,6 @@ def parse_company(html, studio):
             about = label.parent.find_next_sibling("div", class_="spaceit_pad")
             if about and not about.select_one(".dark_text"):
                 data["about"] = about.get_text(" ", strip=True)
+    site = page.select_one(".user-profile-sns .fa-link + a[href]")
+    if site:
+        data["external"] = [{"name": "Official Site", "url": site["href"].strip()}]
