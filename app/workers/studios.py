@@ -173,3 +173,5 @@ async def refresh_one(factory, client, settings, source=None):
                 values["description_ru"] = await translate(client, settings, about)
             except (httpx.HTTPError, ValueError, KeyError, AttributeError):
                 logging.warning("Translation unavailable for studio %s", row.id)
+                retry = True
+        logo_url = ((data.get("images") or {}).get("jpg") or {}).get("image_url")
