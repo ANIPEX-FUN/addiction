@@ -61,3 +61,11 @@ def parse_company(html, studio):
         return None
     data = {"mal_id": studio["id"]}
     image = studio.get("image") or ""
+    if image.startswith("/system/studios/original/"):
+        data["images"] = {"jpg": {"image_url": "https://shikimori.io" + image}}
+    for label in page.select(".spaceit_pad > span.dark_text"):
+        if label.get_text(strip=True) == "Established:":
+            try:
+                data["established"] = datetime.strptime(str(label.next_sibling).strip(), "%b %d, %Y").date().isoformat()
+            except ValueError:
+                pass
