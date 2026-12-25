@@ -93,3 +93,5 @@ async def producer(client, row, endpoint=JIKAN):
             return None
         mal_id = matches.pop()
     response = await client.get(f"{endpoint}/{mal_id}/full")
+    response.raise_for_status()
+    data = response.json()["data"]
