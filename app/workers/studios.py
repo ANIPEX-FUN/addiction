@@ -10,3 +10,6 @@ import httpx
 from bs4 import BeautifulSoup
 from PIL import Image
 from sqlalchemy import select, update
+
+from app.domain.freshness import utcnow
+from app.domain.models import AnimeStudio, Studio
