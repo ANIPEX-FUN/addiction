@@ -35,3 +35,6 @@ class StudioSource:
                 logging.warning("Jikan studio lookup returned HTTP %s; using fallback", exc.response.status_code)
                 if exc.response.status_code != 404:
                     self.retry_at = utcnow() + timedelta(minutes=2)
+            except httpx.TransportError:
+                logging.warning("Jikan unavailable, switching to Shikimori for 15 minutes")
+                self.retry_at = utcnow() + timedelta(minutes=15)
