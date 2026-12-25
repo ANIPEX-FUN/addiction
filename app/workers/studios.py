@@ -156,3 +156,7 @@ async def refresh_one(factory, client, settings, source=None):
     data = await (source or StudioSource(settings.jikan_base_url)).fetch(client, row)
     values = {}
     retry = False
+    if data:
+        values["mal_id"] = data["mal_id"]
+        if data.get("established"):
+            values["established"] = date.fromisoformat(data["established"][:10])
