@@ -115,3 +115,7 @@ async def download_logo(client, url):
     if parts.scheme != "https" or parts.netloc not in {"cdn.myanimelist.net", "shikimori.io"}:
         return None
     raw = bytearray()
+    async with client.stream("GET", url, follow_redirects=False) as response:
+        response.raise_for_status()
+        async for chunk in response.aiter_bytes(16384):
+            raw.extend(chunk)
