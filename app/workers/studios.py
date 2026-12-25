@@ -69,3 +69,7 @@ def parse_company(html, studio):
                 data["established"] = datetime.strptime(str(label.next_sibling).strip(), "%b %d, %Y").date().isoformat()
             except ValueError:
                 pass
+        if label.get_text(strip=True) == "Member Favorites:":
+            about = label.parent.find_next_sibling("div", class_="spaceit_pad")
+            if about and not about.select_one(".dark_text"):
+                data["about"] = about.get_text(" ", strip=True)
