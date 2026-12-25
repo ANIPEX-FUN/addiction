@@ -81,3 +81,6 @@ def parse_company(html, studio):
 
 async def producer(client, row, endpoint=JIKAN):
     mal_id = row.mal_id
+    if not mal_id:
+        response = await client.get(endpoint, params={"q": row.name})
+        response.raise_for_status()
