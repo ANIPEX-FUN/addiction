@@ -69,3 +69,6 @@ async def test_repair_dry_run_and_repeat(app):
 
     factory = app.state.session_factory
     now = utcnow()
+    async with factory.begin() as s:
+        a = Anime(title_en="December", year=now.year + 1, status="released")
+        s.add(a)
