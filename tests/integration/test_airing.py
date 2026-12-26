@@ -46,3 +46,7 @@ async def test_future_shiki_and_ongoing_finale(app):
         anime = Anime(title_en="Example", status="released")
         s.add(anime)
         await s.flush()
+        await save_profile(
+            s, anime.id, "anilist", {"status": "released", "aired_on": (today + timedelta(days=2)).isoformat()}
+        )
+        assert anime.status == "anons"
