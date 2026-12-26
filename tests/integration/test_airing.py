@@ -74,3 +74,9 @@ async def test_repair_dry_run_and_repeat(app):
         s.add(a)
         await s.flush()
         aid = a.id
+        for source, data in [
+            ("aniliberty", {"year": now.year + 1, "status": "released"}),
+            ("shikimori", {"year": now.year, "aired_on": now.date().isoformat(), "status": "ongoing"}),
+        ]:
+            s.add(AnimeSection(anime_id=aid, section="profile:" + source, data=data, fetched_at=now))
+    assert (await repair(factory))["status"] == 1
