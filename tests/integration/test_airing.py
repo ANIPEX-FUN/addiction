@@ -38,3 +38,9 @@ async def test_airing_priority_and_future_pagination(app, client):
     result = (await client.get("/api/v2/catalog?status=released&sort=year&limit=60")).json()
     assert result["total"] == 1
     assert result["items"][0]["title_en"] == "Good"
+
+
+async def test_future_shiki_and_ongoing_finale(app):
+    today = utcnow().date()
+    async with app.state.session_factory.begin() as s:
+        anime = Anime(title_en="Example", status="released")
