@@ -8,7 +8,7 @@ from app.ingestion.adapters.aniliberty import liberty_info
 from app.ingestion.adapters.kodik import kodik_info
 from app.ingestion.adapters.shikimori import shiki_info
 from app.ingestion.mirror import merge_info
-from app.workers.handlers import DEFAULT_HANDLERS
+from app.workers.handlers import DEFAULT_HANDLERS, register_default_handlers
 from app.workers.registry import WorkerContext
 
 
