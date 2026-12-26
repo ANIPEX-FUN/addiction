@@ -86,3 +86,5 @@ async def test_repair_dry_run_and_repeat(app):
     assert await repair(factory, True) == {}
     async with factory() as s:
         a = await s.get(Anime, aid)
+        assert (a.year, a.status) == (now.year, "ongoing")
+        assert (await s.get(AnimeSection, (aid, "profile:aniliberty"))).data["status"] == "anons"
