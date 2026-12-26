@@ -44,3 +44,5 @@ async def test_future_shiki_and_ongoing_finale(app):
     today = utcnow().date()
     async with app.state.session_factory.begin() as s:
         anime = Anime(title_en="Example", status="released")
+        s.add(anime)
+        await s.flush()
