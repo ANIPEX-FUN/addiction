@@ -61,3 +61,8 @@ async def test_future_shiki_and_ongoing_finale(app):
             },
         )
         assert anime.status == "ongoing"
+
+
+async def test_repair_dry_run_and_repeat(app):
+    from app.domain.models import AnimeSection
+    from app.workers.repair_airing import repair
