@@ -31,9 +31,19 @@ docker compose -f docker-compose.yml -f deploy/local.yml --profile rollout up -d
 | Выбрать плеер и перевод для первой серии | `/anime/{id}/episodes/1/players` |
 | Получить ссылки на первую серию | `/anime/{id}/episodes/1/streams?format=auto` |
 
-Чтобы получить конкретную озвучку, передайте в `streams` параметры `provider` и `translation_id` из ответа `players`.
+## Как выбрать озвучку и формат
 
-С `format=auto` API выбирает первый доступный формат для каждого источника, плеера и перевода в порядке **HLS → DASH → MP4 → embed**. Без `format` вернутся все варианты. Если нужен только HLS, укажите `format=hls`.
+В ответе `players` найдите плеер и нужную озвучку в списке `translations`. У каждого перевода есть `id`, доступные форматы (`modes`) и варианты качества (`qualities`).
+
+Передайте `id` перевода в параметре `translation_id`. В этом примере запрашиваем первую серию у Kodik с переводом № 42.
+
+```http
+GET /api/v2/anime/{id}/episodes/1/streams?provider=kodik&translation_id=42&format=auto
+```
+
+- `format=auto` выбирает первый доступный формат в порядке **HLS → DASH → MP4 → embed** и сохраняет все варианты качества.
+- `format=hls` вернёт только HLS. Если поиск завершился и HLS недоступен, API ответит `404 format_unavailable`.
+- Без `format` вы получите все доступные варианты.
 
 Сервис не хранит видео. Прямые ссылки действуют до `expires_at`.
 

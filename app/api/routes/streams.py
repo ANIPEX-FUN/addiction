@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from datetime import timedelta
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, Path, Query, Request
 from sqlalchemy import select
@@ -34,7 +34,25 @@ from app.workers.queue import job_key_for
 
 router = APIRouter(tags=["Streams"], dependencies=[Depends(verify_api_key)])
 
-DIRECT_KINDS = ("hls", "mp4", "dash")
+StreamFormat = Literal["hls", "dash", "mp4", "embed", "auto"]
+DIRECT_KINDS = ("hls", "dash", "mp4")
+
+
+def _select_format(items, stream_format: StreamFormat | None):
+    if stream_format is None:
+        return items
+    if stream_format != "auto":
+        return [item for item in items if item["kind"] == stream_format]
+
+    def selection(item):
+        return item["provider"], item["source"], (item["translation"] or {}).get("id")
+
+    priority = (*DIRECT_KINDS, "embed")
+    best = {}
+    for item in items:
+        key = selection(item)
+        best[key] = min(best.get(key, "embed"), item["kind"], key=priority.index)
+    return [item for item in items if item["kind"] == best[selection(item)]]
 
 
 def _player_items(rows, provider: str | None = None):
@@ -128,6 +146,7 @@ async def episode_players(
 @router.get(
     "/anime/{anime_id}/episodes/{number}/streams",
     response_model=StreamsResponse,
+    responses={202: {"model": PendingResponse}, 404: {"description": "Requested format unavailable"}},
     summary="Потоки эпизода: embed и прямые ссылки с TTL",
 )
 async def episode_streams(
@@ -139,6 +158,9 @@ async def episode_streams(
     source: str | None = Query(None, max_length=32),
     provider: str | None = Query(None, max_length=40, pattern=r"\S", description="Плеер из items[].provider в /players"),
     quality: int | None = Query(None, ge=0, le=4320),
+    stream_format: StreamFormat | None = Query(
+        None, alias="format", description="auto выбирает HLS → DASH → MP4 → embed для каждого плеера и перевода"
+    ),
     session: AsyncSession = Depends(get_session),
 ) -> Any:
     return await _episode_response(
@@ -150,6 +172,7 @@ async def episode_streams(
         translation_id=translation_id,
         source=source,
         provider=provider,
+        stream_format=stream_format,
         quality=quality,
     )
 
@@ -162,6 +185,7 @@ async def _episode_response(
     season: int,
     *,
     group_players: bool = False,
+    stream_format: StreamFormat | None = None,
     provider: str | None = None,
     translation_id: int | None = None,
     source: str | None = None,
@@ -213,8 +237,15 @@ async def _episode_response(
         source=source_norm,
         quality=quality,
     )
-    items = _player_items(rows, provider)
+    items = _select_format(_player_items(rows, provider), stream_format)
+    recent_lookup = select(Job.id).where(
+        Job.job_key == job_key_for("resolve_stream", "links", base_payload),
+        Job.state == "done",
+        Job.updated_at > utcnow() - timedelta(minutes=5),
+    ).limit(1)
     if not items:
+        if stream_format not in (None, "auto") and await session.scalar(recent_lookup):
+            raise AppError(404, "format_unavailable", "Requested stream format unavailable")
         return await pending_response(
             request,
             session,
@@ -229,15 +260,7 @@ async def _episode_response(
     job_id: int | None = None
     refresh_queued = False
     unfiltered = not source_norm and provider is None and translation_id is None
-    if (not has_direct or unfiltered) and not await session.scalar(
-        select(Job.id)
-        .where(
-            Job.job_key == job_key_for("resolve_stream", "links", base_payload),
-            Job.state == "done",
-            Job.updated_at > utcnow() - timedelta(minutes=5),
-        )
-        .limit(1)
-    ):
+    if (not has_direct or unfiltered) and not await session.scalar(recent_lookup):
         job_id = await try_enqueue_refresh(session, kind="resolve_stream", source="links", payload=base_payload)
         refresh_queued = job_id is not None
 

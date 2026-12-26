@@ -197,7 +197,8 @@ async def resolve_links(ctx, job):
         for ref in refs:
             name = ref.source
             if name in handlers and (
-                source in (None, name) or (source in EMBED_PROVIDERS | {"alloha"} and name == "animego")
+                source in (None, name)
+                or (source != "kodik" and source in EMBED_PROVIDERS | {"alloha"} and name == "animego")
             ):
                 names.append(name)
                 calls.append(

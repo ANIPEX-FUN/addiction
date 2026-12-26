@@ -2,7 +2,7 @@ import asyncio
 from datetime import timedelta
 from pathlib import Path
 
-from app.api.routes.streams import _player_items
+from app.api.routes.streams import _player_items, _select_format
 from app.core.admission import Admission
 from app.core.config import Settings
 from app.domain.freshness import utcnow
@@ -10,6 +10,21 @@ from app.domain.models import VideoSource
 from app.ingestion.adapters.animego import listing
 from app.ingestion.adapters.kodik import next_cursor
 from app.ingestion.streams import Stream, expiry
+
+
+def test_auto_keeps_all_qualities_and_independent_translations():
+    items = [
+        {"provider": "p", "source": "s", "translation": {"id": tid}, "kind": kind, "quality": quality}
+        for tid, kind, quality in [
+            (1, "embed", None), (1, "mp4", 1080), (1, "dash", 720),
+            (1, "hls", 720), (1, "hls", 480), (2, "mp4", 720), (2, "dash", 720),
+            (3, "embed", None), (3, "mp4", 360), (4, "embed", None),
+        ]
+    ]
+    assert _select_format(items, None) == items
+    assert _select_format(items, "auto") == [items[i] for i in (3, 4, 6, 8, 9)]
+    assert _select_format(items, "mp4") == [items[i] for i in (1, 5, 8)]
+    assert _select_format(items, "dash") == [items[i] for i in (2, 6)]
 
 
 def test_stream_lifetimes():

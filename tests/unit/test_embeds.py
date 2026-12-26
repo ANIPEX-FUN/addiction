@@ -1,7 +1,38 @@
 import httpx
 import pytest
 
-from app.ingestion.adapters.embeds import expand, provider
+from app.ingestion.adapters.embeds import KodikClient, expand, provider
+
+
+async def test_kodik_episode_metadata_only():
+    url = "https://kodikplayer.com/seria/123/abc/720p"
+    calls = []
+
+    def page(req):
+        calls.append((req.method, req.url.path))
+        if req.url.path == "/seria/123/abc/720p":
+            return httpx.Response(200, text="""
+                urlParams = '{"d":"a","d_sign":"b","pd":"c","pd_sign":"d","ref_sign":"e"}';
+                v.type="seria"; v.hash="abc"; v.id="123";
+                <script src="/assets/js/app.player_single.test.js"></script>
+            """)
+        if req.url.path == "/assets/js/app.player_single.test.js":
+            return httpx.Response(200, text='url: atob("L2Z0b3I=")')
+        return httpx.Response(200, json={"links": {"720": [{"src": "//cdn.example/video.mp4:hls:manifest.m3u8"}]}})
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(page)) as client:
+        stream, = await expand(client, url)
+        assert (stream.kind.value, stream.quality) == ("hls", 720)
+        assert stream.headers["Referer"] == "https://kodikplayer.com/"
+        adapter = KodikClient(client, url)
+        with pytest.raises(ValueError):
+            await adapter.get("https://other.example/assets/js/app.player.js")
+        with pytest.raises(ValueError):
+            await adapter.post("https://other.example/ftor", data={}, headers={})
+    assert calls == [
+        ("GET", "/seria/123/abc/720p"), ("GET", "/assets/js/app.player_single.test.js"), ("POST", "/ftor")
+    ]
+    assert provider("https://kodikplayer.com/serial/123/abc/720p") is None
 
 
 @pytest.mark.parametrize(

@@ -239,6 +239,29 @@ async def test_pending_job_is_committed_before_202_response_starts(app, test_db_
     assert observed["job_rows_at_response_start"] == 1
 
 
+async def test_stream_format(app, client, seeded):
+    base = f"/api/v2/anime/{seeded['anime1']}/episodes"
+    url = f"{base}/1/streams"
+    params = {"provider": "Kodik", "translation_id": seeded["translation1"], "quality": 1080}
+    for mode, expected in (("auto", "hls"), ("hls", "hls"), ("embed", "embed")):
+        response = await client.get(url, params={**params, "format": mode})
+        assert response.status_code == 200
+        assert [item["kind"] for item in response.json()["items"]] == [expected]
+        assert response.json()["embed_only"] is (expected == "embed")
+    assert (await client.get(url, params={"format": "unknown"})).status_code == 422
+    missing = await client.get(url, params={**params, "format": "dash"})
+    assert missing.status_code == 202
+    assert missing.headers["Location"]
+    async with app.state.session_factory.begin() as session:
+        job = await session.get(Job, missing.json()["meta"]["job_id"])
+        job.state = "done"
+    unavailable = await client.get(url, params={**params, "format": "dash"})
+    assert unavailable.status_code == 404
+    assert unavailable.json()["error"]["code"] == "format_unavailable"
+    fallback = await client.get(f"{base}/3/streams", params={"format": "auto"})
+    assert fallback.json()["embed_only"] is True
+
+
 async def test_episode_players(client, seeded):
     base = f"/api/v2/anime/{seeded['anime1']}/episodes"
     response = await client.get(f"{base}/1/players")

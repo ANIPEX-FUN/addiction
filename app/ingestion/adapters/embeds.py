@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 
 import httpx
 from anime_dl_core import extract_async
+from anime_dl_core.http import Response as PlayerResponse
 from sqlalchemy import select, update
 
 from app.domain.freshness import utcnow
@@ -16,6 +17,7 @@ from app.ingestion.adapters.player_metadata import aksor, cdnvideohub
 from app.ingestion.streams import Stream, episode_media, save_streams
 
 HOSTS = {
+    "kodikplayer.com": ("kodik", r"/(?:seria|video)/[0-9]+/[a-zA-Z0-9_-]+(?:/[0-9]+p)?/?"),
     **{h: ("aniboom", r"/embed/[A-Za-z0-9_-]+") for h in ("aniboom.one", "aniboom.tv")},
     "animego.me": ("cdnvideohub", r"/cdn-iframe/\d+(?:/(?:[^/]+/)?\d+/\d+)?"),
     **{host: ("aksor", r"/video/[A-Za-z0-9_-]+") for host in ("player.aksor.tv", "player.aksor.yani.tv")},
@@ -27,7 +29,7 @@ HOSTS = {
         for h in ("vk.com", "vkvideo.ru", "vk.ru", "m.vk.com", "m.vk.ru")
     },
 }
-EMBED_PROVIDERS = {"aniboom", "aksor", "cdnvideohub", "vk", "vkvideo", "sibnet", "sovetromantica", "animedia"}
+EMBED_PROVIDERS = {name for name, _ in HOSTS.values()} | {"vkvideo"}
 
 
 def provider(url):
@@ -39,6 +41,28 @@ def provider(url):
     except ValueError:
         pass
     return None
+
+
+class KodikClient:
+    """Limit the library to the selected episode and Kodik metadata endpoints."""
+
+    def __init__(self, client, episode_url):
+        self.client = client
+        self.episode_url = episode_url
+
+    async def get(self, url, *, headers=None):
+        if url != self.episode_url and not re.fullmatch(
+            r"https://kodikplayer\.com/assets/js/app\.player[a-zA-Z0-9_.-]+\.js", url
+        ):
+            raise ValueError("Unexpected Kodik asset")
+        response = await self.client.get(url, headers=headers, follow_redirects=False)
+        return PlayerResponse(response.status_code, response.text, str(response.url))
+
+    async def post(self, url, *, data, headers):
+        if url != "https://kodikplayer.com/ftor":
+            raise ValueError("Unexpected Kodik endpoint")
+        response = await self.client.post(url, data=data, headers=headers, follow_redirects=False)
+        return PlayerResponse(response.status_code, response.text, str(response.url))
 
 
 class EmbedClient:
@@ -63,12 +87,16 @@ class EmbedClient:
 
 async def expand(client, url, *, origin=None):
     options = {}
+    adapter = EmbedClient(client)
+    if provider(url) == "kodik":
+        adapter = KodikClient(client, url)
+        options["include_mp4"] = False  # The library guesses MP4 URLs from HLS paths.
     if provider(url) == "aniboom":
         if not origin or urlsplit(origin).scheme != "https" or not urlsplit(origin).hostname:
             return []
         options["referer"] = origin.rstrip("/") + "/"
     result = await extract_async(
-        url, async_client=EmbedClient(client), resolve=False, resolve_qualities=False, **options
+        url, async_client=adapter, resolve=False, resolve_qualities=False, **options
     )
     return [s for s in result.streams if s.url.startswith("https://") and not s.extra.get("audio_url")]
 
