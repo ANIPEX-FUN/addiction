@@ -15,3 +15,7 @@ async def test_airing_priority_and_future_pagination(app, client):
     assert bundle.anime.fields["status"] == "anons"
     async with app.state.session_factory.begin() as s:
         aid = await upsert_anime_bundle(s, bundle)
+        await save_profile(
+            s, aid, "shikimori", {"aired_on": today.isoformat(), "year": today.year, "status": "ongoing"}
+        )
+        await upsert_anime_bundle(s, bundle)
