@@ -33,3 +33,7 @@ async def test_profiles(app, client):
                 }
             },
         )
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as c:
+        assert await shiki_batch(factory, c)
+        assert not await shiki_batch(factory, c)
