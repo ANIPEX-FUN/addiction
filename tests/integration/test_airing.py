@@ -23,3 +23,14 @@ async def test_airing_priority_and_future_pagination(app, client):
         row = await s.get(Anime, aid)
         assert (row.status, row.year) == ("ongoing", today.year)
         s.add_all([Anime(title_en="Bad", year=future, status="released") for _ in range(60)])
+        s.add(
+            Anime(
+                title_en="Future premiere",
+                year=today.year,
+                status="released",
+                info={"aired_on": (today + timedelta(days=1)).isoformat()},
+            )
+        )
+        s.add(
+            Anime(title_en="Future finale", year=today.year, status="released", released_on=today + timedelta(days=1))
+        )
