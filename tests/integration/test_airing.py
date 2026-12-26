@@ -19,3 +19,5 @@ async def test_airing_priority_and_future_pagination(app, client):
             s, aid, "shikimori", {"aired_on": today.isoformat(), "year": today.year, "status": "ongoing"}
         )
         await upsert_anime_bundle(s, bundle)
+        await save_profile(s, aid, "anilist", {"status": "released", "year": future})
+        row = await s.get(Anime, aid)
