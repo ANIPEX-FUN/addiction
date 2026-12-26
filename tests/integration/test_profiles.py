@@ -42,3 +42,11 @@ async def test_profiles(app, client):
         assert not await save_profile(
             s, 1, "shikimori", {"description": "Old"}, fetched_at=utcnow() - timedelta(days=2)
         )
+        assert await save_profile(
+            s,
+            1,
+            "anilist",
+            from_anilist({"source": "MANGA", "description": "<b>Story</b>", "secret": "private"}),
+            {"mal": "123"},
+        )
+        anime = await s.get(Anime, 1)
