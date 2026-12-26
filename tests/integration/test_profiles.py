@@ -50,3 +50,5 @@ async def test_profiles(app, client):
             {"mal": "123"},
         )
         anime = await s.get(Anime, 1)
+        assert anime.description == "Оригинал"
+        assert anime.episode_duration == 24
