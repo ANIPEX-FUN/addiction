@@ -66,3 +66,6 @@ async def test_future_shiki_and_ongoing_finale(app):
 async def test_repair_dry_run_and_repeat(app):
     from app.domain.models import AnimeSection
     from app.workers.repair_airing import repair
+
+    factory = app.state.session_factory
+    now = utcnow()
