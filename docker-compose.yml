@@ -251,6 +251,8 @@ services:
       ADDICTION_JIKAN_BASE_URL: "${ADDICTION_JIKAN_BASE_URL:-http://jikan:8080}"
       ADDICTION_DB_STATEMENT_TIMEOUT_MS: 6000
       ADDICTION_TMDB_TOKEN: "${ADDICTION_TMDB_TOKEN:-}"
+      ADDICTION_STUDIO_TRANSLATE_URL: "${ADDICTION_STUDIO_TRANSLATE_URL:-}"
+      ADDICTION_STUDIO_TRANSLATE_KEY: "${ADDICTION_STUDIO_TRANSLATE_KEY:-}"
     command: ["python", "-m", "app.workers.enrichment"]
     healthcheck:
       disable: true
@@ -365,6 +367,8 @@ services:
     restart: unless-stopped
 
 networks:
+  jikan_net:
+    driver: bridge
   edge:
     driver: bridge
   backend:
