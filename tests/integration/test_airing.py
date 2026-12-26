@@ -72,3 +72,5 @@ async def test_repair_dry_run_and_repeat(app):
     async with factory.begin() as s:
         a = Anime(title_en="December", year=now.year + 1, status="released")
         s.add(a)
+        await s.flush()
+        aid = a.id
