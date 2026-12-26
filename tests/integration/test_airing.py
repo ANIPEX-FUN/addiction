@@ -83,3 +83,6 @@ async def test_repair_dry_run_and_repeat(app):
     async with factory() as s:
         assert (await s.get(Anime, aid)).status == "released"
     assert (await repair(factory, True))["year"] == 1
+    assert await repair(factory, True) == {}
+    async with factory() as s:
+        a = await s.get(Anime, aid)
