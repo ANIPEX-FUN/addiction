@@ -58,3 +58,5 @@ async def test_profiles(app, client):
     assert res.status_code == 200
     assert "private" not in res.text
     sources = res.json()["sources"]
+    assert sources["shikimori"]["data"]["description"] == "Другое"
+    item = (await client.post("/api/v2/anime/batch", json={"ids": [1]})).json()["items"][0]
