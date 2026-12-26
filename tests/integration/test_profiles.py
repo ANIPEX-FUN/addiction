@@ -62,3 +62,8 @@ async def test_profiles(app, client):
     item = (await client.post("/api/v2/anime/batch", json={"ids": [1]})).json()["items"][0]
     assert item["source_material"] == "MANGA"
     assert item["descriptions_by_source"]["anilist"] == "Story"
+
+
+def test_archive():
+    html = '<script type="application/ld+json">{"@type":"Movie","name":"Test","token":"private"}</script>'
+    rows = list(parse("animego", html, "https://animego.me/anime/movie-123"))
