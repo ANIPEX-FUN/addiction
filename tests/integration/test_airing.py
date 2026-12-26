@@ -80,3 +80,6 @@ async def test_repair_dry_run_and_repeat(app):
         ]:
             s.add(AnimeSection(anime_id=aid, section="profile:" + source, data=data, fetched_at=now))
     assert (await repair(factory))["status"] == 1
+    async with factory() as s:
+        assert (await s.get(Anime, aid)).status == "released"
+    assert (await repair(factory, True))["year"] == 1
