@@ -37,3 +37,8 @@ async def test_profiles(app, client):
     async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as c:
         assert await shiki_batch(factory, c)
         assert not await shiki_batch(factory, c)
+    async with factory.begin() as s:
+        assert not await save_profile(s, 2, "anilist", {"year": 2000}, {"mal": "123"})
+        assert not await save_profile(
+            s, 1, "shikimori", {"description": "Old"}, fetched_at=utcnow() - timedelta(days=2)
+        )
