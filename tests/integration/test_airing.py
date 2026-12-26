@@ -5,3 +5,8 @@ from app.domain.models import Anime
 from app.ingestion.adapters.aniliberty import normalize_release
 from app.ingestion.mirror import upsert_anime_bundle
 from app.ingestion.profiles import save_profile
+
+
+async def test_airing_priority_and_future_pagination(app, client):
+    today = utcnow().date()
+    future = today.year + 1
