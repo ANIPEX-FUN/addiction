@@ -14,3 +14,22 @@ async def test_profiles(app, client):
     async with factory.begin() as s:
         s.add_all([Anime(title_ru="Пример", description="Оригинал"), Anime(title_ru="Пример")])
         await s.flush()
+        s.add(AnimeExternalId(anime_id=1, source="shikimori", external_id="12"))
+
+    def respond(request):
+        return httpx.Response(
+            200,
+            json={
+                "data": {
+                    "animes": [
+                        {
+                            "id": "12",
+                            "malId": "123",
+                            "description": "Другое",
+                            "duration": 24,
+                            "studios": [{"name": "Test"}],
+                        }
+                    ]
+                }
+            },
+        )
