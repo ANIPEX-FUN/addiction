@@ -8,3 +8,5 @@ async def test_search_alias_index_and_pages(app, client):
     async with app.state.session_factory.begin() as s:
         a = Anime(title_ru="Ван Пис", title_en="One Piece")
         s.add(a)
+        await s.flush()
+        aid = a.id
