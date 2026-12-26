@@ -12,3 +12,6 @@ async def test_airing_priority_and_future_pagination(app, client):
     future = today.year + 1
     raw = dict(id=11, name={"main": "Show"}, year=future, is_ongoing=False, is_in_production=False, episodes=[])
     bundle = normalize_release(raw)
+    assert bundle.anime.fields["status"] == "anons"
+    async with app.state.session_factory.begin() as s:
+        aid = await upsert_anime_bundle(s, bundle)
