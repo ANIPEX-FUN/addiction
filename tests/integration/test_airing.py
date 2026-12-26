@@ -21,3 +21,5 @@ async def test_airing_priority_and_future_pagination(app, client):
         await upsert_anime_bundle(s, bundle)
         await save_profile(s, aid, "anilist", {"status": "released", "year": future})
         row = await s.get(Anime, aid)
+        assert (row.status, row.year) == ("ongoing", today.year)
+        s.add_all([Anime(title_en="Bad", year=future, status="released") for _ in range(60)])
