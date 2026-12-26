@@ -10,3 +10,5 @@ async def test_search_alias_index_and_pages(app, client):
         s.add(a)
         await s.flush()
         aid = a.id
+        s.add(AnimeTitle(anime_id=aid, title="Большой куш"))
+        s.add_all([Anime(title_en=f"One Piece Movie {i}") for i in range(105)])
