@@ -60,3 +60,5 @@ async def test_profiles(app, client):
     sources = res.json()["sources"]
     assert sources["shikimori"]["data"]["description"] == "Другое"
     item = (await client.post("/api/v2/anime/batch", json={"ids": [1]})).json()["items"][0]
+    assert item["source_material"] == "MANGA"
+    assert item["descriptions_by_source"]["anilist"] == "Story"
