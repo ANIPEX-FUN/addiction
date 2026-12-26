@@ -36,3 +36,5 @@ async def test_airing_priority_and_future_pagination(app, client):
         )
         s.add(Anime(title_en="Good", year=2020, status="released"))
     result = (await client.get("/api/v2/catalog?status=released&sort=year&limit=60")).json()
+    assert result["total"] == 1
+    assert result["items"][0]["title_en"] == "Good"
