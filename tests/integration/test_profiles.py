@@ -54,3 +54,5 @@ async def test_profiles(app, client):
         assert anime.episode_duration == 24
         assert anime.studios == ["Test"]
         assert (await s.get(Anime, 2)).year is None
+    res = await client.get("/api/v2/anime/1/metadata")
+    assert res.status_code == 200
