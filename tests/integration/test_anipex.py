@@ -80,7 +80,8 @@ async def test_section_queue_and_cast(app, client, seeded):
         session.add(AnimeExternalId(anime_id=aid, source="mal", external_id="52991"))
 
     def respond(req):
-        if req.url.host == "api.jikan.moe":
+        if req.url.host == "jikan":
+            assert req.url.path == "/v4/anime/52991"
             return httpx.Response(200, json={"data": {"mal_id": 52991, "score": 9.21, "scored_by": 300}})
         if req.method == "POST":
             return httpx.Response(
@@ -147,7 +148,17 @@ async def test_section_queue_and_cast(app, client, seeded):
     async with factory() as session:
         job = await session.get(Job, first["meta"]["job_id"])
     assert job.max_attempts == 1
-    await DEFAULT_HANDLERS["shikimori"][job.kind](ctx, job)
+    assert job.source == "jikan"
+    ctx = WorkerContext(
+        app.state.settings.model_copy(update={"jikan_base_url": "http://jikan:8080"}),
+        "jikan",
+        "fixture",
+        app.state.engine,
+        factory,
+        httpx.MockTransport(respond),
+    )
+    register_default_handlers()
+    await DEFAULT_HANDLERS[job.source][job.kind](ctx, job)
     stats = (await client.get(base + "statistics")).json()
     assert stats["items"][0]["scores_by_source"]["mal"] == 9.21
     assert stats["items"][0]["votes_by_source"] == {"mal": 300, "anilist": 100, "shikimori": 20}
