@@ -203,8 +203,52 @@ services:
 
   worker-anilib:
     <<: *worker-base
+    image: addiction-api:local
     environment:
       <<: *app-env
+      ADDICTION_DB_STATEMENT_TIMEOUT_MS: 6000
+      ADDICTION_ANILIB_TOKEN: "${ADDICTION_ANILIB_TOKEN:-}"
+    command: ["python", "-m", "app.workers.main", "--source", "anilib"]
+
+  worker-anilist:
+    <<: *worker-base
+    image: addiction-api:local
+    command: ["python", "-m", "app.workers.main", "--source", "anilist"]
+
+  worker-jikan:
+    <<: *worker-base
+    networks: [edge, backend, jikan_net]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+      jikan: {condition: service_started}
+    image: addiction-api:local
+    environment:
+      <<: *app-env
+      ADDICTION_JIKAN_BASE_URL: "${ADDICTION_JIKAN_BASE_URL:-http://jikan:8080}"
+      ADDICTION_DB_STATEMENT_TIMEOUT_MS: 6000
+    command: ["python", "-m", "app.workers.main", "--source", "jikan"]
+
+  worker-anixart:
+    <<: *worker-base
+    image: addiction-api:local
+    command: ["python", "-m", "app.workers.main", "--source", "anixart"]
+
+  worker-dreamcast:
+    <<: *worker-base
+    image: addiction-api:local
+    command: ["python", "-m", "app.workers.main", "--source", "dreamcast"]
+
+  worker-enrichment:
+    <<: *worker-base
+    networks: [edge, backend, jikan_net]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+      jikan: {condition: service_started}
+    environment:
+      <<: *app-env
+      ADDICTION_JIKAN_BASE_URL: "${ADDICTION_JIKAN_BASE_URL:-http://jikan:8080}"
       ADDICTION_DB_STATEMENT_TIMEOUT_MS: 6000
       ADDICTION_TMDB_TOKEN: "${ADDICTION_TMDB_TOKEN:-}"
     command: ["python", "-m", "app.workers.enrichment"]
