@@ -20,6 +20,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 _TRUNCATE_SQL = """
 TRUNCATE TABLE
+    studios,
     video_sources,
     translations,
     episodes,
