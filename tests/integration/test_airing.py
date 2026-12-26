@@ -50,3 +50,14 @@ async def test_future_shiki_and_ongoing_finale(app):
             s, anime.id, "anilist", {"status": "released", "aired_on": (today + timedelta(days=2)).isoformat()}
         )
         assert anime.status == "anons"
+        await save_profile(
+            s,
+            anime.id,
+            "shikimori",
+            {
+                "status": "released",
+                "aired_on": today.isoformat(),
+                "released_on": (today + timedelta(days=30)).isoformat(),
+            },
+        )
+        assert anime.status == "ongoing"
