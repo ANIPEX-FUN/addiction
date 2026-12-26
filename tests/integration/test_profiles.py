@@ -56,3 +56,5 @@ async def test_profiles(app, client):
         assert (await s.get(Anime, 2)).year is None
     res = await client.get("/api/v2/anime/1/metadata")
     assert res.status_code == 200
+    assert "private" not in res.text
+    sources = res.json()["sources"]
