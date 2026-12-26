@@ -67,3 +67,5 @@ async def test_profiles(app, client):
 def test_archive():
     html = '<script type="application/ld+json">{"@type":"Movie","name":"Test","token":"private"}</script>'
     rows = list(parse("animego", html, "https://animego.me/anime/movie-123"))
+    assert rows[0][1]["title_ru"] == "Test"
+    assert "private" not in str(rows)
