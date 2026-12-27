@@ -18,3 +18,5 @@ async def test_credits(app, client, seeded):
     assert directory["total"] == 1
     assert directory["items"][0]["anime_count"] == 2
     assert directory["items"][0]["slug"] == "madhouse"
+    assert directory["items"][0]["logo"] is None
+    assert (await client.get("/api/v2/catalog?studio=Madhouse")).json()["total"] == 2
