@@ -36,3 +36,5 @@ async def test_search_merges_only_unambiguous_same_year(app, client):
             anime = Anime(title_en="Unique Adventure", year=year)
             session.add(anime)
             await session.flush()
+            session.add(AnimeExternalId(anime_id=anime.id, source=source, external_id=str(year)))
+    data = (await client.get("/api/v2/search", params={"q": "unique adventure", "limit": 1})).json()
