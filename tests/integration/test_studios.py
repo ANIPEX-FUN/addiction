@@ -32,3 +32,6 @@ async def test_credits(app, client, seeded):
     assert (await client.get(path + "?year_from=2025&year_to=2020")).status_code == 400
     assert (await client.get(BASE + "/missing/anime")).status_code == 404
     assert (await client.get(BASE + "/madhouse/logo")).status_code == 404
+    async with app.state.session_factory.begin() as session:
+        await session.execute(update(Anime).where(Anime.id == seeded["anime1"]).values(studios=["New"]))
+    assert (await client.get(path + "?exclusive=true")).json()["total"] == 0
