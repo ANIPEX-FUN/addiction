@@ -106,3 +106,13 @@ async def test_studio_fallback(app, client):
         if req.url.host == "shikimori.io":
             return httpx.Response(200, json=[{"id": 569, "name": "MAPPA"}])
         assert req.url.path == "/anime/producer/569"
+        return httpx.Response(
+            200,
+            text="""<h1 class="title-name">MAPPA</h1>
+            <div class="spaceit_pad"><span class="dark_text">Established:</span> Jun 14, 2011</div>
+            <div class="spaceit_pad"><span class="dark_text">Member Favorites:</span> 100</div>
+            <div class="spaceit_pad"><span>Test studio</span></div>""",
+        )
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as http:
+        assert await refresh_one(factory, http, app.state.settings)
