@@ -88,3 +88,7 @@ async def test_ambiguous_producer_keeps_local_credits(app, client):
     def respond(req):
         assert req.url.path == "/v4/producers"
         return httpx.Response(200, json={"data": [{"mal_id": i, "titles": [{"title": "Example"}]} for i in (1, 2)]})
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as http:
+        assert await refresh_one(factory, http, app.state.settings)
+    result = (await client.get(BASE + "/example")).json()
