@@ -69,3 +69,5 @@ async def test_discover_and_merge(app, client):
             s, normalize("dreamcast", dict(id=8, original="Sky Blue", russian="Синее небо", dateissue="2024"))
         )
         await merge_result(s, normalize("anilib", dict(id=12, eng_name="Sky Blue", releaseDate="2024-01-01")))
+        assert len((await s.scalars(select(Anime))).all()) == 1
+    result = (await client.get("/api/v2/search", params={"q": "Синее небо"})).json()
