@@ -26,3 +26,5 @@ async def test_credits(app, client, seeded):
     data = (await client.get(path + "?sort=score&limit=1&page=2")).json()
     assert data["total"] == 2 and data["items"][0]["title_ru"] == "Joint"
     data = (await client.get(path + "?exclusive=true")).json()
+    assert data["total"] == 1 and data["items"][0]["id"] == seeded["anime1"]
+    assert (await client.get(path + "?types=movie")).json()["total"] == 1
