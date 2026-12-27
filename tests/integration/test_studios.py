@@ -73,3 +73,5 @@ async def test_enrichment(app, client):
     result = (await client.get(BASE + "/mappa")).json()
     assert result["mal_id"] == 569 and result["description"] == "Студия"
     assert result["established"] == "2011-06-14" and result["website"] == "https://example.org"
+    logo = await client.get(result["logo"])
+    assert Image.open(BytesIO(logo.content)).format == "WEBP"
