@@ -22,3 +22,5 @@ async def test_credits(app, client, seeded):
     assert (await client.get("/api/v2/catalog?studio=Madhouse")).json()["total"] == 2
     slugs = {s["slug"] for s in (await client.get(BASE)).json()["items"]}
     assert "studio-x" in slugs and any(s.startswith("studio-x-") for s in slugs)
+    path = BASE + "/madhouse/anime"
+    data = (await client.get(path + "?sort=score&limit=1&page=2")).json()
