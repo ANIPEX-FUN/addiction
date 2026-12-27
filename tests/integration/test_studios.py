@@ -75,3 +75,6 @@ async def test_enrichment(app, client):
     assert result["established"] == "2011-06-14" and result["website"] == "https://example.org"
     logo = await client.get(result["logo"])
     assert Image.open(BytesIO(logo.content)).format == "WEBP"
+    async with factory.begin() as session:
+        await session.execute(update(Studio).values(description_ru=None))
+    assert (await client.get(BASE + "/mappa")).json()["description"] == "Studio"
