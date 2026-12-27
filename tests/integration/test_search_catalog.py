@@ -16,3 +16,7 @@ async def test_search_alias_index_and_pages(app, client):
     async def search(q, offset=0):
         response = await client.get("/api/v2/search", params={"q": q, "limit": 100, "offset": offset})
         assert response.status_code == 200
+        return response.json()
+
+    for q in ("Ванпис", "van pis", "ONE-PIECE", "Большой куш", "One Pice"):
+        assert (await search(q))["items"][0]["id"] == aid
