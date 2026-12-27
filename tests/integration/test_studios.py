@@ -63,3 +63,5 @@ async def test_enrichment(app, client):
             )
         if req.url.path == "/translate":
             return httpx.Response(200, json={"translatedText": "Студия"})
+        assert req.url.path == "/logo.png"
+        return httpx.Response(200, content=image.getvalue())
