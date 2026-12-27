@@ -22,3 +22,6 @@ async def test_search_alias_index_and_pages(app, client):
         assert (await search(q))["items"][0]["id"] == aid
     first, second = await search("one piece"), await search("one piece", 100)
     assert first["total"] == second["total"] == 106
+    assert len({row["id"] for row in first["items"] + second["items"]}) == 106
+    async with app.state.session_factory.begin() as s:
+        await s.execute(update(Anime).where(Anime.id == aid).values(title_ru="Шаман"))
