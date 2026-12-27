@@ -46,3 +46,5 @@ async def test_search_merges_only_unambiguous_same_year(app, client):
 async def test_discover_and_merge(app, client):
     async with app.state.session_factory.begin() as s:
         s.add_all([SourceState(source=x) for x in ("anixart", "dreamcast", "anilist", "jikan")])
+    r = await client.get("/api/v2/search", params={"q": "Unknown release"})
+    assert r.json()["meta"]["refresh_queued"]
