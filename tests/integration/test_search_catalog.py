@@ -65,3 +65,7 @@ async def test_discover_and_merge(app, client):
             s, normalize("anixart", dict(id=7, title_original="Sky Blue", title_ru="Голубое небо", year=2024))
         )
         await merge_result(s, normalize("jikan", dict(mal_id=4, title="Sky Blue", year=2024)))
+        await merge_result(
+            s, normalize("dreamcast", dict(id=8, original="Sky Blue", russian="Синее небо", dateissue="2024"))
+        )
+        await merge_result(s, normalize("anilib", dict(id=12, eng_name="Sky Blue", releaseDate="2024-01-01")))
