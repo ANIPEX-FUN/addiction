@@ -116,3 +116,5 @@ async def test_studio_fallback(app, client):
 
     async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as http:
         assert await refresh_one(factory, http, app.state.settings)
+    result = (await client.get(BASE + "/mappa")).json()
+    assert result["description"] == "Test studio" and result["established"] == "2011-06-14"
