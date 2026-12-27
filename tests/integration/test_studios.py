@@ -16,3 +16,5 @@ async def test_credits(app, client, seeded):
         session.add(Anime(title_ru="Another", studios=["Studio-X"]))
     directory = (await client.get(BASE, params={"q": "madHOUSE"})).json()
     assert directory["total"] == 1
+    assert directory["items"][0]["anime_count"] == 2
+    assert directory["items"][0]["slug"] == "madhouse"
