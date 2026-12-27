@@ -103,3 +103,6 @@ async def test_studio_fallback(app, client):
     def respond(req):
         if req.url.host == "api.jikan.moe":
             raise httpx.ConnectTimeout("timeout")
+        if req.url.host == "shikimori.io":
+            return httpx.Response(200, json=[{"id": 569, "name": "MAPPA"}])
+        assert req.url.path == "/anime/producer/569"
