@@ -20,3 +20,5 @@ async def test_credits(app, client, seeded):
     assert directory["items"][0]["slug"] == "madhouse"
     assert directory["items"][0]["logo"] is None
     assert (await client.get("/api/v2/catalog?studio=Madhouse")).json()["total"] == 2
+    slugs = {s["slug"] for s in (await client.get(BASE)).json()["items"]}
+    assert "studio-x" in slugs and any(s.startswith("studio-x-") for s in slugs)
