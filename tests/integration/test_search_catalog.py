@@ -27,3 +27,10 @@ async def test_search_alias_index_and_pages(app, client):
         await s.execute(update(Anime).where(Anime.id == aid).values(title_ru="Шаман"))
         await s.execute(delete(AnimeTitle).where(AnimeTitle.anime_id == aid))
     assert (await search("Shaman"))["items"][0]["id"] == aid
+    assert not (await search("Большой-куш"))["items"]
+
+
+async def test_search_merges_only_unambiguous_same_year(app, client):
+    async with app.state.session_factory.begin() as session:
+        for source, year in (("animego", 2020), ("shikimori", 2020), ("animego", 2022)):
+            anime = Anime(title_en="Unique Adventure", year=year)
