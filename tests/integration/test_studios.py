@@ -43,3 +43,8 @@ async def test_enrichment(app, client):
     async with factory.begin() as session:
         session.add(Anime(title_ru="Example", studios=["MAPPA"]))
     image = BytesIO()
+    Image.new("RGB", (20, 20)).save(image, "PNG")
+
+    def respond(req):
+        if req.url.path == "/v4/producers":
+            return httpx.Response(200, json={"data": [{"mal_id": 569, "titles": [{"title": "MAPPA"}]}]})
