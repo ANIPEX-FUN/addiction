@@ -24,3 +24,5 @@ async def test_credits(app, client, seeded):
     assert "studio-x" in slugs and any(s.startswith("studio-x-") for s in slugs)
     path = BASE + "/madhouse/anime"
     data = (await client.get(path + "?sort=score&limit=1&page=2")).json()
+    assert data["total"] == 2 and data["items"][0]["title_ru"] == "Joint"
+    data = (await client.get(path + "?exclusive=true")).json()
