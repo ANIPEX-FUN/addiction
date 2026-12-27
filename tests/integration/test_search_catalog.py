@@ -40,3 +40,9 @@ async def test_search_merges_only_unambiguous_same_year(app, client):
     data = (await client.get("/api/v2/search", params={"q": "unique adventure", "limit": 1})).json()
     assert data["total"] == 2
     filtered = (await client.get("/api/v2/search", params={"q": "unique adventure", "source": "animego"})).json()
+    assert filtered["total"] == 2
+
+
+async def test_discover_and_merge(app, client):
+    async with app.state.session_factory.begin() as s:
+        s.add_all([SourceState(source=x) for x in ("anixart", "dreamcast", "anilist", "jikan")])
