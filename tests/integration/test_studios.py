@@ -65,3 +65,7 @@ async def test_enrichment(app, client):
             return httpx.Response(200, json={"translatedText": "Студия"})
         assert req.url.path == "/logo.png"
         return httpx.Response(200, content=image.getvalue())
+
+    settings = app.state.settings.model_copy(update={"studio_translate_url": "https://example.org/translate"})
+    async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as http:
+        assert await refresh_one(factory, http, settings)
