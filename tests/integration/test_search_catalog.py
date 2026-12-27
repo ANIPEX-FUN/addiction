@@ -20,3 +20,5 @@ async def test_search_alias_index_and_pages(app, client):
 
     for q in ("Ванпис", "van pis", "ONE-PIECE", "Большой куш", "One Pice"):
         assert (await search(q))["items"][0]["id"] == aid
+    first, second = await search("one piece"), await search("one piece", 100)
+    assert first["total"] == second["total"] == 106
