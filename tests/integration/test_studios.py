@@ -71,3 +71,5 @@ async def test_enrichment(app, client):
         assert await refresh_one(factory, http, settings)
         assert not await refresh_one(factory, http, settings)
     result = (await client.get(BASE + "/mappa")).json()
+    assert result["mal_id"] == 569 and result["description"] == "Студия"
+    assert result["established"] == "2011-06-14" and result["website"] == "https://example.org"
