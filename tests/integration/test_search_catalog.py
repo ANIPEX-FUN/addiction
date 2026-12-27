@@ -12,3 +12,7 @@ async def test_search_alias_index_and_pages(app, client):
         aid = a.id
         s.add(AnimeTitle(anime_id=aid, title="Большой куш"))
         s.add_all([Anime(title_en=f"One Piece Movie {i}") for i in range(105)])
+
+    async def search(q, offset=0):
+        response = await client.get("/api/v2/search", params={"q": q, "limit": 100, "offset": offset})
+        assert response.status_code == 200
