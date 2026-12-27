@@ -92,3 +92,8 @@ async def test_ambiguous_producer_keeps_local_credits(app, client):
     async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as http:
         assert await refresh_one(factory, http, app.state.settings)
     result = (await client.get(BASE + "/example")).json()
+    assert result["mal_id"] is None and result["anime_count"] == 1
+
+
+async def test_studio_fallback(app, client):
+    factory = app.state.session_factory
