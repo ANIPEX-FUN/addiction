@@ -69,3 +69,5 @@ async def test_enrichment(app, client):
     settings = app.state.settings.model_copy(update={"studio_translate_url": "https://example.org/translate"})
     async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as http:
         assert await refresh_one(factory, http, settings)
+        assert not await refresh_one(factory, http, settings)
+    result = (await client.get(BASE + "/mappa")).json()
