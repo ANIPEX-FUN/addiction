@@ -35,3 +35,8 @@ async def test_credits(app, client, seeded):
     async with app.state.session_factory.begin() as session:
         await session.execute(update(Anime).where(Anime.id == seeded["anime1"]).values(studios=["New"]))
     assert (await client.get(path + "?exclusive=true")).json()["total"] == 0
+    assert (await client.get(BASE + "/new")).json()["anime_count"] == 1
+
+
+async def test_enrichment(app, client):
+    factory = app.state.session_factory
