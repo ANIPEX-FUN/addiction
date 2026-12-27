@@ -30,3 +30,5 @@ async def test_credits(app, client, seeded):
     assert (await client.get(path + "?types=movie")).json()["total"] == 1
     assert (await client.get(path + "?genres=drama&status=finished&types=tv")).json()["total"] == 1
     assert (await client.get(path + "?year_from=2025&year_to=2020")).status_code == 400
+    assert (await client.get(BASE + "/missing/anime")).status_code == 404
+    assert (await client.get(BASE + "/madhouse/logo")).status_code == 404
