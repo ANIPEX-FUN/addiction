@@ -48,3 +48,16 @@ async def test_discover_and_merge(app, client):
         s.add_all([SourceState(source=x) for x in ("anixart", "dreamcast", "anilist", "jikan")])
     r = await client.get("/api/v2/search", params={"q": "Unknown release"})
     assert r.json()["meta"]["refresh_queued"]
+    async with app.state.session_factory.begin() as s:
+        assert set(await s.scalars(select(Job.source).where(Job.kind == "remote_search"))) == {
+            "anixart",
+            "dreamcast",
+            "anilist",
+            "jikan",
+            "aniliberty",
+            "shikimori",
+            "animego",
+        }
+        await merge_result(
+            s, normalize("anilist", dict(id=123, idMal=4, title={"romaji": "Sky Blue"}, startDate={"year": 2024}))
+        )
