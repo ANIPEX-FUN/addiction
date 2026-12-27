@@ -71,3 +71,12 @@ async def test_discover_and_merge(app, client):
         await merge_result(s, normalize("anilib", dict(id=12, eng_name="Sky Blue", releaseDate="2024-01-01")))
         assert len((await s.scalars(select(Anime))).all()) == 1
     result = (await client.get("/api/v2/search", params={"q": "Синее небо"})).json()
+    assert result["total"] == 1
+    assert {ref["source"] for ref in result["items"][0]["external_ids"]} == {
+        "anilib",
+        "mal",
+        "jikan",
+        "anilist",
+        "anixart",
+        "dreamcast",
+    }
