@@ -40,3 +40,6 @@ async def test_credits(app, client, seeded):
 
 async def test_enrichment(app, client):
     factory = app.state.session_factory
+    async with factory.begin() as session:
+        session.add(Anime(title_ru="Example", studios=["MAPPA"]))
+    image = BytesIO()
