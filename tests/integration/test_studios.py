@@ -84,3 +84,7 @@ async def test_ambiguous_producer_keeps_local_credits(app, client):
     factory = app.state.session_factory
     async with factory.begin() as session:
         session.add(Anime(title_ru="Example", studios=["Example"]))
+
+    def respond(req):
+        assert req.url.path == "/v4/producers"
+        return httpx.Response(200, json={"data": [{"mal_id": i, "titles": [{"title": "Example"}]} for i in (1, 2)]})
