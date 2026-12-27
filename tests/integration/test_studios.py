@@ -8,3 +8,9 @@ from app.domain.models import Anime, Studio
 from app.workers.studios import refresh_one
 
 BASE = "/api/v2/studios"
+
+
+async def test_credits(app, client, seeded):
+    async with app.state.session_factory.begin() as session:
+        session.add(Anime(title_ru="Joint", kind="movie", studios=[" MADHOUSE ", "Studio X", "Madhouse"]))
+        session.add(Anime(title_ru="Another", studios=["Studio-X"]))
