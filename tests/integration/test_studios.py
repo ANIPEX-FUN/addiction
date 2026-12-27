@@ -48,3 +48,18 @@ async def test_enrichment(app, client):
     def respond(req):
         if req.url.path == "/v4/producers":
             return httpx.Response(200, json={"data": [{"mal_id": 569, "titles": [{"title": "MAPPA"}]}]})
+        if req.url.path == "/v4/producers/569/full":
+            return httpx.Response(
+                200,
+                json={
+                    "data": {
+                        "mal_id": 569,
+                        "about": "Studio",
+                        "established": "2011-06-14T00:00:00Z",
+                        "images": {"jpg": {"image_url": "https://cdn.myanimelist.net/logo.png"}},
+                        "external": [{"name": "Official Site", "url": "https://example.org"}],
+                    }
+                },
+            )
+        if req.url.path == "/translate":
+            return httpx.Response(200, json={"translatedText": "Студия"})
