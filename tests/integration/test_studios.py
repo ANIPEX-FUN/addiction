@@ -78,3 +78,9 @@ async def test_enrichment(app, client):
     async with factory.begin() as session:
         await session.execute(update(Studio).values(description_ru=None))
     assert (await client.get(BASE + "/mappa")).json()["description"] == "Studio"
+
+
+async def test_ambiguous_producer_keeps_local_credits(app, client):
+    factory = app.state.session_factory
+    async with factory.begin() as session:
+        session.add(Anime(title_ru="Example", studios=["Example"]))
