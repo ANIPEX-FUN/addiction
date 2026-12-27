@@ -97,3 +97,9 @@ async def test_ambiguous_producer_keeps_local_credits(app, client):
 
 async def test_studio_fallback(app, client):
     factory = app.state.session_factory
+    async with factory.begin() as session:
+        session.add(Anime(title_ru="Example", studios=["MAPPA"]))
+
+    def respond(req):
+        if req.url.host == "api.jikan.moe":
+            raise httpx.ConnectTimeout("timeout")
