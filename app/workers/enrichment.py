@@ -36,6 +36,8 @@ async def shiki_batch(factory, client):
                     AnimeExternalId.source == "shikimori",
                     or_(AnimeSection.fetched_at.is_(None), AnimeSection.fetched_at < now - timedelta(days=14)),
                 )
+                .join(Anime, Anime.id == AnimeExternalId.anime_id)
+                .where(func.coalesce(Anime.info["shiki_retry"].astext, "") <= now.isoformat())
                 .order_by(AnimeExternalId.anime_id)
                 .limit(12)
             )
@@ -52,7 +54,10 @@ async def shiki_batch(factory, client):
     for aid, sid in rows:
         media = found.get(sid)
         async with factory.begin() as session:
-            profile = from_shiki(media) if media else {}
+            if not media:
+                await merge_info(session, aid, {"shiki_retry": (now + timedelta(hours=12)).isoformat()})
+                continue
+            profile = from_shiki(media)
             refs = {"mal": media.get("malId")} if media else {}
             if not await save_profile(session, aid, "shikimori", profile, refs, now):
                 await save_profile(session, aid, "shikimori", profile, fetched_at=now)
@@ -115,31 +120,47 @@ async def batch(factory, client, token):
                     Anime.title_jp,
                     Anime.kind,
                     Anime.year,
+                    external("anilist").label("ani"),
                     external("mal").label("mal"),
                     external("shikimori").label("shiki"),
                 )
                 .where((checked.is_(None)) | (checked < (now - timedelta(days=30)).isoformat()))
+                .where(func.coalesce(Anime.info["enrichment_retry"].astext, "") <= now.isoformat())
                 .order_by(Anime.id)
                 .limit(25)
             )
         ).all()
     if not rows:
         return False
-    ids = {r.id: int(r.mal or r.shiki) for r in rows if (r.mal or r.shiki or "").isdigit()}
     found = {}
-    if ids:
+    for direct in (True, False):
+        ids = {}
+        for row in rows:
+            value = row.ani if direct else (row.mal or row.shiki)
+            if bool(row.ani) == direct and (value or "").isdecimal():
+                ids[row.id] = int(value)
+        if not ids:
+            continue
+        query = QUERY.replace("idMal_in:", "id_in:") if direct else QUERY
         response = await client.post(
-            "https://graphql.anilist.co", json={"query": QUERY, "variables": {"ids": sorted(set(ids.values()))}}
+            "https://graphql.anilist.co", json={"query": query, "variables": {"ids": sorted(set(ids.values()))}}
         )
         response.raise_for_status()
         body = response.json()
         if body.get("errors"):
             raise ValueError("Invalid AniList response")
         media = body["data"]["Page"]["media"]
-        found = {x["idMal"]: x for x in media}
+        by_id = {x["id" if direct else "idMal"]: x for x in media}
+        found.update({aid: by_id.get(value) for aid, value in ids.items()})
     for row in rows:
-        item = found.get(ids.get(row.id))
-        if item and not matches(row, item):
+        item = found.get(row.id)
+        if item and not row.ani and not matches(row, item):
+            item = None
+        profile = from_anilist(item) if item else {}
+        if not any(
+            profile.get(field)
+            for field in ("title_en", "title_jp", "aliases", "tags", "status", "description", "genres", "poster_url")
+        ):
             item = None
         poster = (item.get("coverImage") or {}).get("extraLarge") if item else None
         alternative = None
@@ -152,17 +173,26 @@ async def batch(factory, client, token):
             if not item:
                 await merge_catalog(session, row.id, "legacy", None, None)
             if item:
-                await save_profile(
+                saved = await save_profile(
                     session,
                     row.id,
                     "anilist",
-                    from_anilist(item),
+                    profile,
                     {"anilist": item.get("id"), "mal": item.get("idMal")},
                     now,
                 )
+                if not saved:
+                    logging.warning("AniList profile rejected for anime %s", row.id)
+                    await merge_info(session, row.id, {"enrichment_retry": (now + timedelta(hours=6)).isoformat()})
+                    continue
             if alternative:
                 await merge_catalog(session, row.id, "tmdb", poster=alternative)
-            await merge_info(session, row.id, {"enrichment_v2": now.isoformat()})
+            if item and profile.get("tags") and profile.get("status"):
+                await merge_info(session, row.id, {"enrichment_v2": now.isoformat(), "enrichment_retry": ""})
+            elif item:
+                await merge_info(session, row.id, {"enrichment_retry": (now + timedelta(days=7)).isoformat()})
+            else:
+                await merge_info(session, row.id, {"enrichment_retry": (now + timedelta(hours=12)).isoformat()})
     return True
 
 
@@ -181,6 +211,7 @@ async def run_batches(factory, settings, provider):
 
 
 async def main():
+    from app.workers.deduplicate import periodic
     from app.workers.profile_archive import archive_loop
 
     settings = get_settings()
@@ -191,6 +222,7 @@ async def main():
             group.create_task(measure_loop(factory, settings, tmdb))
             group.create_task(studio_loop(factory, settings))
             group.create_task(archive_loop(factory))
+            group.create_task(periodic(factory))
             for provider in ("shikimori", "anilist"):
                 group.create_task(run_batches(factory, settings, provider))
     finally:

@@ -5,12 +5,13 @@ import logging
 import re
 from datetime import timedelta
 
-from sqlalchemy import or_, select
+from sqlalchemy import func, or_, select, update
 
 from app.domain.freshness import utcnow
-from app.domain.models import Anime, AnimeExternalId, AnimeSection, Job, SourceState
+from app.domain.models import Anime, AnimeExternalId, AnimeSection, AnimeTitle, Job, SourceState
 from app.ingestion.discovery import HOSTS, fetch, normalize
-from app.ingestion.profiles import clean, compact, save_profile, strings
+from app.ingestion.mirror import merge_info
+from app.ingestion.profiles import clean, compact, from_anilist, save_profile, strings
 from app.ingestion.resilience import ResilientClient
 
 
@@ -18,9 +19,9 @@ def key(value):
     return re.sub(r"[\W_]+", "", (value or "").casefold().replace("ё", "е"))
 
 
-def identify(source, rows, anime, ids):
+def identify(source, rows, anime, ids, aliases=()):
     matches = {}
-    names = {key(n) for n in [anime.title_ru, anime.title_en, anime.title_jp] if key(n)}
+    names = {key(n) for n in [anime.title_ru, anime.title_en, anime.title_jp, *aliases] if key(n)}
     for row in rows:
         bundle = normalize(source, row)
         if not bundle:
@@ -35,6 +36,12 @@ def identify(source, rows, anime, ids):
                 continue
             if anime.kind and fields.get("kind") and anime.kind != fields["kind"]:
                 continue
+            if (
+                anime.episodes_total
+                and fields.get("episodes_total")
+                and anime.episodes_total != fields["episodes_total"]
+            ):
+                continue
             if not any(key(t.title) in names for t in bundle.anime.titles):
                 continue
         matches[refs[source]] = (exact, row, bundle, refs)
@@ -42,11 +49,16 @@ def identify(source, rows, anime, ids):
     if len(chosen) != 1:
         return {}, {}
     _, row, bundle, refs = chosen[0]
+    if source == "anilist":
+        return from_anilist(row), refs
     profile = compact(bundle.anime.fields)
     profile["aliases"] = strings(t.title for t in bundle.anime.titles)
     if source == "jikan":
         profile.update(
             language="en",
+            status={"Finished Airing": "released", "Currently Airing": "ongoing", "Not yet aired": "anons"}.get(
+                row.get("status")
+            ),
             description=clean(row.get("synopsis")),
             score=row.get("score"),
             votes=row.get("scored_by"),
@@ -85,6 +97,7 @@ async def lookup_one(context, client, cursor):
     source = context.source
     now = utcnow()
     section = "profile:" + source
+    retry = "lookup_retry_" + source
     async with context.session_factory() as session:
         state = await session.get(SourceState, source)
         if not state or not state.enabled or (state.circuit_open_until and state.circuit_open_until > now):
@@ -94,16 +107,32 @@ async def lookup_one(context, client, cursor):
         ):
             return 10
         stmt = (
-            select(Anime.id, Anime.year, Anime.title_ru, Anime.title_en, Anime.title_jp, Anime.kind)
+            select(
+                Anime.id,
+                Anime.year,
+                Anime.title_ru,
+                Anime.title_en,
+                Anime.title_jp,
+                Anime.kind,
+                Anime.episodes_total,
+                Anime.info["anilist_attempt"].as_integer().label("attempt"),
+            )
             .outerjoin(AnimeSection, (AnimeSection.anime_id == Anime.id) & (AnimeSection.section == section))
-            .where(or_(AnimeSection.fetched_at.is_(None), AnimeSection.fetched_at < now - timedelta(days=30)))
+            .where(
+                or_(
+                    AnimeSection.fetched_at.is_(None),
+                    AnimeSection.data == {},
+                    AnimeSection.fetched_at < now - timedelta(days=30),
+                )
+            )
+            .where(func.coalesce(Anime.info[retry].astext, "") <= now.isoformat())
         )
         if source == "jikan":
             stmt = stmt.where(Anime.id.in_(select(AnimeExternalId.anime_id).where(AnimeExternalId.source == "mal")))
         elif source == "anilist":
             stmt = stmt.where(
                 ~select(AnimeExternalId.anime_id)
-                .where(AnimeExternalId.anime_id == Anime.id, AnimeExternalId.source.in_(("mal", "shikimori")))
+                .where(AnimeExternalId.anime_id == Anime.id, AnimeExternalId.source == "anilist")
                 .exists()
             )
         anime = (await session.execute(stmt.where(Anime.id > cursor[source]).order_by(Anime.id).limit(1))).first()
@@ -120,26 +149,41 @@ async def lookup_one(context, client, cursor):
                 )
             ).all()
         )
+        aliases = (
+            list(
+                await session.scalars(
+                    select(AnimeTitle.title).where(AnimeTitle.anime_id == anime.id).order_by(AnimeTitle.id).limit(16)
+                )
+            )
+            if source == "anilist"
+            else []
+        )
     name = (anime.title_en or anime.title_ru) if source == "anilist" else (anime.title_ru or anime.title_en)
+    if source == "anilist":
+        names = list(dict.fromkeys(n for n in (anime.title_en, anime.title_jp, *aliases, anime.title_ru) if n))
+        if names:
+            name = names[(anime.attempt or 0) % len(names)]
     rows = []
     if source == "jikan" and ids["mal"].isdecimal():
         result = await client.request_json("GET", f"/v4/anime/{int(ids['mal'])}/full", operation="anime.metadata")
         rows = [result.payload["data"]]
     elif name and (anime.year or source in ids):
         rows = await fetch(client, source, name, context.settings.anilib_token)
-    data, refs = identify(source, rows, anime, ids)
+    data, refs = identify(source, rows, anime, ids, aliases)
     async with context.session_factory.begin() as session:
-        if not await save_profile(session, anime.id, source, data, refs, now):
-            refs = {}
-            await save_profile(session, anime.id, source, {}, fetched_at=now)
-        if source == "anilist" and refs.get("mal"):
-            # A newly confirmed MAL ID enables the richer batched AniList query.
-            from sqlalchemy import update
-
+        if not data or not await save_profile(session, anime.id, source, data, refs, now):
+            patch = {retry: (now + timedelta(hours=6)).isoformat()}
+            if source == "anilist":
+                patch["anilist_attempt"] = (anime.attempt or 0) + 1
+            await merge_info(session, anime.id, patch)
+            return 10 if rows else 3
+        if source == "anilist" and refs.get("anilist"):
             await session.execute(
                 update(Anime)
                 .where(Anime.id == anime.id)
-                .values(info=Anime.info.op("-")("enrichment_v2"), updated_at=Anime.updated_at)
+                .values(
+                    info=Anime.info.op("-")("enrichment_v2").op("-")("enrichment_retry"), updated_at=Anime.updated_at
+                )
             )
     return 10 if rows else 3
 

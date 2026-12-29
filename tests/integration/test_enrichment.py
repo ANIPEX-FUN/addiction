@@ -13,7 +13,10 @@ from app.workers.registry import WorkerContext
 
 
 def test_taxonomy():
-    assert sum(1 + len(children) for g in TREE.values() for children in g.values()) == 101
+    assert sum(1 + len(children) for g in TREE.values() for children in g.values()) == 105
+    assert normalize(["cgdct", "CGDCT", "Реинкарнация", "Isekai", "гонки", "Гонки"]) == [
+        "CGDCT", "Исэкай", "Гонки"
+    ]
     assert normalize(["Сёнен", "Сёнэн", "DragonS", "Тёмное фэнтези", "School", "Новый жанр"]) == [
         "Сёнэн",
         "Фэнтези",
