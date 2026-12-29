@@ -78,6 +78,22 @@ x-api: &api
     start_period: 5s
 
 services:
+  catalog-versions:
+    image: addiction-api:local
+    build: .
+    environment:
+      <<: *app-env
+      PYTHONDONTWRITEBYTECODE: "1"
+    networks: [backend]
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    volumes:
+      - ./deploy/catalog_versions.py:/catalog_versions.py:ro
+      - catalog-versions:/versions
+    command: ["python", "/catalog_versions.py"]
   migrate:
     build: .
     env_file: *env-file
@@ -376,6 +392,8 @@ networks:
     internal: true
 
 volumes:
+  catalog-versions:
+    name: addiction_catalog_versions
   backups:
   addiction-pgdata:
   addiction-redis:
