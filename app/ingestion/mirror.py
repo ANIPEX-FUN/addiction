@@ -32,8 +32,10 @@ from app.domain.models import (
     UpdateEntry,
 )
 from app.domain.posters import best_poster
-from app.domain.ratings import SOURCES, anipex_score
+from app.domain.ratings import SOURCES, anipex_score, score_votes
 from app.ingestion.contracts import RawSnapshotRecord
+from app.ingestion.identity import SINGLE, match_import
+from app.ingestion.identity import key as identity_key
 from app.ingestion.streams import Stream, save_streams
 
 # Политика свежести (architecture.md, раздел 6.3).
@@ -246,9 +248,12 @@ async def _resolve_anime_id(
         )
         for ext in external_ids
     ]
-    return await session.scalar(
-        select(AnimeExternalId.anime_id).where(or_(*conditions)).order_by(AnimeExternalId.id).limit(1)
-    )
+    owners = list(await session.scalars(
+        select(AnimeExternalId.anime_id).where(or_(*conditions)).distinct().limit(2)
+    ))
+    if len(owners) > 1:
+        raise ValueError("External IDs belong to different anime records")
+    return owners[0] if owners else None
 
 
 async def upsert_anime_bundle(
@@ -266,8 +271,31 @@ async def upsert_anime_bundle(
     )
     await _lock_external_ids(session, external_ids)
     anime_id = await _resolve_anime_id(session, external_ids)
+    if anime_id is not None:
+        # Never attach a second provider identity to an existing release by a different anchor.
+        incoming = {r.source: r.external_id for r in external_ids if r.source in SINGLE}
+        if incoming and len(external_ids) > 1:
+            owned = await session.execute(
+                select(AnimeExternalId.source, AnimeExternalId.external_id).where(
+                    AnimeExternalId.anime_id == anime_id, AnimeExternalId.source.in_(incoming)
+                )
+            )
+            existing_refs = set(owned)
+            if any((source, incoming[source]) not in existing_refs for source, _ in existing_refs):
+                raise ValueError("Conflicting provider identity for anime")
+    if anime_id is None and normalized.fields.get("year"):
+        names = {identity_key(normalized.fields.get(k)) for k in ("title_ru", "title_en", "title_jp")}
+        for name in sorted(names - {""}):
+            await session.execute(text("SELECT pg_advisory_xact_lock(hashtextextended(:name, 18))"), {"name": name})
+        anime_id = await match_import(session, normalized.fields, external_ids, normalized.titles)
     fields = {key: value for key, value in normalized.fields.items() if key in ANIME_COLUMNS}
 
+    if slug := fields.get("slug"):
+        await session.execute(text("SELECT pg_advisory_xact_lock(hashtextextended(:slug, 19))"), {"slug": slug})
+        owner = await session.scalar(select(Anime.id).where(Anime.slug == slug))
+        if owner is not None and owner != anime_id:
+            # A slug is a display URL, never proof of identity.
+            fields.pop("slug")
     airing = {k: fields.pop(k, None) for k in ("year", "status", "released_on")}
     info = dict(normalized.fields.get("info") or {})
     airing["aired_on"] = info.pop("aired_on", None)
@@ -281,10 +309,8 @@ async def upsert_anime_bundle(
     else:
         anime = await session.get(Anime, anime_id, with_for_update=True, populate_existing=True)
         if anime is None:
-            anime = Anime(**{key: value for key, value in fields.items() if value is not None})
-            session.add(anime)
-            await session.flush()
-            anime_id = int(anime.id)
+            # A concurrent catalog merge may have moved this identity while we waited.
+            raise RuntimeError("Anime changed during import, retry the transaction")
         else:
             changed = False
             for key, value in fields.items():
@@ -601,7 +627,12 @@ async def merge_info(session, anime_id, info):
     await session.execute(
         update(Anime)
         .where(Anime.id == anime_id)
-        .values(info=merged, score=score, updated_at=utcnow() if score != current.score else Anime.updated_at)
+        .values(
+            info=merged,
+            score=score,
+            score_votes=score_votes(merged),
+            updated_at=utcnow() if score != current.score else Anime.updated_at,
+        )
     )
 
 
@@ -612,7 +643,10 @@ async def merge_catalog(session, anime_id, source, genres=None, poster=None):
         await session.execute(
             select(Anime.info, Anime.genres, Anime.poster_url).where(Anime.id == anime_id).with_for_update()
         )
-    ).one()
+    ).one_or_none()
+    if row is None:
+        # A concurrent merge retired this ID while the provider request was in flight.
+        return
     info = dict(row.info or {})
     by_source = dict(info.get("genres_by_source") or {})
     if not by_source and row.genres:
