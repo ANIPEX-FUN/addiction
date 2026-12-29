@@ -10,11 +10,12 @@ from sqlalchemy import select, update
 from app.core.metrics import KODIK_TOKEN_VALID
 from app.domain.models import Anime, AnimeExternalId, Job, SourceState, Translation
 from app.domain.playback import playback_ids, playback_seasons
+from app.domain.repositories import get_anime
 from app.ingestion.adapters import animego as ag
 from app.ingestion.adapters import kodik as ko
 from app.ingestion.adapters.embeds import EMBED_PROVIDERS, expand_episode
 from app.ingestion.adapters.players import PROVIDERS, resolve_extra
-from app.ingestion.contracts import InvalidPayloadError, UpstreamHTTPError
+from app.ingestion.contracts import InvalidPayloadError, UpstreamHTTPError, UpstreamNotFoundError
 from app.ingestion.mirror import (
     replace_schedule_entries,
     set_anime_freshness,
@@ -97,11 +98,14 @@ async def animego_job(ctx, job):
                     bundle.updates.append(entry)
                 bundles.append(bundle)
         else:
-            result = await (
-                adapter.search(query(job))
-                if job.kind == "remote_search"
-                else adapter.catalog(int(job.payload.get("page_from", 1)))
-            )
+            page = int(job.payload.get("page_from", 1))
+            try:
+                result = await (adapter.search(query(job)) if job.kind == "remote_search" else adapter.catalog(page))
+            except UpstreamNotFoundError:
+                if job.kind != "backfill" or not job.payload.get("bootstrap") or page <= 1:
+                    raise
+                await finish_backfill(session, "animego")
+                return {"operation": "backfill", "items": 0}
             bundles = await asyncio.to_thread(ag.listing, result.payload)
             complete = not bundles or "/anime/__page__" not in result.payload
         return await persist(session, result, bundles, job, complete=complete)
@@ -159,9 +163,10 @@ async def resolve_links(ctx, job):
     if source == "cvh":
         source = "cdnvideohub"
     async with ctx.session_factory() as session:
-        anime = await session.get(Anime, anime_id)
+        anime = await get_anime(session, anime_id)
         if anime is None:
             raise InvalidPayloadError("unknown anime")
+        anime_id = anime.id
         ids = await playback_ids(session, anime)
         seasons = await playback_seasons(session, ids, payload.get("season", 1))
         if payload.get("translation_id"):

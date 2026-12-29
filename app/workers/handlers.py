@@ -148,7 +148,7 @@ async def _resolve_external_id(context: WorkerContext, job: Job) -> str:
     async with context.session_factory() as session:
         anime: Anime | None = None
         if anime_id is not None:
-            anime = await session.get(Anime, anime_id)
+            anime = await get_anime(session, anime_id)
         if anime is None and anime_ref is not None:
             anime = await get_anime(session, str(anime_ref))
         if anime is not None:

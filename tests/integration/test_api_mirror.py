@@ -72,7 +72,7 @@ async def test_anime_fresh_card_etag_and_lookup(app, client, seeded):
     assert item["status"] == "finished"
     assert item["year"] == 2023
     assert item["score"] == 9.1
-    assert item["genres"] == ["Adventure", "Drama", "Fantasy"]
+    assert item["genres"] == ["Приключения", "Драма", "Фэнтези"]
     assert item["studios"] == ["Madhouse"]
     assert item["episode_duration"] == 24
     assert item["description"]
@@ -270,7 +270,7 @@ async def test_episode_players(client, seeded):
     player, = response.json()["items"]
     assert player["provider"] == "kodik"
     track, = player["translations"]
-    assert track["id"] == seeded["translation1"] and track["name"] == "AniLibria"
+    assert track["id"] == seeded["translation1"] and track["name"] == "AniLiberty (AniLibria)"
     assert track["modes"] == ["embed", "hls"] and track["qualities"] == [1080]
     assert track["embed_only"] is False
     assert track["source"] == "kodik"
@@ -311,7 +311,7 @@ async def test_episodes_translations_streams_and_resolve(app, client, seeded):
     assert translations.headers["X-Data-Freshness"] == "fresh"
     tr_items = translations.json()["items"]
     assert len(tr_items) == 1
-    assert tr_items[0]["name"] == "AniLibria"
+    assert tr_items[0]["name"] == "AniLiberty (AniLibria)"
     assert tr_items[0]["player"] == "kodik"
     assert tr_items[0]["series_from"] == 1
 
@@ -332,7 +332,7 @@ async def test_episodes_translations_streams_and_resolve(app, client, seeded):
     hls = stream_body["items"][1]
     assert hls["url"].startswith("https://cdn.example.invalid/master.m3u8")
     assert hls["headers"] == {"Referer": "https://kodik.example.invalid/"}
-    assert hls["translation"]["name"] == "AniLibria"
+    assert hls["translation"]["name"] == "AniLiberty (AniLibria)"
     assert hls["expires_at"] is not None
     by_provider = await client.get(f"/api/v2/anime/{anime1}/episodes/1/streams?provider=kodik")
     assert by_provider.json()["items"] == stream_body["items"]
@@ -500,7 +500,9 @@ async def test_schedule_updates_season_catalog_and_sources(app, client, seeded):
     assert cat_body["total"] == 4
     assert cat_body["page"] == 1
     assert cat_body["limit"] == 20
-    assert [item["id"] for item in cat_body["items"]] == [anime1, anime4, anime2, anime3]
+    # In December the current winter season is labeled with next year.
+    expected = [anime1, anime3, anime4, anime2] if season_year > seeded["now"].year else [anime1, anime4, anime2, anime3]
+    assert [item["id"] for item in cat_body["items"]] == expected
 
     filtered = await client.get("/api/v2/catalog", params={"types": "movie"})
     assert filtered.json()["total"] == 1
@@ -524,7 +526,7 @@ async def test_schedule_updates_season_catalog_and_sources(app, client, seeded):
     assert paged.status_code == 200
     paged_body = paged.json()
     assert paged_body["total"] == 4
-    assert [item["id"] for item in paged_body["items"]] == [anime2, anime3]
+    assert [item["id"] for item in paged_body["items"]] == expected[2:]
 
     bad_years = await client.get("/api/v2/catalog", params={"year_from": 2025, "year_to": 2020})
     assert bad_years.status_code == 400
@@ -536,7 +538,7 @@ async def test_schedule_updates_season_catalog_and_sources(app, client, seeded):
     filters = await client.get("/api/v2/catalog/filters")
     assert filters.status_code == 200
     filters_body = filters.json()
-    assert filters_body["genres"] == ["Action", "Adventure", "Comedy", "Drama", "Fantasy"]
+    assert filters_body["genres"] == ["Драма", "Комедия", "Приключения", "Фэнтези", "Экшен"]
     assert filters_body["studios"] == ["Madhouse", "Old Studio", "Season Studio", "Studio X"]
     assert filters_body["kinds"] == ["movie", "tv"]
     assert filters_body["statuses"] == ["finished", "ongoing", "released"]

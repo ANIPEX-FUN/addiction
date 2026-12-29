@@ -77,7 +77,7 @@ async def _serve_anime(
 ) -> Any:
     snapshot = await _detail_snapshot(session, cache, anime, "anime")
     state = assess_freshness(snapshot, has_data=True)
-    cache_key = f"anime:rich:{anime.id}"
+    cache_key = f"anime:rich:v2:{anime.id}"
 
     external_ids = await get_external_ids(session, anime.id)
     source, refresh_payload = sync_anime_request(
@@ -172,7 +172,7 @@ async def anime_detail_view(
     if not ref:
         raise AppError(400, "bad_arguments", "anime_ref must not be blank")
     if ref.isdecimal():
-        cached_resp = get_cached(request, cache, await cache.get_json(f"anime:rich:{int(ref)}", scope=request.scope))
+        cached_resp = get_cached(request, cache, await cache.get_json(f"anime:rich:v2:{int(ref)}", scope=request.scope))
         if cached_resp is not None:
             return cached_resp
 
@@ -204,7 +204,9 @@ async def anime_episodes(
     cache: Cache = Depends(get_cache),
     settings: Settings = Depends(get_app_settings),
 ) -> Any:
-    anime = await session.get(Anime, anime_id)
+    anime = await get_anime(session, anime_id)
+    if anime:
+        anime_id = anime.id
     if anime is None:
         return await pending_response(
             request,
@@ -219,7 +221,7 @@ async def anime_episodes(
     seasons = await playback_seasons(session, ids, 1)
     episodes = await get_episodes(session, ids, season=season)
     state = assess_freshness(snapshot, has_data=bool(episodes) or snapshot is not None)
-    cache_key = f"episodes:{ids}:{season if season is not None else 'all'}"
+    cache_key = f"episodes:v2:{ids}:{season if season is not None else 'all'}"
 
     if state in ("fresh", "stale"):
         cached = await cache.get_json(cache_key)
@@ -268,7 +270,9 @@ async def anime_translations(
     cache: Cache = Depends(get_cache),
     settings: Settings = Depends(get_app_settings),
 ) -> Any:
-    anime = await session.get(Anime, anime_id)
+    anime = await get_anime(session, anime_id)
+    if anime:
+        anime_id = anime.id
     if anime is None:
         return await pending_response(
             request,
@@ -282,7 +286,7 @@ async def anime_translations(
     ids = await playback_ids(session, anime)
     translations = await get_translations(session, ids)
     state = assess_freshness(snapshot, has_data=bool(translations) or snapshot is not None)
-    cache_key = f"translations:{ids}"
+    cache_key = f"translations:v2:{ids}"
 
     if state in ("fresh", "stale"):
         cached = await cache.get_json(cache_key)

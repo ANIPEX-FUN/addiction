@@ -26,9 +26,9 @@ from app.core.db import get_session
 from app.core.errors import AppError
 from app.core.metrics import PENDING_RESPONSES_TOTAL
 from app.domain.freshness import utcnow
-from app.domain.models import Anime, Episode, Job
+from app.domain.models import Episode, Job
 from app.domain.playback import playback_ids, playback_seasons
-from app.domain.repositories import get_streams
+from app.domain.repositories import get_anime, get_streams
 from app.domain.serializers import stream_out
 from app.workers.queue import job_key_for
 
@@ -191,7 +191,9 @@ async def _episode_response(
     source: str | None = None,
     quality: int | None = None,
 ) -> Any:
-    anime = await session.get(Anime, anime_id)
+    anime = await get_anime(session, anime_id)
+    if anime:
+        anime_id = anime.id
     if anime is None:
         return await pending_response(
             request,
@@ -281,7 +283,7 @@ async def resolve_streams(
     body: ResolveStreamRequest,
     session: AsyncSession = Depends(get_session),
 ) -> Any:
-    anime = await session.get(Anime, body.anime_id)
+    anime = await get_anime(session, body.anime_id)
     if anime is None:
         raise AppError(404, "not_found", f"Anime {body.anime_id} is not mirrored yet")
 
@@ -289,7 +291,7 @@ async def resolve_streams(
     if body.source is not None and not source_norm:
         raise AppError(400, "bad_arguments", "Field 'source' must not be blank")
     payload_job = _resolve_payload(
-        anime_id=body.anime_id,
+        anime_id=anime.id,
         season=body.season,
         number=body.episode_number,
         translation_id=body.translation_id,

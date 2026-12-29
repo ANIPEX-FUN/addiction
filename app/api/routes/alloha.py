@@ -16,9 +16,11 @@ from app.api.services.freshness import local_meta, pending_response
 from app.core.db import get_session
 from app.core.errors import AppError
 from app.domain.freshness import utcnow
-from app.domain.models import Anime, Episode, Job, Translation, VideoSource
+from app.domain.models import Episode, Job, Translation, VideoSource
 from app.domain.playback import playback_ids, playback_seasons
+from app.domain.repositories import get_anime
 from app.domain.serializers import playback_headers
+from app.domain.translations import display_name
 from app.workers.queue import job_key_for
 
 router = APIRouter(prefix="/anime/{anime_id}/players/alloha", tags=["Alloha"], dependencies=[Depends(verify_api_key)])
@@ -76,7 +78,9 @@ def translation_code(video, tr):
 
 
 async def resolve(request, session, anime_id, state):
-    anime = await session.get(Anime, anime_id)
+    anime = await get_anime(session, anime_id)
+    if anime:
+        anime_id = anime.id
     if not anime:
         raise AppError(404, "not_found", "Unknown anime")
     ids = await playback_ids(session, anime)
@@ -105,7 +109,7 @@ async def resolve(request, session, anime_id, state):
             (code, video.url),
             dict(
                 translation=code,
-                name=tr.name if tr else None,
+                name=display_name(tr.name) if tr else None,
                 source=video.source,
                 stream_id=video.id,
                 headers=playback_headers(video),
