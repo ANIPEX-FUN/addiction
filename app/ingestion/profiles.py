@@ -203,6 +203,8 @@ def from_shiki(m):
 
 async def save_profile(session, anime_id, source, data, refs=None, fetched_at=None):
     """Merge under a row lock. Never reassign a provider ID or replace a newer snapshot."""
+    if not compact(data):
+        return False
     now = fetched_at or utcnow()
     await _lock_external_ids(
         session,

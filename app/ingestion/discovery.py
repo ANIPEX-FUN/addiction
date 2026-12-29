@@ -22,7 +22,7 @@ HOSTS = {
 }
 QUERY = """query ($q:String!) {Page(perPage:25) {
  media(type:ANIME,search:$q) {id idMal title{romaji english native} synonyms
- startDate{year} format episodes coverImage{large}}
+ startDate{year month day} endDate{year month day} status format episodes tags{name isMediaSpoiler} coverImage{large}}
 }}"""
 
 
@@ -108,6 +108,8 @@ def normalize(source, row):
     fields = dict(title_ru=ru, title_en=en, title_jp=native, year=year, poster_url=poster)
     if kind in {"tv", "movie", "ona", "ova", "special", "music", "tv_special"}:
         fields["kind"] = kind
+    if isinstance(row.get("episodes"), int) and row["episodes"] > 0:
+        fields["episodes_total"] = row["episodes"]
     titles = [
         NormalizedTitle(s.strip(), lang, "synonym")
         for s, lang in [(ru, "ru"), (en, "en"), (native, "ja"), *((a, "und") for a in aliases)]
@@ -158,9 +160,12 @@ async def merge_result(session, bundle):
             a.source == b.source and a.external_id != b.external_id for a in refs for b in item.external_ids
         ):
             return
+        anime = await session.get(Anime, anime_id)
+        if any(fields.get(k) and getattr(anime, k) and fields[k] != getattr(anime, k)
+               for k in ("year", "kind", "episodes_total")):
+            return
         anchor = refs[0]
         item.external_ids.append(NormalizedExternalId(anchor.source, anchor.external_id, anchor.id_type))
-        anime = await session.get(Anime, anime_id)
         item.fields = {k: v for k, v in fields.items() if not getattr(anime, k)}
     elif not fields["year"] and bundle.source in {"anixart", "dreamcast", "anilib"}:
         return

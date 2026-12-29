@@ -111,7 +111,10 @@ def detail(payload):
     date = str(data.get("datePublished", ""))
     fields = bundle.anime.fields
     fields.update(
-        title_en=data.get("alternateName"),
+        title_en=next((v for v in data.get("alternateName") if isinstance(v, str)), None)
+        if isinstance(data.get("alternateName"), list) else data.get("alternateName"),
+        kind={"Movie": "movie", "TVSeries": "tv", "TVSeason": "tv"}.get(data.get("@type")),
+        status={"Ended": "released", "Returning Series": "ongoing"}.get(data.get("status")),
         description=data.get("description"),
         poster_url=data.get("image"),
         year=int(date[:4]) if date[:4].isdigit() else None,
