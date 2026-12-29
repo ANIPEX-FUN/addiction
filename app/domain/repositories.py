@@ -10,12 +10,12 @@ from collections.abc import Iterable, Sequence
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import BigInteger, Float, Integer, exists, func, literal_column, or_, select, text
+from sqlalchemy import BigInteger, Float, Integer, case, exists, func, literal_column, or_, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import ALL_SOURCES
 from app.domain.freshness import ensure_utc, utcnow
-from app.domain.genres import TREE, variants
+from app.domain.genres import TREE, normalize, variants
 from app.domain.models import (
     Anime,
     AnimeExternalId,
@@ -29,17 +29,26 @@ from app.domain.models import (
     UpdateEntry,
     VideoSource,
 )
+from app.domain.translations import studio_matches
 
 CATALOG_SORTS = ("popular", "score", "year", "updated", "title")
 
 
 async def get_anime(session: AsyncSession, ref: int | str) -> Anime | None:
     if isinstance(ref, int) or (isinstance(ref, str) and ref.isdigit()):
-        return await session.get(Anime, int(ref))
+        anime = await session.get(Anime, int(ref))
+        if anime:
+            return anime
+        target = await session.scalar(text("SELECT anime_id FROM anime_redirects WHERE old_id=:id"), {"id": int(ref)})
+        return await session.get(Anime, target) if target else None
     if not isinstance(ref, str) or not ref.strip():
         return None
     stmt = select(Anime).where(Anime.slug == ref.strip()).limit(1)
-    return (await session.scalars(stmt)).first()
+    anime = (await session.scalars(stmt)).first()
+    if anime:
+        return anime
+    target = await session.scalar(text("SELECT anime_id FROM anime_redirects WHERE old_slug=:slug"), {"slug": ref.strip()})
+    return await session.get(Anime, target) if target else None
 
 
 async def get_anime_by_external(
@@ -153,7 +162,7 @@ def _completed_by_today():
     return (
         or_(Anime.year.is_(None), Anime.year <= today.year),
         or_(Anime.released_on.is_(None), Anime.released_on <= today),
-        func.coalesce(Anime.info["aired_on"].astext, "") <= today.isoformat(),
+        func.coalesce(Anime.premiere_iso, "") <= today.isoformat(),
     )
 
 
@@ -262,6 +271,22 @@ async def search_anime(
     return [], int((await session.scalar(total_stmt)) or 0)
 
 
+def _rating_order():
+    # Fixed catalog mean (6.77 rounded) keeps ranks stable across filters and pages.
+    today = utcnow().date()
+    started = (
+        func.lower(func.coalesce(Anime.status, "")).in_(("ongoing", "released", "finished"))
+        & or_(Anime.year.is_(None), Anime.year <= today.year)
+        & (func.coalesce(Anime.premiere_iso, "") <= today.isoformat())
+    )
+    votes = Anime.score_votes
+    prior_votes = 5000
+    weighted = (Anime.score * votes + 6.8 * prior_votes) / (votes + prior_votes)
+    # Keep announcements and unverified scores discoverable after ranked titles.
+    rank = case((started & (votes > 0), weighted))
+    return [rank.desc().nullslast(), started.desc(), votes.desc(), Anime.score.desc().nullslast()]
+
+
 async def catalog_anime(
     session: AsyncSession,
     *,
@@ -327,7 +352,7 @@ async def catalog_anime(
         conditions.append(
             exists(
                 select(1).where(
-                    Translation.anime_id == Anime.id, func.lower(Translation.name) == translation.strip().lower()
+                    Translation.anime_id == Anime.id, studio_matches(translation)
                 )
             )
         )
@@ -370,7 +395,7 @@ async def catalog_anime(
 
     order_by: list[Any]
     if sort == "score":
-        order_by = [Anime.score.desc().nullslast(), Anime.id]
+        order_by = [*_rating_order(), Anime.id]
     elif sort == "year":
         order_by = [Anime.year.desc().nullslast(), Anime.id]
     elif sort == "updated":
@@ -378,7 +403,7 @@ async def catalog_anime(
     elif sort == "title":
         order_by = [Anime.title_ru.asc().nullslast(), Anime.id]
     else:  # popular
-        order_by = [Anime.score.desc().nullslast(), Anime.updated_at.desc(), Anime.id]
+        order_by = [*_rating_order(), Anime.updated_at.desc(), Anime.id]
 
     stmt = select(Anime)
     if conditions:
@@ -433,7 +458,7 @@ async def catalog_filters(session: AsyncSession) -> dict[str, Any]:
     ]
     year_min, year_max = (await session.execute(select(func.min(Anime.year), func.max(Anime.year)))).one()
     return {
-        "genres": genres,
+        "genres": sorted(normalize(genres), key=str.casefold),
         "genre_tree": TREE,
         "studios": studios,
         "kinds": kinds,
@@ -488,7 +513,7 @@ async def season_anime(
     stmt = (
         select(Anime)
         .where(Anime.year == year, Anime.season == season)
-        .order_by(Anime.score.desc().nullslast(), Anime.id)
+        .order_by(*_rating_order(), Anime.id)
         .limit(limit)
     )
     return list((await session.scalars(stmt)).all())

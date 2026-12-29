@@ -94,7 +94,7 @@ async def catalog(
         "limit": limit,
     }
     digest = hashlib.sha256(orjson.dumps(cache_params, option=orjson.OPT_SORT_KEYS)).hexdigest()[:24]
-    cache_key = f"catalog:v4:{digest}"
+    cache_key = f"catalog:v6:{digest}"
     cached = await cache.get_json(cache_key) if has_video is None else None
     cached_resp = get_cached(request, cache, cached)
     if cached_resp is not None:
@@ -134,7 +134,7 @@ async def filters(
     session: AsyncSession = Depends(get_session),
     cache: Cache = Depends(get_cache),
 ) -> Any:
-    cache_key = "catalog:v3:filters"
+    cache_key = "catalog:v4:filters"
     cached = await cache.get_json(cache_key)
     cached_resp = get_cached(request, cache, cached)
     if cached_resp is not None:

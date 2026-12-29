@@ -80,3 +80,29 @@ async def test_discover_and_merge(app, client):
         "anixart",
         "dreamcast",
     }
+
+
+async def test_catalog_rank(app):
+    from app.domain.repositories import catalog_anime
+    from app.ingestion.mirror import merge_info
+
+    async with app.state.session_factory.begin() as session:
+        for title, status, score, votes in (
+            ("announcement", "anons", 10, 500000),
+            ("future", "ongoing", 10, 500000),
+            ("small", "released", 10, 10),
+            ("established", "ongoing", 8.9, 4000),
+            ("large", "released", 8.8, 50000),
+            ("unknown", "released", 10, None),
+        ):
+            anime = Anime(title_en=title, status=status, year=9999 if title == "future" else 2020)
+            session.add(anime)
+            await session.flush()
+            await merge_info(session, anime.id, {"score_mal": score, "votes_mal": votes})
+        for sort in ("score", "popular"):
+            rows, total = await catalog_anime(session, sort=sort, limit=3)
+            assert total == 6
+            assert [a.title_en for a in rows] == ["large", "established", "small"]
+            assert float(rows[0].score) == 8.8
+            rows, total = await catalog_anime(session, sort=sort, status="anons")
+            assert total == 1 and rows[0].title_en == "announcement"
