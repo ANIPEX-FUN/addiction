@@ -3,13 +3,33 @@ from datetime import date
 import httpx
 from sqlalchemy import event, select, update
 
-from app.domain.models import Anime, AnimeExternalId, Job, RawSnapshot
+from app.domain.models import Anime, AnimeExternalId, Job, RawSnapshot, Translation
 from app.ingestion.adapters.aniliberty import liberty_info
 from app.ingestion.adapters.kodik import kodik_info
 from app.ingestion.adapters.shikimori import shiki_info
 from app.ingestion.mirror import merge_info
 from app.workers.handlers import DEFAULT_HANDLERS, register_default_handlers
 from app.workers.registry import WorkerContext
+
+
+async def test_label_aliases(app, client):
+    async with app.state.session_factory.begin() as session:
+        for index, names in enumerate([["AniLibria.TV Old", "AniLiberty"], ["AniLibria", "Dream Cast", "DreamCast"]]):
+            anime = Anime(genres=["cgdct", "CGDCT", "Реинкарнация" if index else "Исэкай"])
+            session.add(anime)
+            await session.flush()
+            for i, name in enumerate(names):
+                session.add(Translation(anime_id=anime.id, source=str(i), name=name, translation_id=str(i)))
+    directory = (await client.get("/api/v2/translations", params={"q": "anilibria.tv old"})).json()
+    assert directory["total"] == 1
+    assert directory["items"][0]["anime_count"] == 2
+    assert (await client.get("/api/v2/translations?q=dreamcast")).json()["total"] == 1
+    for alias in ("AniLiberty (AniLibria)", "AniLibria.TV", "AniLiberty"):
+        params = {"genres": "Исэкай,CGDCT", "translation": alias}
+        result = (await client.get("/api/v2/catalog", params=params)).json()
+        assert result["total"] == 2
+        assert all(item["genres"] == ["CGDCT", "Исэкай"] for item in result["items"])
+    assert (await client.get("/api/v2/catalog", params={"exclude_genres": "Реинкарнация"})).json()["total"] == 0
 
 
 async def test_list_batch_and_filters(app, client, seeded):
@@ -68,9 +88,9 @@ async def test_list_batch_and_filters(app, client, seeded):
     for key, value in (("exclude_genres", "Drama"), ("has_video", False), ("episodes_min", 29)):
         result = await client.get("/api/v2/catalog", params={**params, key: value})
         assert result.status_code == 400 if key == "episodes_min" else result.json()["total"] == 0
-    assert (await client.get("/api/v2/translations?q=anilib")).json()["items"][0]["name"] == "AniLibria"
+    assert (await client.get("/api/v2/translations?q=anilib")).json()["items"][0]["name"] == "AniLiberty (AniLibria)"
     episodes = (await client.get(f"/api/v2/anime/{anime_id}/episodes")).json()["items"]
-    assert episodes[0]["available_translations"][0]["name"] == "AniLibria"
+    assert episodes[0]["available_translations"][0]["name"] == "AniLiberty (AniLibria)"
 
 
 async def test_section_queue_and_cast(app, client, seeded):

@@ -6,7 +6,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, Request
 from pydantic import BaseModel, Field
-from sqlalchemy import func, select
+from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import verify_api_key
@@ -18,8 +18,9 @@ from app.core.errors import AppError
 from app.domain.freshness import utcnow
 from app.domain.models import Anime, AnimeExternalId, AnimeSection, AnimeTitle, Job, Translation
 from app.domain.profiles import enrich_detail, load_sections
-from app.domain.repositories import get_external_ids
+from app.domain.repositories import get_anime, get_external_ids
 from app.domain.serializers import anime_detail, anime_list_item
+from app.domain.translations import GROUPS, directory_name, key
 from app.workers.queue import job_key_for
 
 router = APIRouter(tags=["Anipex"], dependencies=[Depends(verify_api_key)])
@@ -39,7 +40,11 @@ class BatchResponse(BaseModel):
 @router.post("/anime/batch", response_model=BatchResponse)
 async def batch(request: Request, body: BatchRequest, session: Session):
     """До 100 внутренних ID. Сохраняет порядок, повторы пропускает."""
-    keys = list(dict.fromkeys(body.ids))
+    redirects = dict((await session.execute(
+        text("SELECT old_id,anime_id FROM anime_redirects WHERE old_id=ANY(CAST(:keys AS bigint[]))"),
+        {"keys": body.ids},
+    )).all())
+    keys = list(dict.fromkeys(redirects.get(k, k) for k in body.ids))
     rows = {a.id: a for a in await session.scalars(select(Anime).where(Anime.id.in_(keys)))}
     groups = []
     for model in (AnimeExternalId, AnimeTitle):
@@ -60,6 +65,7 @@ async def batch(request: Request, body: BatchRequest, session: Session):
 
 class Studio(BaseModel):
     source: str
+    sources: list[str]
     name: str
     type: str | None
     anime_count: int
@@ -81,24 +87,28 @@ async def translations(
     limit: int = Query(100, ge=1, le=500),
     offset: int = Query(0, ge=0),
 ):
-    """Справочник озвучек и субтитров по названию, типу и источнику."""
-    stmt = (
-        select(
-            Translation.source,
-            func.min(Translation.name).label("name"),
-            Translation.type,
-            func.count(func.distinct(Translation.anime_id)).label("anime_count"),
-        )
-        .where(Translation.name.is_not(None), Translation.name != "")
-        .group_by(Translation.source, func.lower(Translation.name), Translation.type)
+    """Одна строка на студию с числом уникальных тайтлов по всем источникам."""
+    labels = select(
+        directory_name().label("name"), Translation.source, Translation.type, Translation.anime_id
+    ).where(func.trim(Translation.name) != "").subquery()
+    cols = labels.c
+    stmt = select(
+        func.min(cols.name).label("name"),
+        func.array_agg(func.distinct(cols.source)).label("sources"),
+        func.min(cols.type).label("type"),
+        func.count(func.distinct(cols.anime_id)).label("anime_count"),
+    ).group_by(func.lower(cols.name)).order_by(func.lower(cols.name))
+    items = []
+    query = key(q)
+    for row in (await session.execute(stmt)).mappings():
+        name = row["name"]
+        if query and not any(query in key(alias) for alias in (name, *GROUPS.get(name, ()))):
+            continue
+        sources = row["sources"]
+        items.append(Studio(**row, source=sources[0] if len(sources) == 1 else "multiple"))
+    result = Directory(
+        items=items[offset : offset + limit], total=len(items), limit=limit, offset=offset, meta=local_meta()
     )
-    if q:
-        stmt = stmt.where(Translation.name.icontains(q, autoescape=True))
-    total = await session.scalar(select(func.count()).select_from(stmt.subquery()))
-    result = await session.execute(
-        stmt.order_by(func.lower(Translation.name), Translation.source, Translation.type).limit(limit).offset(offset)
-    )
-    result = Directory(items=result.mappings().all(), total=total, limit=limit, offset=offset, meta=local_meta())
     return api_response(request, result.model_dump(), meta=result.meta)
 
 
@@ -148,7 +158,9 @@ async def request_mal_score(session, anime_id):
 
 def endpoint(name):
     async def load(anime_id, request, session, page):
-        anime = await session.get(Anime, anime_id)
+        anime = await get_anime(session, anime_id)
+        if anime:
+            anime_id = anime.id
         if not anime:
             raise AppError(404, "not_found", "Anime not mirrored")
         ids = {v.source: v.external_id for v in await get_external_ids(session, anime_id)}
