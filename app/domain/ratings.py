@@ -50,6 +50,12 @@ def source_votes(info):
     return votes
 
 
+def score_votes(info):
+    """Count only votes from providers contributing a valid score."""
+    votes = source_votes(info)
+    return sum(votes.get(source, 0) for source in source_scores(info))
+
+
 def anipex_score(info):
     scores = source_scores(info)
     votes = source_votes(info)

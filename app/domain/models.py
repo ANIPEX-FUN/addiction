@@ -11,6 +11,7 @@ from sqlalchemy import (
     BigInteger,
     Boolean,
     CheckConstraint,
+    Computed,
     Date,
     DateTime,
     ForeignKey,
@@ -96,6 +97,8 @@ class Anime(TimestampMixin, Base):
     season: Mapped[str | None] = mapped_column(String(16), nullable=True)
     episodes_total: Mapped[int | None] = mapped_column(Integer, nullable=True)
     episode_duration: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    premiere_iso: Mapped[str | None] = mapped_column(Text, Computed("info ->> 'aired_on'", persisted=True))
+    score_votes: Mapped[int] = mapped_column(BigInteger, server_default=text("0"), default=0)
     score: Mapped[float | None] = mapped_column(Numeric(4, 2), nullable=True)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
     poster_url: Mapped[str | None] = mapped_column(Text, nullable=True)
