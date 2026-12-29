@@ -4,6 +4,7 @@ from collections.abc import Iterable
 from datetime import date, datetime
 from typing import Any
 
+from app.domain.genres import normalize
 from app.domain.models import (
     Anime,
     AnimeExternalId,
@@ -17,6 +18,7 @@ from app.domain.models import (
 )
 from app.domain.posters import best_poster
 from app.domain.ratings import source_scores, source_votes
+from app.domain.translations import display_name
 
 
 def _score(value: Any) -> float | None:
@@ -65,7 +67,7 @@ def anime_list_item(anime: Anime) -> dict[str, Any]:
         **{k: info.get(k) for k in ("aired_on", "rating", "backdrop_url")},
         "score": _score(anime.score),
         "poster_url": best_poster(info, anime.poster_url),
-        "genres": list(anime.genres or []),
+        "genres": normalize(anime.genres or []),
     }
 
 
@@ -119,7 +121,7 @@ def translation_out(translation: Translation) -> dict[str, Any]:
         "id": translation.id,
         "source": translation.source,
         "translation_id": translation.translation_id,
-        "name": translation.name,
+        "name": display_name(translation.name),
         "type": translation.type,
         "player": translation.player,
         "series_from": translation.series_from,
@@ -150,7 +152,7 @@ def stream_out(video: VideoSource, translation: Translation | None) -> dict[str,
                 "id": translation.id,
                 "source": translation.source,
                 "translation_id": translation.translation_id,
-                "name": translation.name,
+                "name": display_name(translation.name),
                 "type": translation.type,
                 "player": translation.player,
             }

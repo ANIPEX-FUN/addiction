@@ -4,7 +4,7 @@ DATA = """Японские
 Бисёнэн|Bishounen|Bishōnen
 Гендерная интрига|Gender Bending|Gender Swap|Магическая смена пола
 Дзёсэй|Дзёсей|Josei
-Исэкай|Исекай|Isekai
+Исэкай|Исекай|Isekai|Реинкарнация|Reincarnation
 Махо-сёдзё|Mahou Shoujo|Magical Girl
 Меха|Mecha
 Меха/Пилотируемые роботы|Piloted Robots|Real Robot
@@ -67,6 +67,10 @@ DATA = """Японские
 Экшен/Сражения на мечах|Swordplay|Swordsmanship
 Эротика|Erotica
 Другие жанры
+CGDCT|Cute Girls Doing Cute Things
+Авангард|Avant Garde
+Удостоено наград|Award Winning
+Саспенс|Suspense
 Антивойна|Anti-War
 Антиутопия|Dystopian|Dystopia
 Безумие|Madness
@@ -137,7 +141,8 @@ def normalize(values, *, known_only=False):
         name = ALIASES.get(key(value))
         if not name and known_only:
             continue
-        name = name or value.strip()
+        if not name:
+            name = value.strip().capitalize()
         if name in PARENT:
             result[PARENT[name]] = None
         result[name] = None
