@@ -5,10 +5,12 @@ import re
 import time
 import uuid
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from starlette.datastructures import MutableHeaders
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
@@ -21,6 +23,7 @@ from app.api.routes import (
     anipex,
     catalog,
     jobs,
+    posters,
     schedule,
     search,
     sources,
@@ -38,6 +41,7 @@ from app.core.metrics import (
     HTTP_REQUEST_DURATION_SECONDS,
     HTTP_REQUESTS_TOTAL,
 )
+from app.core.poster_client import PosterClient
 from app.core.redis import Cache, create_cache
 from app.core.tracing import configure_tracing, span
 
@@ -124,6 +128,8 @@ async def lifespan(app: FastAPI):
     init_db(app, settings)
     cache: Cache = create_cache(settings)
     app.state.cache = cache
+    if settings.poster_base_url:
+        app.state.poster_client = PosterClient(settings.poster_service_url)
 
     try:
         async with app.state.session_factory() as session:
@@ -144,6 +150,8 @@ async def lifespan(app: FastAPI):
     try:
         yield
     finally:
+        if settings.poster_base_url:
+            await app.state.poster_client.aclose()
         await app.state.quota.close()
         await cache.close()
         await dispose_db(app)
@@ -190,6 +198,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         expose_headers=[
             "X-Request-Id",
             "X-Data-Freshness",
+            "X-Preview-Status",
             "X-Data-Age",
             "X-Job-Id",
             "ETag",
@@ -203,6 +212,23 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.add_middleware(ObservabilityMiddleware)
     register_exception_handlers(app)
+
+    if resolved_settings.poster_base_url:
+        app.include_router(posters.router, prefix="/api/v2")
+
+        @app.api_route("/api/v2/posters/{digest}.webp", methods=["GET", "HEAD"], include_in_schema=False)
+        def webp_file(digest: str):
+            path = Path(resolved_settings.poster_dir) / f"{digest}.webp"
+            if not re.fullmatch("[0-9a-f]{64}", digest) or not path.is_file():
+                raise HTTPException(404)
+            return FileResponse(path, media_type="image/webp", headers={"Cache-Control": "public, max-age=31536000, immutable"})
+
+        @app.api_route("/api/v2/posters/{anime_id:int}.jpg", methods=["GET", "HEAD"], include_in_schema=False)
+        def poster_file(anime_id: int):
+            path = Path(resolved_settings.poster_dir) / f"{anime_id}.jpg"
+            if not path.is_file():
+                raise HTTPException(404)
+            return FileResponse(path, media_type="image/jpeg", headers={"Cache-Control": "public, max-age=86400"})
 
     app.include_router(system.router)
     app.include_router(search.router, prefix="/api/v2")

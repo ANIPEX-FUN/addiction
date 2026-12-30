@@ -15,10 +15,10 @@ from app.api.schemas.common import (
     RandomResponse,
 )
 from app.api.services.freshness import (
-    cache_ttl_for,
     cached_response,
     get_cached,
     local_meta,
+    share_miss,
 )
 from app.core.config import Settings
 from app.core.db import get_session
@@ -100,32 +100,36 @@ async def catalog(
     if cached_resp is not None:
         return cached_resp
 
-    items, total = await catalog_anime(
-        session,
-        **extra,
-        genres=genre_list,
-        types=type_list,
-        seasons=season_list,
-        year_from=year_from,
-        year_to=year_to,
-        sort=sort,
-        page=page,
-        limit=limit,
-    )
-    meta = local_meta()
-    payload = payload_with_meta(
-        {
-            "items": await list_items(session, items, include_short_description=True),
-            "total": total,
-            "page": page,
-            "limit": limit,
-        },
-        meta,
-    )
-    ttl = cache_ttl_for("fresh", None, settings, now=None)
-    if has_video is None:
-        await cache.set_json(cache_key, payload, ttl)
-    return api_response(request, payload, meta=meta)
+    async def load():
+        items, total = await catalog_anime(
+            session,
+            **extra,
+            genres=genre_list,
+            types=type_list,
+            seasons=season_list,
+            year_from=year_from,
+            year_to=year_to,
+            sort=sort,
+            page=page,
+            limit=limit,
+        )
+        meta = local_meta()
+        payload = payload_with_meta(
+            {
+                "items": await list_items(session, items, include_short_description=True),
+                "total": total,
+                "page": page,
+                "limit": limit,
+            },
+            meta,
+        )
+        await session.commit()
+        ttl = min(60, settings.cache_max_ttl_s)
+        if has_video is None:
+            await cache.set_json(cache_key, payload, ttl)
+        return api_response(request, payload, meta=meta)
+
+    return await share_miss(request, cache, cache_key, load)
 
 
 @router.get("/filters", response_model=CatalogFiltersResponse, summary="Справочники для фильтров каталога")

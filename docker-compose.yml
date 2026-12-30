@@ -7,6 +7,9 @@ name: addiction
 
 x-app-env: &app-env
   ADDICTION_ENVIRONMENT: production
+  ADDICTION_POSTER_BASE_URL: "${ADDICTION_POSTER_BASE_URL:-}"
+  ADDICTION_POSTER_DIR: /data/posters
+  ADDICTION_POSTER_SERVICE_URL: http://poster-service:8091
   ADDICTION_TMDB_TOKEN: ""
   ADDICTION_ANILIB_TOKEN: ""
   ADDICTION_ALLOHA_TOKEN: ""
@@ -53,10 +56,17 @@ x-worker: &worker-base
     start_period: 5s
 
 x-api: &api
+  volumes:
+    - posters:/data/posters:ro
   env_file: *env-file
   environment:
     <<: *app-env
     ADDICTION_LOG_LEVEL: "${ADDICTION_API_LOG_LEVEL:-WARNING}"
+    ADDICTION_MAX_INFLIGHT: "${ADDICTION_MAX_INFLIGHT:-24}"
+    ADDICTION_DB_POOL_TIMEOUT_S: "${ADDICTION_API_DB_POOL_TIMEOUT_S:-1.5}"
+    ADDICTION_DB_STATEMENT_TIMEOUT_MS: "${ADDICTION_API_DB_STATEMENT_TIMEOUT_MS:-1000}"
+    ADDICTION_DB_POOL_SIZE: "${ADDICTION_API_DB_POOL_SIZE:-3}"
+    ADDICTION_DB_MAX_OVERFLOW: "${ADDICTION_API_DB_MAX_OVERFLOW:-1}"
   # API подключён только к internal-сети backend: у него нет выхода в интернет.
   command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1", "--proxy-headers", "--forwarded-allow-ips", "*", "--no-access-log"]
   depends_on:
@@ -149,6 +159,7 @@ services:
     networks: [backend, edge]
     volumes:
       - ./deploy/nginx:/etc/nginx/addiction:ro
+      - posters:/data/posters:ro
     command: ["nginx", "-c", "/etc/nginx/addiction/nginx.conf", "-g", "daemon off;"]
     restart: unless-stopped
 
@@ -255,6 +266,28 @@ services:
     image: addiction-api:local
     command: ["python", "-m", "app.workers.main", "--source", "dreamcast"]
 
+  poster-service:
+    <<: *worker-base
+    build:
+      context: .
+      target: previews
+    image: addiction-previews:local
+    environment:
+      <<: *app-env
+      ADDICTION_PREVIEW_CONCURRENCY: "${ADDICTION_PREVIEW_CONCURRENCY:-12}"
+      ADDICTION_DB_STATEMENT_TIMEOUT_MS: 6000
+      ADDICTION_DB_POOL_SIZE: 3
+      ADDICTION_DB_MAX_OVERFLOW: 1
+    volumes:
+      - posters:/data/posters
+    command: ["uvicorn", "app.workers.poster_service:app", "--host", "0.0.0.0", "--port", "8091", "--no-access-log"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8091/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
   worker-enrichment:
     <<: *worker-base
     networks: [edge, backend, jikan_net]
@@ -275,10 +308,14 @@ services:
 
   worker-links:
     <<: *worker-base
+    deploy:
+      replicas: ${ADDICTION_LINKS_REPLICAS:-4}
     environment:
       <<: *app-env
       ADDICTION_DB_STATEMENT_TIMEOUT_MS: 6000
       ADDICTION_ANILIB_TOKEN: "${ADDICTION_ANILIB_TOKEN:-}"
+      ADDICTION_DB_POOL_SIZE: 2
+      ADDICTION_DB_MAX_OVERFLOW: 2
       ADDICTION_EXTRA_PLAYERS: "${ADDICTION_EXTRA_PLAYERS:-true}"
       ADDICTION_ALLOHA_TOKEN: "${ADDICTION_ALLOHA_TOKEN:-}"
     command: ["python", "-m", "app.workers.main", "--source", "links"]
@@ -392,6 +429,7 @@ networks:
     internal: true
 
 volumes:
+  posters:
   catalog-versions:
     name: addiction_catalog_versions
   backups:

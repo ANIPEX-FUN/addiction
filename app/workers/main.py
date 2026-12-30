@@ -223,6 +223,7 @@ async def run_worker(
     from app.workers.profile_lookup import HOSTS, lookup_loop
     profiles = asyncio.create_task(lookup_loop(context)) if resolved_settings.profile_sync_enabled and source in HOSTS else None
     last_heartbeat = 0.0
+    claims = 0
     try:
         while not stop.is_set():
             wake.clear()
@@ -235,9 +236,11 @@ async def run_worker(
                             worker_id=worker_id,
                             sources=[source],
                             kinds=tuple(handlers.keys()),
+                            prefer_sections=source == "shikimori" and claims % 3 == 2,
                         )
                         if job is not None:
                             await session.commit()
+                            claims += 1
                         else:
                             await session.rollback()
                 except asyncio.CancelledError:

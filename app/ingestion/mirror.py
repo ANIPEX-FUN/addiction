@@ -260,6 +260,7 @@ async def upsert_anime_bundle(
     session: AsyncSession,
     bundle: AnimeBundle,
     *,
+    match_titles: bool = True,
     now: datetime | None = None,
 ) -> int:
     """Создаёт или обновляет аниме со связями; возвращает внутренний ``anime.id``."""
@@ -283,13 +284,16 @@ async def upsert_anime_bundle(
             existing_refs = set(owned)
             if any((source, incoming[source]) not in existing_refs for source, _ in existing_refs):
                 raise ValueError("Conflicting provider identity for anime")
-    if anime_id is None and normalized.fields.get("year"):
+    if match_titles and anime_id is None and normalized.fields.get("year"):
         names = {identity_key(normalized.fields.get(k)) for k in ("title_ru", "title_en", "title_jp")}
         for name in sorted(names - {""}):
             await session.execute(text("SELECT pg_advisory_xact_lock(hashtextextended(:name, 18))"), {"name": name})
         anime_id = await match_import(session, normalized.fields, external_ids, normalized.titles)
     fields = {key: value for key, value in normalized.fields.items() if key in ANIME_COLUMNS}
 
+    if bundle.source == "animego" and fields.get("kind") == "tv" and fields.get("status") in (None, "anons"):
+        if fields.get("episodes_total") == 1:
+            fields.pop("episodes_total")
     if slug := fields.get("slug"):
         await session.execute(text("SELECT pg_advisory_xact_lock(hashtextextended(:slug, 19))"), {"slug": slug})
         owner = await session.scalar(select(Anime.id).where(Anime.slug == slug))
@@ -312,6 +316,9 @@ async def upsert_anime_bundle(
             # A concurrent catalog merge may have moved this identity while we waited.
             raise RuntimeError("Anime changed during import, retry the transaction")
         else:
+            # AnimeGO counts trailer slots before a TV premiere.
+            if bundle.source == "animego" and anime.status == "anons" and anime.kind == "tv":
+                fields.pop("episodes_total", None)
             changed = False
             for key, value in fields.items():
                 if value is None or value == "" or value == []:

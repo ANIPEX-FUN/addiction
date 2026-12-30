@@ -8,7 +8,7 @@ from sqlalchemy import text
 
 SINGLE = {"mal", "shikimori", "anilist", "jikan", "aniliberty", "animego", "anilib", "anixart", "dreamcast"}
 NAMES = ("title_ru", "title_en", "title_jp")
-COLUMNS = """SELECT a.id, a.year, a.kind, a.episodes_total, a.title_ru, a.title_en, a.title_jp,
+COLUMNS = """SELECT a.id, a.year, a.season, a.status, a.kind, a.episodes_total, a.title_ru, a.title_en, a.title_jp,
     a.premiere_iso, ARRAY(SELECT t.title FROM anime_titles t WHERE t.anime_id=a.id) aliases,
     ARRAY(SELECT e.source || '=' || e.external_id FROM anime_external_ids e WHERE e.anime_id=a.id) refs
     FROM anime a"""
@@ -30,6 +30,19 @@ def prepare(row):
     return data
 
 
+PREVIEW_MATCH = "AnimeGO preview + Russian and alternate titles + TV year"
+
+
+def animego_preview(row):
+    return (
+        "animego" in row["ids"]
+        and not row["ids"].keys() & {"mal", "shikimori", "anilist"}
+        and row.get("kind") == "tv"
+        and row.get("status") in (None, "anons")
+        and row.get("episodes_total") in (None, 1)
+    )
+
+
 def evidence(a, b):
     left, right = a["ids"], b["ids"]
     # Several voice releases may already be linked on one side. Never join
@@ -38,13 +51,29 @@ def evidence(a, b):
         return None
     if "aniliberty" in left and "aniliberty" in right and left["aniliberty"] != right["aniliberty"]:
         return None
-    for field in ("year", "kind", "episodes_total"):
+    for field in ("year", "kind"):
         if a.get(field) and b.get(field) and a[field] != b[field]:
             return None
     if not a.get("year") or not b.get("year"):
         return None
     shared = (a["names"] & b["all_names"]) | (b["names"] & a["all_names"])
     if not shared:
+        return None
+    # A preview player on AnimeGO can report one episode before the season starts.
+    for preview, series in ((a, b), (b, a)):
+        if (
+            not (a.get("premiere_iso") and b.get("premiere_iso") and a["premiere_iso"] != b["premiere_iso"])
+            and animego_preview(preview)
+            and series.get("status") == "anons"
+            and series.get("kind") == "tv"
+            and "shikimori" in series["ids"]
+            and len(shared) >= 2
+            and key(preview.get("title_ru")) == key(series.get("title_ru")) != ""
+            and key(preview.get("title_en")) in series["all_names"]
+            and key(preview.get("title_en")) != key(preview.get("title_ru"))
+        ):
+            return PREVIEW_MATCH
+    if a.get("episodes_total") and b.get("episodes_total") and a["episodes_total"] != b["episodes_total"]:
         return None
     cross = (left.get("mal", set()) & right.get("shikimori", set())) or (
         right.get("mal", set()) & left.get("shikimori", set())
@@ -97,10 +126,36 @@ async def match_import(session, fields, refs, titles):
             COLUMNS
             + """
         WHERE a.year=:year AND (CAST(:kind AS text) IS NULL OR a.kind IS NULL OR a.kind=:kind)
-        AND (CAST(:episodes AS integer) IS NULL OR a.episodes_total IS NULL OR a.episodes_total=:episodes)
     """
         ),
-        {"year": fields["year"], "kind": fields.get("kind"), "episodes": fields.get("episodes_total")},
+        {"year": fields["year"], "kind": fields.get("kind")},
     )
-    matches = [r["id"] for r in rows.mappings() if evidence(incoming, prepare(r))]
+    matches = []
+    for row in rows.mappings():
+        candidate = prepare(row)
+        if evidence(incoming, candidate) or same_season_release(incoming, candidate):
+            matches.append(row["id"])
     return matches[0] if len(matches) == 1 else None
+
+
+def same_season_release(a, b):
+    """Match an AniList release without MAL ID to a single seasonal catalog candidate."""
+    if not a.get("season") or a["season"] != b.get("season") or a.get("year") != b.get("year"):
+        return False
+    if not a.get("kind") or a["kind"] != b.get("kind"):
+        return False
+    if not key(a.get("title_en")) or key(a["title_en"]) != key(b.get("title_en")):
+        return False
+    left, right = a["ids"], b["ids"]
+    if "anilist" not in left:
+        left, right = right, left
+    if "anilist" not in left or left.keys() & {"mal", "shikimori", "jikan"}:
+        return False
+    if not right.keys() & {"mal", "shikimori"} or left.keys() & right.keys() & SINGLE:
+        return False
+    counts = a.get("episodes_total") and b.get("episodes_total")
+    if counts and a["episodes_total"] != b["episodes_total"]:
+        return False
+    if a.get("premiere_iso") and b.get("premiere_iso"):
+        return str(a["premiere_iso"]) == str(b["premiere_iso"])
+    return bool(counts and counts > 0)

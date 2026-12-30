@@ -10,14 +10,14 @@ from app.domain.models import (
     AnimeExternalId,
     AnimeTitle,
     Episode,
-    ScheduleEntry,
     SourceState,
     Translation,
     UpdateEntry,
     VideoSource,
 )
-from app.domain.posters import best_poster
+from app.domain.posters import public_poster
 from app.domain.ratings import source_scores, source_votes
+from app.domain.schedule import Event
 from app.domain.translations import display_name
 
 
@@ -62,11 +62,11 @@ def anime_list_item(anime: Anime) -> dict[str, Any]:
         "scores_by_source": scores,
         "votes_by_source": source_votes(info),
         "released_on": anime.released_on.isoformat() if anime.released_on else None,
-        "poster_original_url": best_poster(info, anime.poster_url),
+        "poster_original_url": public_poster(anime.id, info, anime.poster_url),
         "next_episode_at": info.get("next_episode_at") or None,
         **{k: info.get(k) for k in ("aired_on", "rating", "backdrop_url")},
         "score": _score(anime.score),
-        "poster_url": best_poster(info, anime.poster_url),
+        "poster_url": public_poster(anime.id, info, anime.poster_url, thumbnail=True),
         "genres": normalize(anime.genres or []),
     }
 
@@ -77,6 +77,7 @@ def anime_detail(
     titles: Iterable[AnimeTitle],
 ) -> dict[str, Any]:
     item = anime_list_item(anime)
+    item["poster_url"] = item["poster_original_url"]
     info = anime.info or {}
     item["screenshots"] = info.get("screenshots") or [
         {"original": url} for url in info.get("kodik_screenshots") or [] if isinstance(url, str)
@@ -164,8 +165,13 @@ def stream_out(video: VideoSource, translation: Translation | None) -> dict[str,
     }
 
 
-def schedule_out(entry: ScheduleEntry, anime: Anime | None) -> dict[str, Any]:
+def schedule_out(event: Event) -> dict[str, Any]:
+    entry, anime = event.entry, event.anime
     return {
+        "release_type": event.release_type,
+        "time_precision": event.time_precision,
+        "sources": event.sources,
+        "warnings": event.warnings,
         "id": entry.id,
         "anime_id": entry.anime_id,
         "source": entry.source,
@@ -174,7 +180,7 @@ def schedule_out(entry: ScheduleEntry, anime: Anime | None) -> dict[str, Any]:
         "air_at": entry.air_at,
         "episode_number": entry.episode_number,
         "anime_title": (anime.title_ru or anime.title_en or anime.title_jp) if anime is not None else None,
-        "anime_poster_url": best_poster(anime.info or {}, anime.poster_url) if anime is not None else None,
+        "anime_poster_url": public_poster(anime.id, anime.info or {}, anime.poster_url, thumbnail=True) if anime is not None else None,
         "anime_slug": anime.slug if anime is not None else None,
     }
 

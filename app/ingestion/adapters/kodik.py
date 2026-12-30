@@ -91,13 +91,19 @@ class KodikAdapter(ResilientClient):
     async def fetch_anime(self, external_id):
         key = "shikimori_id" if str(external_id).isdigit() else "id"
         params = {key: external_id, "with_seasons": "true", "with_episodes": "true"}
-        result = page = await self.call("search", "detail", **params)
+        return await self._pages("search", "detail", **params)
+
+    async def _pages(self, endpoint, operation, **params):
+        result = page = await self.call(endpoint, operation, **params)
         items = list(page.payload["results"])
         snapshots = list(page.snapshots)
         seen = set()
-        while (cursor := next_cursor(page.payload)) and cursor not in seen:
+        while page.payload.get("next_page"):
+            cursor = next_cursor(page.payload)
+            if not cursor or cursor in seen:
+                raise InvalidPayloadError("Invalid Kodik pagination cursor")
             seen.add(cursor)
-            page = await self.call("search", "detail", **params, next=cursor)
+            page = await self.call(endpoint, operation, **params, next=cursor)
             items.extend(page.payload["results"])
             snapshots.extend(page.snapshots)
         return replace(result, payload={**result.payload, "results": items}, snapshots=snapshots)
@@ -106,7 +112,7 @@ class KodikAdapter(ResilientClient):
         return await self.call("search", "search", title=query)
 
     async def schedule(self):
-        return await self.call("list", "schedule", anime_status="ongoing", types="anime-serial", limit=100)
+        return await self._pages("list", "schedule", anime_status="ongoing", types="anime-serial", limit=100)
 
     async def catalog(self, cursor=None):
         return await self.call("list", "catalog", **({"next": cursor} if cursor else {}))

@@ -10,7 +10,7 @@ from sqlalchemy import select, text
 from app.core.config import get_settings
 from app.core.db import create_engine, create_session_factory
 from app.domain.models import Anime, AnimeSection
-from app.ingestion.identity import COLUMNS, NAMES, evidence, prepare
+from app.ingestion.identity import COLUMNS, NAMES, PREVIEW_MATCH, evidence, prepare
 
 
 def candidates(rows):
@@ -104,6 +104,29 @@ DELETE FROM data_freshness WHERE entity_key=CAST(CAST(:old AS bigint) AS text) A
 """
 
 
+PREMIERES = """
+SELECT DISTINCT s.anime_id AS main_id, g.anime_id AS preview_id
+FROM schedule_entries s JOIN schedule_entries g
+ ON g.episode_number=1 AND g.source='animego' AND g.anime_id<>s.anime_id
+ AND abs(extract(epoch from (s.air_at-g.air_at))) <= 86400
+JOIN anime a ON a.id=s.anime_id JOIN anime b ON b.id=g.anime_id
+WHERE s.source='shikimori' AND s.episode_number=1 AND a.status='anons'
+ AND a.year=b.year AND a.title_ru=b.title_ru AND a.kind=b.kind AND a.kind='tv'
+ AND (b.status IS NULL OR b.status='anons')
+"""
+
+
+async def merge_scheduled_previews(session):
+    pairs = list(await session.execute(text(PREMIERES)))
+    mains, previews = defaultdict(set), defaultdict(set)
+    for keep, old in pairs:
+        mains[old].add(keep)
+        previews[keep].add(old)
+    for keep, old in sorted(pairs):
+        if len(mains[old]) == len(previews[keep]) == 1:
+            await merge_pair(session, keep, old, PREVIEW_MATCH)
+
+
 async def merge_pair(session, keep, old, reason):
     await session.execute(text("SET LOCAL statement_timeout = '30s'"))
     params = dict(keep=keep, old=old, reason=reason)
@@ -119,7 +142,15 @@ async def merge_pair(session, keep, old, reason):
     if len(rows) != 2:
         return False
     current = await session.execute(text(COLUMNS + " WHERE a.id IN (:keep,:old)"), params)
-    if not evidence(*(prepare(r) for r in current.mappings())):
+    records = {r["id"]: prepare(r) for r in current.mappings()}
+    main, other = records[keep], records[old]
+    if reason == PREVIEW_MATCH and other.get("episodes_total") not in (None, 1):
+        # A player may contain several trailers. Require independent premiere evidence.
+        if not await session.scalar(text(PREMIERES + " AND s.anime_id=:keep AND g.anime_id=:old"), params):
+            return False
+        other = dict(other, episodes_total=None)
+    confirmed = evidence(main, other)
+    if not confirmed or (reason == PREVIEW_MATCH and confirmed != PREVIEW_MATCH):
         return False
     a, b = sorted(rows, key=lambda r: r.id != keep)
     for statement in MOVE.strip().split(";"):
@@ -139,6 +170,8 @@ async def merge_pair(session, keep, old, reason):
         "studios",
         "info",
     ):
+        if field == "episodes_total" and reason == PREVIEW_MATCH:
+            continue
         setattr(a, field, combine(getattr(a, field), getattr(b, field)))
     if b.score is not None and (a.score is None or b.score_votes > a.score_votes):
         a.score, a.score_votes = b.score, b.score_votes

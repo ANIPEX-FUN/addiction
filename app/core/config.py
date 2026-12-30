@@ -28,6 +28,10 @@ class Settings(BaseSettings):
     app_name: str = "Addiction v2"
     environment: str = "production"
     debug: bool = False
+    poster_base_url: str = ""
+    poster_service_url: str = "http://127.0.0.1:8091"
+    preview_concurrency: int = Field(default=12, ge=1, le=16)
+    poster_dir: str = "/data/posters"
     log_level: str = "INFO"
 
     api_key: str = ""
@@ -37,6 +41,7 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+asyncpg://addiction:addiction@localhost:5432/addiction"
     db_pool_size: int = Field(default=10, ge=1, le=100)
     db_max_overflow: int = Field(default=10, ge=0, le=100)
+    db_pool_timeout_s: float = Field(default=5, gt=0, le=60)
     db_statement_timeout_ms: int = Field(default=500, ge=10, le=60_000)
     db_connect_timeout_s: float = Field(default=3.0, gt=0, le=60)
 
@@ -75,6 +80,7 @@ class Settings(BaseSettings):
     scheduler_season_interval_s: float = Field(default=720.0, ge=1.0, le=86_400)
     scheduler_catalog_interval_s: float = Field(default=3600.0, ge=1.0, le=86_400)
     scheduler_jitter_ratio: float = Field(default=0.15, ge=0.0, le=0.5)
+    section_queue_limit: int = Field(default=500, ge=1, le=100_000)
     scheduler_max_queue_depth: int = Field(default=500, ge=1, le=1_000_000)
 
     proxy: str = ""

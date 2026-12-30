@@ -81,8 +81,8 @@ SOURCE_JOB_KINDS: dict[str, frozenset[str]] = {
         }
     ),
     "anilib": frozenset({"remote_search"}),
-    "anilist": frozenset({"remote_search"}),
-    "jikan": frozenset({"remote_search", "sync_section"}),
+    "anilist": frozenset({"remote_search", "sync_schedule", "sync_season"}),
+    "jikan": frozenset({"remote_search", "sync_section", "sync_season"}),
     "anixart": frozenset({"remote_search"}),
     "dreamcast": frozenset({"remote_search"}),
     "links": frozenset({"resolve_stream"}),
@@ -121,6 +121,10 @@ def job_key_for(kind: str, source: str, payload: dict[str, Any] | None = None) -
     return f"{source}:{kind}:{digest}"
 
 
+class QueueFull(Exception):
+    """A new job would exceed the source's backlog budget."""
+
+
 async def enqueue(
     session: AsyncSession,
     kind: str,
@@ -131,6 +135,7 @@ async def enqueue(
     max_attempts: int = 5,
     not_before: datetime | None = None,
     job_key: str | None = None,
+    backlog_limit: int | None = None,
 ) -> JobRef:
     """Ставит задачу в очередь с дедупликацией по активному job_key.
 
@@ -151,7 +156,7 @@ async def enqueue(
     # Reuse a committed active job without contending for a row lock on
     # every stale read. Concurrent inserts and priority upgrades still use
     # the partial unique index below.
-    if kind in ("sync_anime", "resolve_stream", "remote_search"):
+    if kind in ("sync_anime", "sync_section", "resolve_stream", "remote_search"):
         active = (
             await session.execute(
                 select(Job.id, Job.state, Job.attempts).where(
@@ -161,6 +166,17 @@ async def enqueue(
         ).one_or_none()
         if active:
             return JobRef(id=active.id, state=active.state, attempts=active.attempts)
+    # Soft limit: concurrent writers may admit a small burst. Avoid a global
+    # lock, and always allow polling an already accepted job above the limit.
+    if backlog_limit is not None:
+        full = await session.scalar(
+            select(Job.id)
+            .where(Job.source == source, Job.kind == kind, text("state = 'queued'"))
+            .offset(backlog_limit - 1)
+            .limit(1)
+        )
+        if full is not None:
+            raise QueueFull
     now = utcnow()
     not_before_at = ensure_utc(not_before) if not_before is not None else now
 
@@ -192,10 +208,11 @@ async def enqueue(
                 "updated_at": now,
             },
         )
-        .returning(Job.id, Job.state, Job.attempts)
+        # NOTIFY is delivered at commit. Issue it in the insert so another
+        # replica waiting on the unique index does not pay an extra round trip.
+        .returning(Job.id, Job.state, Job.attempts, func.pg_notify("addiction_jobs", source))
     )
     row = (await session.execute(stmt)).one()
-    await session.execute(select(func.pg_notify("addiction_jobs", source)))
     JOBS_ENQUEUED_TOTAL.labels(kind=kind, priority=str(resolved_priority)).inc()
     return JobRef(id=int(row.id), state=str(row.state), attempts=int(row.attempts))
 
@@ -207,6 +224,7 @@ async def claim_job(
     sources: Sequence[str],
     now: datetime | None = None,
     kinds: Sequence[str] | None = None,
+    prefer_sections: bool = False,
 ) -> Job | None:
     """Захватывает одну готовую задачу. Транзакцию коммитит вызывающий."""
     if not sources:
@@ -215,7 +233,7 @@ async def claim_job(
     stmt = (
         select(Job)
         .where(
-            Job.state == "queued",
+            text("jobs.state = 'queued'"),
             Job.source.in_(tuple(sources)),
             Job.not_before <= current,
             # Do not spend the job's retry budget during a source cooldown.
@@ -231,7 +249,11 @@ async def claim_job(
     )
     if kinds:
         stmt = stmt.where(Job.kind.in_(tuple(kinds)))
-    job = (await session.scalars(stmt)).first()
+    job = None
+    if prefer_sections:
+        job = await session.scalar(stmt.where(Job.kind == "sync_section"))
+    if job is None:
+        job = await session.scalar(stmt)
     if job is None:
         return None
     job.state = "running"

@@ -90,10 +90,14 @@ async def get_freshness(
     cadence: timedelta | None = None,
     archive: bool = False,
 ) -> FreshnessSnapshot | None:
+    sources = {
+        "season": ("shikimori", "aniliberty", "anilist", "jikan"),
+        "schedule": (*ALL_SOURCES, "anilist"),
+    }.get(entity_type, ALL_SOURCES)
     stmt = select(DataFreshness).where(
         DataFreshness.entity_type == entity_type,
         DataFreshness.entity_key == entity_key,
-        DataFreshness.source.in_(ALL_SOURCES),
+        DataFreshness.source.in_(sources),
     )
     if source is not None:
         stmt = stmt.where(DataFreshness.source == source)

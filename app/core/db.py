@@ -90,7 +90,7 @@ def create_engine(settings: Settings, *, pool_size: int | None = None, max_overf
     if url.startswith("postgresql"):
         kwargs["pool_size"] = pool_size if pool_size is not None else settings.db_pool_size
         kwargs["max_overflow"] = max_overflow if max_overflow is not None else settings.db_max_overflow
-        kwargs["pool_timeout"] = 5
+        kwargs["pool_timeout"] = settings.db_pool_timeout_s
         kwargs["connect_args"] = {
             "timeout": settings.db_connect_timeout_s,
             "server_settings": {

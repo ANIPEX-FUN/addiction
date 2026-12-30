@@ -6,7 +6,7 @@ from app.domain.models import AnimeExternalId
 from app.workers.queue import SOURCE_JOB_KINDS
 
 SYNC_ANIME_SOURCES: tuple[str, ...] = ("shikimori", "aniliberty", "animego", "kodik")
-SYNC_SCHEDULE_SOURCES: tuple[str, ...] = ("shikimori", "aniliberty", "animego", "kodik")
+SYNC_SCHEDULE_SOURCES: tuple[str, ...] = ("shikimori", "aniliberty", "animego", "kodik", "anilist")
 SYNC_UPDATES_SOURCES: tuple[str, ...] = ("shikimori", "aniliberty", "animego")
 REMOTE_SEARCH_SOURCES = tuple(source for source, kinds in SOURCE_JOB_KINDS.items() if "remote_search" in kinds)
 

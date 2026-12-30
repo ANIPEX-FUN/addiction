@@ -27,8 +27,9 @@ def test_metrics_server_serves_metrics_healthz_and_404():
         try:
             urllib.request.urlopen(f"{base}/nope", timeout=2)
         except urllib.error.HTTPError as exc:
-            assert exc.code == 404
-            assert b"not_found" in exc.read()
+            with exc:
+                assert exc.code == 404
+                assert b"not_found" in exc.read()
         else:  # pragma: no cover
             raise AssertionError("expected 404")
     finally:

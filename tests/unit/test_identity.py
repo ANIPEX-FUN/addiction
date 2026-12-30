@@ -43,3 +43,13 @@ def test_midnight_offset_requires_three_titles_and_cross_id():
     assert len(list(candidates([a, b]))) == 1
     b["premiere_iso"] = "2017-04-07"
     assert not list(candidates([a, b]))
+
+
+def test_animego_preview_needs_two_titles_and_compatible_announcement():
+    main = row(2, "shikimori=20", status="anons", title_en="Romaji", aliases=["Boruto"], episodes_total=13)
+    preview = row(1, "animego=series", status="anons", episodes_total=1)
+    assert [(a, b) for a, b, _ in candidates([main, preview])] == [(2, 1)]
+    assert list(candidates([preview, dict(main, episodes_total=None)]))
+    for change in (dict(status="released"), dict(aliases=[]), dict(kind="movie"), dict(year=2018)):
+        assert not list(candidates([preview, {**main, **change}]))
+    assert not list(candidates([dict(preview, premiere_iso="2017-04-04"), dict(main, premiere_iso="2017-04-06")]))

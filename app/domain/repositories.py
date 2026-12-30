@@ -29,6 +29,7 @@ from app.domain.models import (
     UpdateEntry,
     VideoSource,
 )
+from app.domain.schedule import Event, card_entry, resolve, valid_episode
 from app.domain.translations import studio_matches
 
 CATALOG_SORTS = ("popular", "score", "year", "updated", "title")
@@ -475,18 +476,41 @@ async def get_schedule(
     start: datetime,
     end: datetime,
     source: str | None = None,
-    limit: int = 100,
-) -> list[tuple[ScheduleEntry, Anime | None]]:
+    release_type: str | None = None,
+) -> list[Event]:
+    now = utcnow()
     stmt = (
         select(ScheduleEntry, Anime)
         .outerjoin(Anime, ScheduleEntry.anime_id == Anime.id)
-        .where(ScheduleEntry.air_at >= start, ScheduleEntry.air_at <= end)
+        .where(ScheduleEntry.air_at >= min(start, now))
     )
-    if source:
+    if source and source != "catalog":
         stmt = stmt.where(ScheduleEntry.source == source)
-    stmt = stmt.order_by(ScheduleEntry.air_at, ScheduleEntry.id).limit(limit)
-    rows = (await session.execute(stmt)).all()
-    return [(row[0], row[1]) for row in rows]
+    rows = list(await session.execute(stmt.order_by(ScheduleEntry.id)))
+    if source in (None, "catalog") and release_type != "dub":
+        covered = {
+            e.anime_id
+            for e, anime in rows
+            if e.source != "aniliberty" and e.air_at >= now and valid_episode(e, anime)
+        }
+        cards = await session.scalars(
+            select(Anime).where(
+                Anime.status.in_(("ongoing", "anons")),
+                Anime.info["next_episode_at"].astext != "",
+            )
+        )
+        for anime in cards:
+            if anime.id not in covered and (entry := card_entry(anime, now)):
+                rows.append((entry, anime))
+    if source == "catalog":
+        rows = [(e, a) for e, a in rows if e.source == "catalog"]
+    animego_ids = {e.anime_id for e, _ in rows if e.source=="animego" and e.anime_id}
+    anchored = set()
+    if animego_ids and not source:
+        anchored = set(await session.scalars(select(AnimeExternalId.anime_id).where(
+            AnimeExternalId.anime_id.in_(animego_ids), AnimeExternalId.source.in_(("anilist","mal","shikimori"))
+        )))
+    return resolve(rows, start, end, release_type, anchored=anchored)
 
 
 async def get_updates(
@@ -508,13 +532,19 @@ async def season_anime(
     *,
     year: int,
     season: str,
-    limit: int = 100,
 ) -> list[Anime]:
+    # December premieres may belong to the following winter while keeping their actual year.
+    membership = [
+        Anime.info[f"{source}_season"].astext == f"{year}:{season}"
+        for source in ("shikimori", "aniliberty", "anilist", "jikan")
+    ]
     stmt = (
         select(Anime)
-        .where(Anime.year == year, Anime.season == season)
+        .where(
+            Anime.year.in_([year - 1, year] if season == "winter" else [year]),
+            or_((Anime.year == year) & (Anime.season == season), *membership),
+        )
         .order_by(*_rating_order(), Anime.id)
-        .limit(limit)
     )
     return list((await session.scalars(stmt)).all())
 

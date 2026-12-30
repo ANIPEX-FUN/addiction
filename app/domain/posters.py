@@ -1,3 +1,19 @@
+from datetime import UTC, datetime, timedelta
+
+from app.core.config import get_settings
+
+
+def public_poster(anime_id, info, fallback, *, thumbnail=False):
+    base = get_settings().poster_base_url.rstrip("/")
+    if base and anime_id and (info.get("poster_webp") or candidates(info, fallback)):
+        variant = "thumb" if thumbnail else "full"
+        return f"{base}/api/v2/posters/{anime_id}/{variant}.webp"
+    version = info.get("poster_mirror_version")
+    if base and version:
+        return f"{base}/api/v2/posters/{anime_id}.jpg?v={version}"
+    return best_poster(info, fallback)
+
+
 def candidates(info, fallback):
     images = info.get("posters_by_source") or {}
     urls = [images.get(k) for k in ("anilist", "tmdb", "aniliberty", "jikan", "animego", "shikimori_hd")]
@@ -23,3 +39,13 @@ def best_poster(info, fallback):
         return (True, 0 if any(s in url for s in small) else 1, 0)
 
     return max(candidates(info, fallback), key=rank, default=fallback)
+
+
+def poster_due(info):
+    now = datetime.now(UTC)
+    if (info.get("poster_retry_after") or "") > now.isoformat():
+        return False
+    return (
+        not info.get("poster_checked")
+        or (info.get("poster_webp_checked") or "") < (now - timedelta(days=30)).isoformat()
+    )

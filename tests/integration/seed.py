@@ -101,6 +101,9 @@ async def seed_mirror(factory: async_sessionmaker[AsyncSession]) -> dict[str, An
                 AnimeExternalId(
                     anime_id=anime2.id, source="shikimori", external_id="60000", id_type="shikimori"
                 ),
+                AnimeExternalId(
+                    anime_id=anime3.id, source="shikimori", external_id="60001", id_type="shikimori"
+                ),
                 AnimeTitle(
                     anime_id=anime1.id,
                     title="Провожающая в последний путь Фрирен",

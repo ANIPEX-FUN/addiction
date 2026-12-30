@@ -12,16 +12,7 @@ from sqlalchemy import func, select
 from app.domain.models import Anime, AnimeExternalId
 from app.domain.posters import candidates
 from app.ingestion.mirror import merge_catalog, merge_info
-
-HOSTS = {
-    "shikimori.io",
-    "shikimori.one",
-    "s4.anilist.co",
-    "img.animego.me",
-    "image.tmdb.org",
-    "cdn.myanimelist.net",
-    "aniliberty.top",
-}
+from app.workers.poster_mirror import HOSTS
 
 
 async def dimensions(client, url):
@@ -45,20 +36,14 @@ async def dimensions(client, url):
 async def measure_batch(factory, client, token, tmdb):
     checked = Anime.info["poster_checked"].astext
     now = datetime.now(UTC)
+    due = checked.is_(None) | (checked < (now - timedelta(days=30)).isoformat())
     shiki = (
         select(func.min(AnimeExternalId.external_id))
         .where(AnimeExternalId.anime_id == Anime.id, AnimeExternalId.source == "shikimori")
         .scalar_subquery()
     )
     async with factory() as session:
-        rows = (
-            await session.execute(
-                select(Anime, shiki)
-                .where(checked.is_(None) | (checked < (now - timedelta(days=30)).isoformat()))
-                .order_by(Anime.id)
-                .limit(20)
-            )
-        ).all()
+        rows = (await session.execute(select(Anime, shiki).where(due).order_by(Anime.id).limit(20))).all()
     if not rows:
         return False
     limit = asyncio.Semaphore(4)
@@ -104,8 +89,9 @@ async def measure_batch(factory, client, token, tmdb):
                     await add("tmdb", alternative)
                 except httpx.HTTPError:
                     logging.warning("TMDB poster lookup unavailable for %s", row.id)
+        patch = {"poster_sizes": measured, "poster_checked": now.isoformat()}
         async with limit, factory.begin() as session:
-            await merge_info(session, row.id, {"poster_sizes": measured, "poster_checked": now.isoformat()})
+            await merge_info(session, row.id, patch)
             for source, url in additions.items():
                 await merge_catalog(session, row.id, source, poster=url)
             if not additions:

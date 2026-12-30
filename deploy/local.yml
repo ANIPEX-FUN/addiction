@@ -20,5 +20,17 @@ services:
     environment:
       GF_AUTH_ANONYMOUS_ENABLED: "true"
       GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
-      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/addiction-overview.json
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/unified-overview.json
       GF_USERS_DEFAULT_THEME: dark
+
+  addiction-metrics:
+    image: addiction-api:local
+    profiles: ["monitoring"]
+    networks: [backend]
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    environment:
+      PG_DSN: postgresql://addiction:addiction@postgres:5432/addiction
+    volumes: ["./deploy/database_metrics.py:/app/database_metrics.py:ro"]
+    command: ["python", "-B", "/app/database_metrics.py"]

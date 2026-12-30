@@ -219,7 +219,8 @@ async def main():
     factory = create_session_factory(engine)
     try:
         async with asyncio.TaskGroup() as group:
-            group.create_task(measure_loop(factory, settings, tmdb))
+            if not settings.poster_base_url:
+                group.create_task(measure_loop(factory, settings, tmdb))
             group.create_task(studio_loop(factory, settings))
             group.create_task(archive_loop(factory))
             group.create_task(periodic(factory))

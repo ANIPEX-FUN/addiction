@@ -4,12 +4,12 @@ import time
 from datetime import timedelta
 from typing import Any
 
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import create_async_engine
 from sqlalchemy.pool import NullPool
 
 from app.core.metrics import REGISTRY
-from app.domain.models import Job
+from app.domain.models import AnimeExternalId, Job
 
 
 async def _jobs(session_factory) -> list[Job]:
@@ -166,6 +166,8 @@ async def test_anime_stale_expired_missing_and_dedupe(app, client, seeded):
         if j.kind == "sync_anime" and j.payload.get("anime_id") == anime3
     ]
     assert len(queued_for_anime3) == 1
+    assert queued_for_anime3[0].source == "shikimori"
+    assert queued_for_anime3[0].payload["external_id"] == "60001"
 
     missing = await client.get("/api/v2/anime/999999")
     assert missing.status_code == 202
@@ -192,6 +194,18 @@ async def test_anime_stale_expired_missing_and_dedupe(app, client, seeded):
     # Несуществующий job → 404.
     no_job = await client.get("/api/v2/jobs/999999")
     assert no_job.status_code == 404
+
+
+async def test_expired_card_without_external_id_stays_local(app, client, seeded):
+    anime_id = seeded["anime3"]
+    async with app.state.session_factory.begin() as session:
+        await session.execute(delete(AnimeExternalId).where(AnimeExternalId.anime_id == anime_id))
+
+    response = await client.get(f"/api/v2/anime/{anime_id}")
+    assert response.status_code == 200
+    assert response.json()["item"]["id"] == anime_id
+    assert not response.json()["meta"]["refresh_queued"]
+    assert await _job_count(app.state.session_factory) == 0
 
 
 async def test_pending_job_is_committed_before_202_response_starts(app, test_db_url, seeded):

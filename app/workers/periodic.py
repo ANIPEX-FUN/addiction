@@ -25,7 +25,10 @@ async def schedule_due(session, settings, due, now):
     ]
     states = await session.scalars(
         select(SourceState).where(
-            SourceState.enabled, SourceState.source.in_(("aniliberty", "shikimori", "animego", "kodik"))
+            SourceState.enabled,
+            SourceState.source.in_(
+                [s for s, kinds in SOURCE_JOB_KINDS.items() if "sync_schedule" in kinds or "sync_season" in kinds]
+            ),
         )
     )
     next_due = due.copy()
@@ -51,7 +54,7 @@ async def schedule_due(session, settings, due, now):
             if due.get(key, 0) <= now:
                 await enqueue(session, kind, source, payload)
                 next_due[key] = now + interval * random.uniform(1 - settings.scheduler_jitter_ratio, 1)
-        if due.get(source, 0) > now:
+        if "backfill" not in SOURCE_JOB_KINDS[source] or due.get(source, 0) > now:
             continue
         next_due[source] = now + 15
         stats = (await get_queue_stats(session, sources=[source])).get(source)

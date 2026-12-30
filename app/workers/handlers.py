@@ -91,10 +91,13 @@ async def _execute(
     context: WorkerContext,
     adapter: AdapterT,
     work: Callable[[AdapterT, AsyncSession], Awaitable[WorkResult]],
+    *,
+    timeout_s: float | None = None,
 ) -> None:
     """Выполняет работу handler'а в одной транзакции и обновляет метрики."""
+    timeout_s = timeout_s or context.settings.upstream_operation_timeout_s
     try:
-        async with asyncio.timeout(context.settings.upstream_operation_timeout_s), adapter:
+        async with asyncio.timeout(timeout_s), adapter:
             async with context.session_factory() as session:
                 async with session.begin():
                     info = await work(adapter, session) or {}
@@ -104,7 +107,7 @@ async def _execute(
             SYNC_LAST_SUCCESS_TIMESTAMP.labels(source=context.source, operation=operation).set(now.timestamp())
     except TimeoutError as exc:
         error = UpstreamTimeoutError(
-            f"upstream operation exceeded {context.settings.upstream_operation_timeout_s:.1f}s"
+            f"upstream operation exceeded {timeout_s:.1f}s"
         )
         await _record_source_error(context, error)
         raise error from exc
@@ -270,7 +273,7 @@ async def _season_payload(job: Job) -> tuple[int, str]:
 async def handle_aniliberty_sync_season(context: WorkerContext, job: Job) -> None:
     year, season = await _season_payload(job)
     payload = _payload(job)
-    max_pages = max(1, min(5, clean_int(payload.get("pages")) or 3))
+    max_pages = clean_int(payload.get("pages"))
 
     async def work(adapter: AniLibertyAdapter, session: AsyncSession) -> WorkResult:
         now = utcnow()
@@ -278,7 +281,7 @@ async def handle_aniliberty_sync_season(context: WorkerContext, job: Job) -> Non
         bundles = []
         page = 1
         total_pages = 1
-        while page <= min(max_pages, total_pages):
+        while page <= total_pages and (not max_pages or page <= max_pages):
             result = await adapter.catalog(
                 page=page,
                 limit=50,
@@ -292,8 +295,12 @@ async def handle_aniliberty_sync_season(context: WorkerContext, job: Job) -> Non
             total_pages = pagination.get("total_pages") or 1
             for item in items:
                 bundle = al.normalize_release(item, with_episodes=False)
+                bundle.anime.fields.setdefault("info", {})["aniliberty_season"] = f"{year}:{season}"
                 bundles.append(bundle)
             page += 1
+        from app.ingestion.seasons import lock_season
+
+        await lock_season(session, year)
         # Acquire shared identities in a consistent order only after all HTTP calls.
         for bundle in sorted(bundles, key=identity_order):
             await upsert_anime_bundle(session, bundle, now=now)
@@ -519,24 +526,35 @@ async def handle_shikimori_sync_updates(context: WorkerContext, job: Job) -> Non
 async def handle_shikimori_sync_season(context: WorkerContext, job: Job) -> None:
     year, season = await _season_payload(job)
     payload = _payload(job)
-    max_pages = max(1, min(5, clean_int(payload.get("pages")) or 2))
+    max_pages = clean_int(payload.get("pages"))
 
     async def work(adapter: ShikimoriAdapter, session: AsyncSession) -> WorkResult:
         now = utcnow()
         snapshots: list[RawSnapshotRecord] = []
         bundles = []
-        for page in range(1, max_pages + 1):
+        page = 1
+        seen = set()
+        while not max_pages or page <= max_pages:
             result = await adapter.season(year, season, page=page, limit=50)
             snapshots.extend(result.snapshots)
             items = sh.list_items(result)
+            ids = {item.get("id") for item in items}
+            if items and not ids - seen:
+                raise InvalidPayloadError("Shikimori season page did not advance")
+            seen.update(ids)
+            page += 1
             for item in items:
                 try:
                     bundle = sh.normalize_list_item(item, year_override=year, season_override=season)
+                    bundle.anime.fields.setdefault("info", {})["shikimori_season"] = f"{year}:{season}"
                 except InvalidPayloadError:
                     continue
                 bundles.append(bundle)
             if len(items) < 50:
                 break
+        from app.ingestion.seasons import lock_season
+
+        await lock_season(session, year)
         # Acquire shared identities in a consistent order only after all HTTP calls.
         for bundle in sorted(bundles, key=identity_order):
             await upsert_anime_bundle(session, bundle, now=now)
@@ -685,12 +703,17 @@ DEFAULT_HANDLERS: dict[str, dict[str, Callable[[WorkerContext, Job], Awaitable[N
 
 def register_default_handlers() -> None:
     """Register built-in jobs without overriding custom test handlers."""
+    from app.ingestion.anilist_schedule import sync_schedule
     from app.ingestion.discovery import HOSTS, discover
+    from app.ingestion.seasons import sync_season
     from app.workers.media import animego_job, kodik_job, resolve_links
     from app.workers.queue import SOURCE_JOB_KINDS
 
     for source in HOSTS:
         DEFAULT_HANDLERS[source] = {"remote_search": discover}
+    for source in ("anilist", "jikan"):
+        DEFAULT_HANDLERS[source]["sync_season"] = sync_season
+    DEFAULT_HANDLERS["anilist"]["sync_schedule"] = sync_schedule
     DEFAULT_HANDLERS["jikan"]["sync_section"] = sync_section
     for source, handler in (("animego", animego_job), ("kodik", kodik_job), ("links", resolve_links)):
         DEFAULT_HANDLERS[source] = dict.fromkeys(SOURCE_JOB_KINDS[source], handler)

@@ -76,7 +76,9 @@ class Admission:
         if scope["type"] != "http" or not scope["path"].startswith("/api/v2/") or scope["method"] == "OPTIONS":
             return await self.app(scope, receive, send)
         low = scope["path"].startswith(("/api/v2/search", "/api/v2/catalog", "/api/v2/admin/"))
-        if low and self.active >= self.settings.max_inflight:
+        # Reserve the final slots for title and playback requests.
+        limit = self.settings.max_inflight
+        if self.active >= (limit if low else limit + self.settings.db_pool_size):
             ADMISSION_TOTAL.labels("shed").inc()
             return await error_response(503, "busy", "Service busy", headers={"Retry-After": "2"})(scope, receive, send)
         self.active += 1

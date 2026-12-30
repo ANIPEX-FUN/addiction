@@ -1,13 +1,18 @@
 """Resolve playback across separate catalogue entries without moving their data."""
 
-from sqlalchemy import func, or_, select
+from sqlalchemy import func, literal, or_, select
 
 from app.domain.models import Anime, AnimeExternalId, Episode, VideoSource
 
 
 def _title(value):
     # "Title [ТВ-2]" / "Title Season 2" / "Title 2".
-    return func.regexp_replace(func.lower(value), r" (?:\[тв-([0-9]+)\]|season ([0-9]+))$", r" \1\2")
+    # Keep the expression identical to the index even with a generic plan.
+    return func.regexp_replace(
+        func.lower(value),
+        literal(r" (?:\[тв-([0-9]+)\]|season ([0-9]+))$", literal_execute=True),
+        literal(r" \1\2", literal_execute=True),
+    )
 
 
 async def playback_ids(session, anime):

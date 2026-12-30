@@ -20,6 +20,9 @@ COPY alembic.ini ./
 
 RUN pip install --no-deps .
 
+FROM runtime AS previews
+RUN pip install ".[previews]"
+
 FROM runtime AS test
 RUN pip install ".[dev]"
 COPY tests ./tests

@@ -105,7 +105,10 @@ async def test_kodik_credentials_and_links(app, invoke, client):
         if "with_episodes" in form:
             pages.append(form.get("next", [None])[0])
             data["results"] = data["results"][1:] if "next" in form else data["results"][:1]
-        data["next_page"] = "https://kodik-api.com/list?token=" + token.replace("+", "%2B") + "&next=abc"
+        # The second page is terminal. Repeating the cursor simulates a loop.
+        data["next_page"] = (
+            None if "next" in form else "https://kodik-api.com/list?token=" + token.replace("+", "%2B") + "&next=abc"
+        )
         data["results"][0]["material_data"]["next_episode_at"] = (utcnow() + timedelta(hours=2)).isoformat()
         return httpx.Response(200, json=data)
 

@@ -5,6 +5,7 @@ require __DIR__.'/vendor/autoload.php';
 
 use Jikan\MyAnimeList\MalClient;
 use Jikan\Request\Anime\AnimeRequest;
+use Jikan\Request\Seasonal\SeasonalRequest;
 use Jikan\Request\Search\AnimeSearchRequest;
 use Jikan\Request\Producer\ProducerRequest;
 use Jikan\Request\Producer\ProducersRequest;
@@ -68,7 +69,22 @@ if ($path === '/health') reply(200, ['ok'=>true]);
 $q = is_string($_GET['q'] ?? null) ? trim($_GET['q']) : '';
 $client = new MalClient();
 try {
-    if (preg_match('~^/v4/anime/([1-9][0-9]{0,7})(?:/full)?$~D', $path, $m)) {
+    if (preg_match('~^/v4/seasons/(20[0-9]{2})/(winter|spring|summer|fall)$~D', $path, $m)) {
+        $data = cached("season:$m[1]:$m[2]", 1800, function () use ($client, $m) {
+            $items = $client->getSeasonal(new SeasonalRequest((int)$m[1], $m[2]))->getAnime();
+            $rows = [];
+            foreach ($items as $a) {
+                if ($a->isContinuing() || $a->isR18()) continue;
+                $rows[] = [
+                    'mal_id'=>$a->getMalId(), 'title'=>$a->getTitle(), 'type'=>$a->getType(),
+                    'episodes'=>$a->getEpisodes(), 'aired'=>['from'=>$a->getAiringStart()?->format('Y-m-d')],
+                    'images'=>['jpg'=>['image_url'=>$a->getImages()->getJpg()?->getImageUrl()]],
+                ];
+            }
+            return $rows;
+        });
+        reply(200, ['data'=>$data, 'pagination'=>['has_next_page'=>false]]);
+    } elseif (preg_match('~^/v4/anime/([1-9][0-9]{0,7})(?:/full)?$~D', $path, $m)) {
         $id = (int)$m[1];
         $data = cached("anime:$id", 21600, fn()=>anime($client->getAnime(new AnimeRequest($id)), true));
     } elseif (preg_match('~^/v4/producers/([1-9][0-9]{0,7})/full$~D', $path, $m)) {

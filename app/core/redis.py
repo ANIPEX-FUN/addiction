@@ -31,10 +31,13 @@ class Cache:
     """Кэш с префиксом ключей и fail-open поведением."""
 
     def __init__(self, settings: Settings) -> None:
-        # Admit only repeated metadata reads. Never cache links or job status locally.
+        # Repeated metadata reads and expensive public directories only.
+        # Never cache stream links or job status locally.
         self._hot: OrderedDict[str, tuple[float, bytes | None]] = OrderedDict()
         self._loads: dict[str | tuple, asyncio.Future] = {}
         self._prefix = settings.cache_prefix.strip(":")
+        if settings.poster_base_url:
+            self._prefix += ":lazy-posters"
         self._socket_timeout = settings.redis_socket_timeout_ms / 1000
         self._connect_timeout = settings.redis_connect_timeout_ms / 1000
         self._cooldown = settings.redis_breaker_cooldown_s
@@ -116,6 +119,16 @@ class Cache:
         key, until = marker
         return until > time.monotonic() and self._hot.get(key, (0, None))[0] == until
 
+    def _remember(self, key, until, body):
+        self._hot[key] = (until, body)
+        self._hot.move_to_end(key)
+        if len(self._hot) > 256:
+            self._hot.popitem(last=False)
+
+    @staticmethod
+    def _directory(key):
+        return key.startswith(("catalog:v6:", "directory:translations:"))
+
     async def get_json(self, key: str, *, scope=None) -> Any | None:
         if self._client is None:
             CACHE_READS_TOTAL.labels(layer="redis", result="disabled").inc()
@@ -131,16 +144,13 @@ class Cache:
             CACHE_READS_TOTAL.labels(layer="redis", result="degraded").inc()
             return None
         try:
-            if key.startswith(("anime:", "search:", "schedule:", "updates:", "season:")):
+            if self._directory(key) or key.startswith(("anime:", "search:", "schedule:", "updates:", "season:")):
                 async with self._client.pipeline(transaction=False) as pipe:
                     pipe.get(self._key(key)).pttl(self._key(key))
                     raw, ttl = await pipe.execute()
                 if raw and len(raw) <= 65536 and ttl > 0:
                     # Bound by the observed Redis lifetime, including network time.
-                    self._hot[key] = (now + min(60, ttl / 1000), raw if until > now else None)
-                    self._hot.move_to_end(key)
-                    if len(self._hot) > 256:
-                        self._hot.popitem(last=False)
+                    self._remember(key, now + min(60, ttl / 1000), raw if until > now or self._directory(key) else None)
             else:
                 raw = await self._client.get(self._key(key))
         except (TimeoutError, RedisError, OSError) as exc:
@@ -168,11 +178,15 @@ class Cache:
     async def set_json(self, key: str, value: Any, ttl_s: int) -> bool:
         if self._client is None or ttl_s <= 0:
             return False
-        if self._breaker_open():
-            CACHE_WRITES_TOTAL.labels(layer="redis", result="degraded").inc()
-            return False
         try:
             payload = orjson.dumps(value)
+            self._hot.pop(key, None)
+            if self._directory(key) and len(payload) <= 65536:
+                # A Redis timeout must not restart expensive sorts on each request.
+                self._remember(key, time.monotonic() + min(60, ttl_s), payload)
+            if self._breaker_open():
+                CACHE_WRITES_TOTAL.labels(layer="redis", result="degraded").inc()
+                return False
             await self._client.set(self._key(key), payload, ex=max(1, int(ttl_s)))
         except (TimeoutError, RedisError, OSError, TypeError) as exc:
             CACHE_WRITES_TOTAL.labels(layer="redis", result="error").inc()
@@ -183,7 +197,6 @@ class Cache:
             self._trip(exc)
             return False
 
-        self._hot.pop(key, None)
         self._recovered()
         CACHE_WRITES_TOTAL.labels(layer="redis", result="ok").inc()
         return True

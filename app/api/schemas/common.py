@@ -242,6 +242,10 @@ class RandomResponse(BaseModel):
 
 
 class ScheduleEntryOut(BaseModel):
+    release_type: Literal["original", "dub"]
+    time_precision: Literal["source", "estimated", "day"]
+    sources: list[str]
+    warnings: list[str]
     id: int
     anime_id: int | None = None
     source: str
@@ -278,6 +282,7 @@ class UpdatesResponse(BaseModel):
 
 
 class SeasonResponse(BaseModel):
+    unscheduled: list[AnimeListItem] = Field(default_factory=list)
     year: int
     season: str
     items: list[AnimeListItem]

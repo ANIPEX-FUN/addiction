@@ -24,7 +24,7 @@ from app.domain.freshness import (
     utcnow,
 )
 from app.domain.models import Job
-from app.workers.queue import enqueue
+from app.workers.queue import QueueFull, enqueue
 
 logger = logging.getLogger("addiction.freshness")
 
@@ -83,6 +83,7 @@ async def enqueue_refresh(
     source: str,
     payload: dict[str, Any] | None = None,
     priority: int | None = None,
+    backlog_limit: int | None = None,
 ) -> int:
     """Поставить задачу и закоммитить её до отправки ответа клиенту.
 
@@ -92,8 +93,11 @@ async def enqueue_refresh(
     опрашивать /api/v2/jobs/{id}.
     """
     try:
-        ref = await enqueue(session, kind, source, payload or {}, priority=priority)
+        ref = await enqueue(session, kind, source, payload or {}, priority=priority, backlog_limit=backlog_limit)
         await session.commit()
+    except QueueFull as exc:
+        ADMISSION_TOTAL.labels("queue_shed").inc()
+        raise AppError(429, "queue_full", "Section queue full", headers={"Retry-After": "30"}) from exc
     except SQLAlchemyError as exc:
         logger.exception(
             "enqueue_failed",
@@ -125,6 +129,7 @@ async def try_enqueue_refresh(
     упавшему INSERT отравить внешнюю транзакцию сессии. При успехе задача
     коммитится сразу, чтобы job_id из meta был виден воркерам немедленно.
     """
+    committing = False
     try:
         async with session.begin_nested():
             if max_queue_depth is not None:
@@ -138,16 +143,21 @@ async def try_enqueue_refresh(
                     ADMISSION_TOTAL.labels("queue_shed").inc()
                     return None
             ref = await enqueue(session, kind, source, payload or {}, priority=priority, max_attempts=max_attempts)
+        committing = True
         await session.commit()
     except SQLAlchemyError as exc:
         logger.warning(
             "enqueue_failed_ignored",
             extra={"event": "enqueue_failed_ignored", "source": source, "job_kind": kind, "error": str(exc)},
         )
-        try:
-            await session.rollback()
-        except SQLAlchemyError:
-            pass
+        # A failed INSERT already rolled back its savepoint. Rolling back
+        # the outer read transaction would expire ORM objects still needed
+        # for the stale response and trigger implicit async I/O.
+        if committing or not session.is_active:
+            try:
+                await session.rollback()
+            except SQLAlchemyError:
+                pass
         return None
     return ref.id
 
@@ -225,7 +235,10 @@ async def pending_response(
 ) -> Response:
     """202 Accepted с задачей на обновление/резолв и Location на /jobs/{id}."""
     if job_id is None:
-        job_id = await enqueue_refresh(session, kind=kind, source=source, payload=payload or {}, priority=priority)
+        limit = request.app.state.settings.section_queue_limit if kind == "sync_section" else None
+        job_id = await enqueue_refresh(
+            session, kind=kind, source=source, payload=payload or {}, priority=priority, backlog_limit=limit
+        )
     meta = Meta(
         fetched_at=snapshot.fetched_at if snapshot is not None else None,
         fresh_until=snapshot.fresh_until if snapshot is not None else None,
@@ -241,7 +254,7 @@ async def pending_response(
     content = payload_with_meta({"status": "pending"}, meta)
     headers = {
         "Location": f"{JOB_URL_PREFIX}/{job_id}",
-        "Retry-After": "2",
+        "Retry-After": "10" if kind == "sync_section" else "2",
         "Cache-Control": "no-store",
     }
     return api_response(request, content, meta=meta, status_code=202, headers=headers)

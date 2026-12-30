@@ -44,3 +44,49 @@ groups:
       - alert: CanaryErrors
         expr: sum(rate(http_requests_total{deployment="candidate",status=~"5.."}[5m])) / sum(rate(http_requests_total{deployment="candidate"}[5m])) > 0.001
         for: 2m
+
+  - name: shared-platform
+    rules:
+      - alert: DependencyUnavailable
+        expr: stack_available == 0
+        for: 1m
+        labels: {severity: critical}
+      - alert: ApexServerErrors
+        expr: sum by (project,service) (rate(apex_requests_total{status="5xx"}[5m])) / sum by (project,service) (rate(apex_requests_total[5m])) > 0.05
+        for: 3m
+        labels: {severity: critical}
+      - alert: ApexSlowRequests
+        expr: histogram_quantile(0.95, rate(apex_duration_seconds_bucket{service=~"api|web|images"}[5m])) > 1
+        for: 5m
+        labels: {severity: warning}
+      - alert: RedisMemoryPressure
+        expr: stack_redis_used_memory / (stack_redis_maxmemory > 0) > 0.9
+        for: 5m
+        labels: {severity: warning}
+      - alert: PostgresDeadlocks
+        expr: increase(stack_pg_deadlocks[5m]) > 0
+        labels: {severity: warning}
+      - alert: KiriDiskLow
+        expr: kiri_disk_free_bytes / kiri_disk_bytes < 0.1
+        for: 5m
+        labels: {severity: critical}
+      - alert: KiriMemoryLow
+        expr: kiri_MemAvailable_bytes / kiri_MemTotal_bytes < 0.1
+        for: 5m
+        labels: {severity: warning}
+      - alert: AggregateSnapshotStale
+        expr: (time() - stack_snapshot_timestamp_seconds > 180) or (up{service="metrics"} == 1 unless on(project) stack_snapshot_timestamp_seconds)
+        for: 2m
+        labels: {severity: warning}
+      - alert: AddictionJobsLocked
+        expr: addiction_tasks_locked_15m > 0
+        for: 5m
+        labels: {severity: warning}
+      - alert: PostgresLongTransaction
+        expr: stack_pg_oldest_tx_seconds > 300
+        for: 2m
+        labels: {severity: warning}
+      - alert: PostgresConnectionPressure
+        expr: stack_pg_numbackends / stack_pg_max_connections > 0.9
+        for: 5m
+        labels: {severity: warning}

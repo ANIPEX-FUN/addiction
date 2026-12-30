@@ -6,6 +6,7 @@ from typing import Any, Literal
 from fastapi import APIRouter, Depends, Path, Query, Request
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
+from starlette.background import BackgroundTask
 
 from app.api.deps import verify_api_key
 from app.api.responses import api_response, payload_with_meta, route_label
@@ -269,7 +270,11 @@ async def _episode_response(
     meta = local_meta(sources=sources, job_id=job_id, refresh_queued=refresh_queued)
     data = {"items": _group_players(items)} if group_players else {"items": items, "embed_only": not has_direct}
     payload = payload_with_meta(data, meta)
-    return api_response(request, payload, meta=meta, headers={"Cache-Control": "no-store"})
+    response = api_response(request, payload, meta=meta, headers={"Cache-Control": "no-store"})
+    if has_direct and hasattr(request.app.state, "poster_client"):
+        target = episode or episodes[0]
+        response.background = BackgroundTask(request.app.state.poster_client.preview, target.id, True)
+    return response
 
 
 @router.post(
