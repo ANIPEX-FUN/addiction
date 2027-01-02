@@ -104,6 +104,7 @@ class EpisodeOut(BaseModel):
     title: str | None = None
     air_date: str | None = None
     is_released: bool
+    is_synthetic: bool | None = None
     duration: int | None = None
     preview_url: str | None = None
     description: str | None = None
@@ -160,6 +161,20 @@ class StreamOut(BaseModel):
     translation: StreamTranslation | None = None
     resolved_at: datetime | None = None
     expires_at: datetime | None = None
+
+
+class SubtitleTrack(BaseModel):
+    source: str
+    translation_id: int
+    author: str
+    language: str
+    format: str
+    url: str
+    duration_seconds: float | None = None
+
+
+class SubtitlesResponse(BaseModel):
+    items: list[SubtitleTrack]
 
 
 class StreamsResponse(BaseModel):

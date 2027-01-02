@@ -74,8 +74,13 @@ def episode_media(number, season, tid, record, provider="", link=None):
         yield Stream(number, url, tid, season, kind, quality, until, provider=provider)
 
 
-def expiry(stream, now):
-    limit = now + timedelta(hours=12) if stream.kind == "embed" else now + timedelta(minutes=15)
+def expiry(stream, now, source=None):
+    # AniLib publishes static upload paths alongside short-lived signed URLs.
+    parts = urlsplit(stream.url)
+    static_upload = (
+        source == "anilib" and stream.kind == "mp4" and "/uploads/" in parts.path and not parts.query
+    )
+    limit = now + timedelta(hours=12) if stream.kind == "embed" or static_upload else now + timedelta(minutes=15)
     if stream.expires_at:
         limit = min(limit, stream.expires_at)
     for name, value in parse_qsl(urlsplit(stream.url).query, keep_blank_values=True):
@@ -126,7 +131,7 @@ async def save_streams(session, source, anime_id, streams, now):
             or parts.path.lower().endswith((".png", ".jpg", ".gif"))
         ):
             continue
-        until = expiry(stream, now)
+        until = expiry(stream, now, source)
         if until <= now:
             continue
         key = f"{anime_id}:{episode}:{tr or 0}:{source}:{stream.kind}:{stream.quality or 0}:{stream.provider[:40]}"

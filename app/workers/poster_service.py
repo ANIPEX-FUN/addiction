@@ -5,13 +5,16 @@ from contextlib import asynccontextmanager
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+import grpc
 import httpx
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 
 from app.core.config import get_settings
 from app.core.db import create_engine, create_session_factory
 from app.domain.models import Anime
 from app.domain.posters import best_poster, candidates, poster_due
+from app.generated import api_pb2 as pb
+from app.generated import api_pb2_grpc as rpc
 from app.ingestion.mirror import merge_info
 from app.workers.poster_mirror import cleanup_mirror, mirror_poster
 from app.workers.previews import PreviewLoader
@@ -98,7 +101,8 @@ async def lifespan(app):
                     asyncio.create_task(app.state.previews.maintain()),
                 ]
             try:
-                yield
+                async with poster_listener(app.state, settings.poster_grpc_bind):
+                    yield
             finally:
                 if background:
                     app.state.previews.closing = True
@@ -118,27 +122,41 @@ async def health():
     return {"status": "ok"}
 
 
-@app.post("/load/{anime_id:int}")
-async def load(anime_id: int):
-    if not get_settings().poster_base_url or anime_id > 2**63 - 1:
-        raise HTTPException(404)
-    pair = await app.state.loader.load(anime_id)
-    if not pair:
-        raise HTTPException(404)
-    return {key: pair[key] for key in ("full", "thumb")}
+class PosterService(rpc.PosterServiceServicer):
+    def __init__(self, state):
+        self.state = state
+
+    async def _check(self, context, identifier):
+        if identifier <= 0:
+            await context.abort(grpc.StatusCode.INVALID_ARGUMENT, "Invalid ID")
+        if not hasattr(self.state, "previews"):
+            await context.abort(grpc.StatusCode.UNAVAILABLE, "Media disabled")
+
+    async def LoadPoster(self, request, context):
+        await self._check(context, request.anime_id)
+        pair = await self.state.loader.load(request.anime_id)
+        if not pair:
+            await context.abort(grpc.StatusCode.NOT_FOUND, "Poster unavailable")
+        return pb.PosterPair(full=pair["full"], thumb=pair["thumb"])
+
+    async def GeneratePreview(self, request, context):
+        await self._check(context, request.episode_id)
+        self.state.previews.request(request.episode_id, playback=request.playback)
+        return pb.Accepted(accepted=True)
+
+    async def GenerateTitlePreviews(self, request, context):
+        await self._check(context, request.anime_id)
+        await self.state.previews.request_title(request.anime_id)
+        return pb.Accepted(accepted=True)
 
 
-@app.post("/preview/{episode_id:int}", status_code=202)
-async def preview(episode_id: int, playback: bool = False):
-    if not get_settings().poster_base_url or episode_id > 2**63 - 1:
-        raise HTTPException(404)
-    app.state.previews.request(episode_id, playback=playback)
-    return {"accepted": True}
-
-
-@app.post("/title/{anime_id:int}", status_code=202)
-async def title_previews(anime_id: int):
-    if not get_settings().poster_base_url or anime_id > 2**63 - 1:
-        raise HTTPException(404)
-    await app.state.previews.request_title(anime_id)
-    return {"accepted": True}
+@asynccontextmanager
+async def poster_listener(state, bind):
+    server = grpc.aio.server(maximum_concurrent_rpcs=128, options=[("grpc.so_reuseport", 0)])
+    rpc.add_PosterServiceServicer_to_server(PosterService(state), server)
+    port = server.add_insecure_port(bind)
+    await server.start()
+    try:
+        yield port
+    finally:
+        await server.stop(5)

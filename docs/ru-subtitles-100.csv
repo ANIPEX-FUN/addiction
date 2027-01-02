@@ -1,0 +1,101 @@
+﻿rank;addiction_id;title_ru;year;mal_id;anime365_series;anime365_episode;translation_id;ru_variants;author;vtt_check;cues;cyrillic_letters;last_cue_end;vtt_url;kodik_sub_labels;aniliberty_hls;anime365_seconds;hls_source;hls_translation;hls_seconds;abs_diff_seconds
+1;60214;Атака титанов;2013;16498;4036;62546;4860237;12;Crunchyroll;OK;348;5907;25:39.920;https://smotret-anime.co/translations/vtt/4860237;Субтитры;;1540.944;kodik;KANSAI Studio;1540.92;0.024
+2;60211;Тетрадь смерти;2006;1535;2872;42207;4054908;5;oTpbIBku & Stan WarHammer;OK;370;8915;22:44.970;https://smotret-anime.co/translations/vtt/4054908;Субтитры;;1366.006;kodik;Субтитры;1366.099;0.093
+3;60232;Атака титанов 2;2017;25777;9336;101709;3418747;14;Crunchyroll;OK;1281;8644;24:09.020;https://smotret-anime.co/translations/vtt/3418747;Crunchyroll.Subtitles, SovetRomantica.Subtitles;;1452.04;;;;
+4;60268;Атака титанов 3;2018;35760;16677;176348;2313090;12;Nesitach;OK;349;8815;23:56.540;https://smotret-anime.co/translations/vtt/2313090;Crunchyroll.Subtitles;;1436.02;;;;
+5;60281;Атака титанов 3. Часть 2;2019;38524;19608;195493;2902397;5;Crunchyroll;OK;286;7192;24:02.670;https://smotret-anime.co/translations/vtt/2902397;Crunchyroll.Subtitles;;1436.02;;;;
+6;60279;Клинок, рассекающий демонов;2019;38000;19231;192192;4060021;9;Wakanim;OK;271;5856;23:37.670;https://smotret-anime.co/translations/vtt/4060021;MedusaSub.Subtitles, Wakanim.Subtitles;OK;1421.09;aniliberty;AniLiberty;1440.024;18.934
+7;60249;Ванпанчмен;2015;30276;13179;93844;1079096;14;AleX_MytH & Endil & Mike Payne;OK;250;5753;24:20.010;https://smotret-anime.co/translations/vtt/1079096;SovetRomantica.Subtitles, Субтитры;;1461.13;;;;
+8;60285;Атака титанов: Финал;2020;40028;21166;250349;3600666;7;Crunchyroll;OK;265;6970;23:54.990;https://smotret-anime.co/translations/vtt/3600666;;;1436.44;;;;
+9;60257;Моя геройская академия;2016;31964;14079;109603;2184261;8;YakuSub Studio (Aero & Helge & Lulu & SapogaN & SeshaRim);OK;326;7153;24:30.510;https://smotret-anime.co/translations/vtt/2184261;MedusaSub.Subtitles, YakuSub Studio.Subtitles;;1472.14;;;;
+10;60206;Мастера Меча Онлайн;2012;11757;3409;18853;3094157;7;Evafan & Stan WarHammer;OK;440;9968;23:38.140;https://smotret-anime.co/translations/vtt/3094157;Субтитры;;1422.588;;;;
+11;60297;Стальной алхимик: Братство;2009;5114;2400;56738;3339166;4;Netflix;OK;251;6288;23:56.420;https://smotret-anime.co/translations/vtt/3339166;Субтитры;OK;1469.26;aniliberty;AniLiberty;1469.635;0.375
+12;60288;Магическая битва;2020;40748;21590;248470;3608847;6;Crunchyroll;OK;492;9246;23:56.660;https://smotret-anime.co/translations/vtt/3608847;Crunchyroll.Subtitles, MedusaSub.Subtitles;OK;1436.02;aniliberty;AniLiberty;1435.101;0.919
+13;60219;Наруто;2002;20;2440;78642;3494206;4;TimaMan;OK;351;8310;23:15.990;https://smotret-anime.co/translations/vtt/3494206;Субтитры;;1400.399;;;;
+14;60226;Токийский гуль;2014;22319;4665;254;1290118;8;Firegorn Team;OK;405;8717;47:10.540;https://smotret-anime.co/translations/vtt/1290118;;OK;1564.09;aniliberty;AniLiberty;1470.094;93.996
+15;60203;Охотник х Охотник (2011);2011;11061;4023;2739;5074167;9;Crunchyroll (BD);OK;295;5298;23:32.720;https://smotret-anime.co/translations/vtt/5074167;Anku & mutagenb.Subtitles, HunterBase.Subtitles;;1415.039;;;;
+16;60262;Моя геройская академия 2;2017;33486;15224;150251;2384640;5;YakuSub Studio;OK;397;9955;23:50.560;https://smotret-anime.co/translations/vtt/2384640;;;1432.1;;;;
+17;60215;Наруто: Ураганные хроники;2007;1735;4530;2410;4081700;3;Bokusatsu Shiden Team;OK;332;8053;25:06.040;https://smotret-anime.co/translations/vtt/4081700;;;1511.386;;;;
+18;60294;Атака титанов: Финал. Часть 2;2022;48583;24394;264692;3972576;5;Crunchyroll;OK;311;6293;23:54.700;https://smotret-anime.co/translations/vtt/3972576;Crunchyroll.Subtitles, Субтитры;;1436.435;;;;
+19;60255;Re:Zero. Жизнь с нуля в альтернативном мире;2016;31240;13344;109571;4258294;12;Crunchyroll [Режиссёрская версия];OK;779;17611;49:26.980;https://smotret-anime.co/translations/vtt/4258294;Crunchyroll.Subtitles, YakuSub Studio.Subtitles;;3160.991;;;;
+20;60217;Нет игры — нет жизни;2014;19815;3316;1494;5053766;7;GMC;OK;1249;29621;23:53.030;https://smotret-anime.co/translations/vtt/5053766;Субтитры;;1442.108;;;;
+21;60272;Моя геройская академия 3;2018;36456;18171;172538;5614018;8;Bremen Brigade (Arjento & RVL);OK;427;10881;23:50.860;https://smotret-anime.co/translations/vtt/5614018;;;1432.1139;;;;
+22;59914;Ван-Пис;1999;21;8762;50003;5852583;7;AniLiberty;OK;270;5928;24:48.830;https://smotret-anime.co/translations/vtt/5852583;Субтитры;OK;1500.16;aniliberty;AniLiberty;1500.083;0.077
+23;60254;Город, в котором меня нет;2016;31043;12980;101830;952563;14;LeDi-MaHo Team;OK;368;8294;22:32.020;https://smotret-anime.co/translations/vtt/952563;;;1372.04;;;;
+24;60292;Человек-бензопила;2022;44511;23974;265232;4178327;15;Crunchyroll;OK;217;5173;23:53.450;https://smotret-anime.co/translations/vtt/4178327;AniBreeze.Subtitles, Crunchyroll.Subtitles, FSG Sanae.Subtitles, Kazoku Project.Subtitles, Ушастая озвучка.Subtitles;;1527.026;kodik;Crunchyroll.Subtitles;1525.087;1.939
+25;60347;Врата Штейна;2011;9253;914;41100;4823220;6;AniLibria;OK;426;8476;21:54.500;https://smotret-anime.co/translations/vtt/4823220;SovetRomantica.Subtitles, Субтитры;;1436.977;;;;
+26;60212;Код Гиас: Восставший Лелуш;2006;1575;526;3825;1035440;1;Dreamers Team;OK;452;10075;24:04.910;https://smotret-anime.co/translations/vtt/1035440;;;1448.45;;;;
+27;60289;Торадора!;2008;4224;4283;55922;3953658;2;Pelikan & r00teniy & Viper;OK;430;8670;25:06.060;https://smotret-anime.co/translations/vtt/3953658;РуАниме / DEEP.Subtitles, Субтитры;;1507.09;kodik;РуАниме / DEEP.Subtitles;1509.083;1.993
+28;60277;Обещанный Неверленд;2019;37779;19089;186493;3109434;9;Wakanim;OK;255;5309;21:08.240;https://smotret-anime.co/translations/vtt/3109434;;;1371.54;;;;
+29;60258;Моб Психо 100;2016;32182;14302;101808;5348483;7;Crunchyroll;OK;435;9084;24:09.830;https://smotret-anime.co/translations/vtt/5348483;;;1451.9507;;;;
+30;60229;Твоя апрельская ложь;2014;23273;4827;3184;1307379;2;Timecraft;OK;303;6226;22:59.690;https://smotret-anime.co/translations/vtt/1307379;;;1371.97;;;;
+31;60225;Убийца Акамэ!;2014;22199;4674;237;5489852;4;LeDi-MaHo Team;OK;1249;10103;23:39.940;https://smotret-anime.co/translations/vtt/5489852;Субтитры;;1421.09;kodik;Субтитры;1421.154;0.064
+32;60221;Бездомный бог;2014;20507;838;64062;1285755;5;LeDi-MaHo Team;OK;451;8407;24:12.610;https://smotret-anime.co/translations/vtt/1285755;Субтитры;;1454.12;;;;
+33;60230;Семь смертных грехов;2014;23755;4807;3061;5185678;6;Jenia aka Zub & Мария Гостюхина;OK;378;9309;24:26.650;https://smotret-anime.co/translations/vtt/5185678;Netflix.Subtitles, РуАниме / DEEP.Subtitles;;1469.135;animego;SHIZA Project;1470.229;1.094
+34;60224;Мастера Меча Онлайн II;2014;21881;4699;2095;4784157;14;Shift & Timecraft;OK;447;11202;23:39.890;https://smotret-anime.co/translations/vtt/4784157;;;1421.93;kodik;KANSAI Studio;1419.978;1.952
+35;60253;Этот замечательный мир!;2016;30831;12855;102133;4098763;11;Crunchyroll;OK;331;9344;25:10.610;https://smotret-anime.co/translations/vtt/4098763;Crunchyroll.Subtitles, SovetRomantica.Subtitles;;1513.179;;;;
+36;60227;Паразит: Учение о жизни;2014;22535;4824;3182;4124498;10;Shift & Timecraft;OK;353;6784;22:48.260;https://smotret-anime.co/translations/vtt/4124498;;;1371.037;;;;
+37;60222;Волейбол!!;2014;20583;4344;1907;919878;5;GMC;OK;426;7763;24:30.830;https://smotret-anime.co/translations/vtt/919878;;;1468.14;;;;
+38;60233;Токийский гуль √A;2015;27899;6984;51207;4781070;9;Firegorn Team;OK;188;3605;24:05.500;https://smotret-anime.co/translations/vtt/4781070;;OK;1447.11;aniliberty;AniLiberty;1470.094;22.984
+39;60231;Класс убийц;2015;24833;8323;69833;1090735;9;CactusTeam (BD);OK;4559;10792;22:53.310;https://smotret-anime.co/translations/vtt/1090735;YakuSub Studio.Subtitles;;1395.98;;;;
+40;60284;Реинкарнация безработного: История о приключениях в другом мире;2021;39535;20930;237220;3526108;10;Crunchyroll;OK;419;10939;23:41.020;https://smotret-anime.co/translations/vtt/3526108;Wakanim.Subtitles, Субтитры;;1422.05;;;;
+41;60274;Этот глупый свин не понимает мечту девочки-зайки;2018;37450;18860;180188;3002827;5;Wakanim;OK;453;11369;24:59.970;https://smotret-anime.co/translations/vtt/3002827;SovetRomantica.Subtitles;;1501.01;;;;
+42;60299;Ангельские ритмы!;2010;6547;1653;24361;2872197;7;KBM TeaM;OK;672;11826;26:02.540;https://smotret-anime.co/translations/vtt/2872197;LostLife Studio.Subtitles, Netflix.Subtitles;OK;1562.648;aniliberty;AniLiberty;1563.646;0.998
+43;60247;Евангелион нового поколения;1995;30;2605;44832;3429244;6;Netflix;OK;346;6836;23:20.230;https://smotret-anime.co/translations/vtt/3429244;Субтитры;;1401.942;;;;
+44;60078;Код Гиасс: Восстание Лелуша R2 — новый дубляж;2008;2904;2522;3793;522502;3;Mougrim & Red Priest Rezo;OK;491;9241;23:50.970;https://smotret-anime.co/translations/vtt/522502;Субтитры;OK;1447.51;aniliberty;AniLiberty;1449.449;1.939
+45;60293;Клинок, рассекающий демонов: Квартал красных фонарей;2021;47778;24201;253708;3990075;5;Wakanim;OK;492;11265;46:52.910;https://smotret-anime.co/translations/vtt/3990075;Wakanim.Subtitles, YakuSub Studio.Subtitles;;2821.444;;;;
+46;60077;Блич;2004;269;3514;48657;5369009;5;AniLibria & VaLLaR;OK;318;6329;23:01.160;https://smotret-anime.co/translations/vtt/5369009;Субтитры;OK;1384.467;aniliberty;AniLiberty;1384.542;0.075
+47;60283;Доктор Стоун;2019;38691;19718;223971;3316489;8;Crunchyroll;OK;307;7059;24:00.210;https://smotret-anime.co/translations/vtt/3316489;;;1441.11;;;;
+48;60209;Невероятное приключение ДжоДжо;2012;14719;4262;58580;5743616;3;mutagenb & shizoidal;OK;371;9307;23:42.480;https://smotret-anime.co/translations/vtt/5743616;AniLibria.Subtitles;;1423.589;;;;
+49;60202;Дневник будущего;2011;10620;2137;62285;5184156;4;antibillotic & Hollow & kuro & ximik;OK;2741;12370;25:18.000;https://smotret-anime.co/translations/vtt/5184156;;;1520.019;;;;
+50;60263;Ванпанчмен 2;2019;34134;15527;146544;3603615;9;Crunchyroll [Фан. апгрейд графики] (Serious Sounds);OK;415;9219;23:50.110;https://smotret-anime.co/translations/vtt/3603615;;;1430.06;;;;
+51;60295;Семья шпиона;2022;50265;25742;269625;3972619;12;Crunchyroll;OK;504;11246;24:10.880;https://smotret-anime.co/translations/vtt/3972619;AniRise.Subtitles, Crunchyroll.Subtitles, Ушастая озвучка.Subtitles;;1451.909;;;;
+52;60278;Госпожа Кагуя: в любви как на войне;2019;37999;19228;184051;4629122;6;Wakanim;OK;473;13636;24:58.670;https://smotret-anime.co/translations/vtt/4629122;SovetRomantica.Subtitles;;1591.09;;;;
+53;60273;О моём перерождении в слизь;2018;37430;18827;180022;2415711;9;Crunchyroll;OK;468;10976;23:41.020;https://smotret-anime.co/translations/vtt/2415711;Crunchyroll.Subtitles, YakuSub Studio.Subtitles;;1423.09;;;;
+54;60280;Моя геройская академия 4;2019;38408;19586;231090;3506099;6;Crunchyroll;OK;393;10009;23:49.110;https://smotret-anime.co/translations/vtt/3506099;Субтитры;;1431.47;kodik;Субтитры;1430.209;1.261
+55;60276;Сага о Винланде;2019;37521;18909;184013;3205327;10;SovetRomantica;OK;300;6733;26:17.640;https://smotret-anime.co/translations/vtt/3205327;MedusaSub.Subtitles, SovetRomantica.Subtitles;OK;1706.7;aniliberty;AniLiberty;1725.142;18.442
+56;60270;Милый во Франксе;2018;35849;17703;165521;2060418;6;Crunchyroll;OK;355;6946;23:59.710;https://smotret-anime.co/translations/vtt/2060418;SovetRomantica.Subtitles;;1442.03;;;;
+57;60348;Синий экзорцист;2011;9919;2254;58062;4587401;5;Advantage;OK;395;8719;25:30.040;https://smotret-anime.co/translations/vtt/4587401;Субтитры;;1532.198;kodik;Субтитры;1532.308;0.11
+58;60237;Смертельный парад;2015;28223;6858;68935;1896713;8;Firegorn Team;OK;1100;6560;22:48.990;https://smotret-anime.co/translations/vtt/1896713;;;1371.203;;;;
+59;60261;Вайолет Эвергарден;2018;33352;15171;165517;1995201;19;nnm-club^anime (ElSwanko & kvaking);OK;386;7079;23:37.500;https://smotret-anime.co/translations/vtt/1995201;SovetRomantica.Subtitles;OK;1421.045;aniliberty;AniLiberty;1439.982;18.937
+60;60269;Восхождение героя щита;2019;35790;16693;184046;2407873;11;Crunchyroll;OK;850;19420;47:21.040;https://smotret-anime.co/translations/vtt/2407873;Crunchyroll.Subtitles, SovetRomantica.Subtitles;OK;2842.01;aniliberty;AniLiberty;2880.048;38.038
+61;60260;Этот замечательный мир! 2;2017;32937;14868;146955;4098683;11;Crunchyroll;OK;413;10703;25:12.900;https://smotret-anime.co/translations/vtt/4098683;Crunchyroll.Subtitles, SovetRomantica.Subtitles;;1513.012;kodik;Crunchyroll.Subtitles;1420.063;92.949
+62;60275;Моб Психо 100 2;2019;37510;18887;184446;3303831;9;Crunchyroll;OK;460;9277;24:09.240;https://smotret-anime.co/translations/vtt/3303831;Crunchyroll.Subtitles, SovetRomantica.Subtitles, Субтитры;;1452.283;;;;
+63;60264;Чёрный клевер;2017;34572;15941;147262;2919736;10;Crunchyroll [10bit];OK;334;7285;23:49.440;https://smotret-anime.co/translations/vtt/2919736;Субтитры;;1432.1;;;;
+64;60242;Шарлотта;2015;28999;12966;91699;5463792;6;Shift;OK;808;17777;23:56.330;https://smotret-anime.co/translations/vtt/5463792;;;1532.156;kodik;Asura Project;1440.147;92.009
+65;60290;Хоримия;2021;42897;24061;252417;3626291;4;Wakanim;OK;419;8163;23:43.650;https://smotret-anime.co/translations/vtt/3626291;;;1425.095;;;;
+66;60345;Хвост Феи;2009;6702;571;4128;597863;4;Advantage & BW & Fratelli & Timecraft;OK;421;8822;24:25.980;https://smotret-anime.co/translations/vtt/597863;РуАниме / DEEP.Subtitles;;1467.69;;;;
+67;60200;Ковбой Бибоп;1998;1;1414;26839;1599022;5;Suzaku;OK;222;4694;24:41.594;https://smotret-anime.co/translations/vtt/1599022;Субтитры;;1483.15;;;;
+68;60240;Волейбол!! 2;2015;28891;10575;94526;1704814;5;YakuSub Studio;OK;414;7809;24:00.150;https://smotret-anime.co/translations/vtt/1704814;;;1442.108;;;;
+69;60245;Повелитель;2015;29803;13331;91996;5031467;13;YakuSub Studio;OK;376;9431;23:36.870;https://smotret-anime.co/translations/vtt/5031467;YakuSub Studio.Subtitles;;1454.12;animego;AniFilm;1440.149;13.971
+70;60204;Иная;2012;11111;926;37553;1920739;6;KBM TeaM (Hollow & Obelikx);OK;420;7982;24:40.700;https://smotret-anime.co/translations/vtt/1920739;;;1482.15;;;;
+71;61320;Невероятное приключение ДжоДжо: Рыцари звёздной пыли;2014;20899;4154;1313;550078;2;CafeSubs (Anku & mutagenb);OK;454;10220;23:42.720;https://smotret-anime.co/translations/vtt/550078;;;1423.589;;;;
+72;60602;Магическая битва 2;2023;51009;25873;291186;5145610;9;Crunchyroll;OK;414;9263;23:54.090;https://smotret-anime.co/translations/vtt/5145610;AniRise.Subtitles, Crunchyroll.Subtitles;OK;1436.102;aniliberty;AniLiberty;1435.101;1.001
+73;60266;Безумный азарт;2017;34933;16251;155688;3155775;7;SovetRomantica;OK;362;9074;24:08.770;https://smotret-anime.co/translations/vtt/3155775;;;1462.003;;;;
+74;60235;Повар-боец Сома;2015;28171;4974;89393;1903154;9;LeDi-MaHo Team;OK;425;8677;24:56.550;https://smotret-anime.co/translations/vtt/1903154;Субтитры;;1497.04;;;;
+75;60250;Бездомный бог: Арагото;2015;30503;12744;94463;1382846;10;Firegorn Team;OK;610;10459;24:10.310;https://smotret-anime.co/translations/vtt/1382846;;;1451.117;;;;
+76;60234;Может, я встречу тебя в подземелье?;2015;28121;5291;89715;5736864;6;Ambiente & Shift & Timecraft;OK;389;8441;23:40.310;https://smotret-anime.co/translations/vtt/5736864;;;1422.088;animego;AniLibria;1422.016;0.072
+77;60298;Провожающая в последний путь Фрирен;2023;52991;30414;291395;5526683;8;Crunchyroll;OK;290;8329;25:59.630;https://smotret-anime.co/translations/vtt/5526683;AniRise.Subtitles, Crunchyroll.Subtitles;OK;1560.893;aniliberty;AniLiberty;1559.976;0.917
+78;60213;Повелитель тьмы на подработке!;2013;15809;391;54029;5934981;5;AniLibria;OK;375;8770;23:44.940;https://smotret-anime.co/translations/vtt/5934981;;OK;1425.966;aniliberty;AniLiberty;1425.967;0.001
+79;60220;Гуррен-Лаганн, пронзающий небеса;2007;2001;2336;11718;1020303;2;Reanimedia;OK;330;6543;25:49.860;https://smotret-anime.co/translations/vtt/1020303;;;1551.55;;;;
+80;60349;Невиданный цветок;2011;9989;2360;11987;1278832;2;Dreamers Team;OK;373;5524;22:55.090;https://smotret-anime.co/translations/vtt/1278832;;;1475.85;;;;
+81;60216;Убей или умри;2013;18679;2778;14785;1291029;5;Ambiente & Timecraft;OK;389;8466;24:26.550;https://smotret-anime.co/translations/vtt/1291029;;;1468.64;;;;
+82;60267;Добро пожаловать в класс превосходства;2017;35507;18056;159587;3790170;9;Crunchyroll;OK;391;10767;24:02.000;https://smotret-anime.co/translations/vtt/3790170;Crunchyroll.Subtitles;;1442.108;animego;AniMedia;1444.992;2.884
+83;60287;Госпожа Кагуя: в любви как на войне 2;2020;40591;21504;241441;3812015;5;Crunchyroll;OK;687;14949;23:29.980;https://smotret-anime.co/translations/vtt/3812015;;;1501;;;;
+84;60346;Школа мертвецов;2010;8074;3127;58968;5315952;10;Shift;OK;307;5966;23:11.490;https://smotret-anime.co/translations/vtt/5315952;;;1420.002;;;;
+85;60251;Класс убийц 2;2016;30654;12792;101852;4632405;7;AOS Team;OK;349;9407;21:21.460;https://smotret-anime.co/translations/vtt/4632405;;;1397.563;;;;
+86;60682;Реинкарнация безработного [ТВ-1, часть 2];2021;45576;24177;260582;4701316;8;Wakanim;OK;353;8135;23:41.020;https://smotret-anime.co/translations/vtt/4701316;FSG Sanae.Subtitles, Wakanim.Subtitles;;1422.05;;;;
+87;60282;Пламенная бригада пожарных;2019;38671;19704;187210;3472581;8;CafeSubs (Anku & mutagenb);OK;336;7325;23:57.990;https://smotret-anime.co/translations/vtt/3472581;;;1439.02;;;;
+88;60728;Невероятное приключение ДжоДжо: Несокрушимый алмаз;2016;31933;14053;109563;1811239;7;Cafesubs (Anku & mutagenb);OK;440;9737;23:43.020;https://smotret-anime.co/translations/vtt/1811239;Anku & mutagenb.Subtitles;;1424.09;;;;
+89;60795;Невероятное приключение ДжоДжо: Рыцари звёздной пыли 2;2015;26055;6156;102148;1055192;1;CafeSubs (Anku & mutagenb);OK;341;6932;23:42.520;https://smotret-anime.co/translations/vtt/1055192;;;1422.588;;;;
+90;60210;Как и ожидалось, моя школьная романтическая жизнь не удалась;2013;14813;2701;67756;3341261;5;Antravoco & Shift;OK;662;12417;24:09.210;https://smotret-anime.co/translations/vtt/3341261;SovetRomantica.Subtitles;;1450.74;;;;
+91;60205;Старшая школа DxD;2012;11617;1381;52027;416010;4;Akrioz & ANS & novurdim;OK;372;7268;23:40.850;https://smotret-anime.co/translations/vtt/416010;;;1422.94;kodik;SHIZA Project;1423.943;1.003
+92;60519;Волейбол [ТВ-3];2016;32935;14801;140162;1404278;6;YakuSub Studio;OK;490;10112;24:27.220;https://smotret-anime.co/translations/vtt/1404278;;;1468.47;;;;
+93;60265;Созданный в Бездне;2017;34599;15959;156504;2046106;11;YakuSub Studio;OK;314;5982;23:40.730;https://smotret-anime.co/translations/vtt/2046106;YakuSub Studio.Subtitles;;1421.96;;;;
+94;60228;Эльфийская песнь;2004;226;3766;9604;5894493;3;Robin & Yellow Horror;OK;292;5413;25:01.470;https://smotret-anime.co/translations/vtt/5894493;;;1503.502;;;;
+95;61343;Эта фарфоровая кукла влюбилась [ТВ-1];2022;48736;24484;264153;4642162;8;Crunchyroll;OK;318;6961;23:36.460;https://smotret-anime.co/translations/vtt/4642162;AniLibria.Subtitles, FSG Sanae.Subtitles, Ушастая озвучка.Subtitles;;1421.09;kodik;Ушастая озвучка.Subtitles;1420.086;1.004
+96;60207;Стальной алхимик;2003;121;4389;56810;3733897;1;kotofeika & Shadowline & Асни;OK;383;8392;23:52.220;https://smotret-anime.co/translations/vtt/3733897;;;1434.06;;;;
+97;60959;Re: Жизнь в альтернативном мире с нуля [ТВ-2, 1 часть];2020;39587;20941;239602;3452582;8;Crunchyroll;OK;395;10451;28:38.400;https://smotret-anime.co/translations/vtt/3452582;AniRise.Subtitles, Crunchyroll.Subtitles;;1721.56;kodik;AniRise.Subtitles;1730.429;8.869
+98;60201;Судьба/Начало;2011;10087;767;59260;3523642;6;Advantage;OK;709;20073;47:44.960;https://smotret-anime.co/translations/vtt/3523642;Субтитры;;2873.87;;;;
+99;60877;О моём перерождении в слизь [ТВ-2, первый сезон];2021;39551;24057;252354;4451390;6;Crunchyroll;OK;333;8634;23:40.980;https://smotret-anime.co/translations/vtt/4451390;;;1423.089;;;;
+100;60271;Пожиратель душ;2008;3588;970;39019;4986744;2;Lurid & Stan WarHammer;OK;360;7914;23:37.310;https://smotret-anime.co/translations/vtt/4986744;;;1417.31;;;;

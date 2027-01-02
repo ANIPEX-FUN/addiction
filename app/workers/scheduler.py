@@ -18,7 +18,7 @@ from app.core.tracing import configure_tracing, span
 from app.workers.metrics_server import MetricsServer, start_metrics_server
 from app.workers.periodic import schedule_due
 from app.workers.queue import recover_stuck_jobs, refresh_queue_metrics
-from app.workers.retention import prune_snapshots
+from app.workers.retention import compact_snapshots, prune_snapshots
 from app.workers.runtime import install_stop_handlers
 
 logger = logging.getLogger("addiction.scheduler")
@@ -203,6 +203,8 @@ async def run_scheduler(
                 try:
                     async with factory.begin() as session:
                         count = await prune_snapshots(session)
+                    async with factory.begin() as session:
+                        await compact_snapshots(session)
                     SNAPSHOTS_PRUNED.inc(count)
                     RETENTION_LAST_SUCCESS.set(time.time())
                 except Exception:

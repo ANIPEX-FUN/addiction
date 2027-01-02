@@ -25,10 +25,12 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
     func,
+    select,
     text,
 )
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.ext.hybrid import hybrid_property
+from sqlalchemy.orm import DeclarativeBase, Mapped, column_property, mapped_column
 
 NAMING_CONVENTION = {
     "ix": "ix_%(table_name)s_%(column_0_N_name)s",
@@ -157,6 +159,7 @@ class Episode(TimestampMixin, Base):
     title: Mapped[str | None] = mapped_column(Text, nullable=True)
     air_date: Mapped[date | None] = mapped_column(Date, nullable=True)
     info: Mapped[dict] = mapped_column(JSONB, default=dict, server_default=text("'{}'::jsonb"))
+    is_synthetic: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
     is_released: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false", default=False)
 
 
@@ -208,6 +211,23 @@ class VideoSource(TimestampMixin, Base):
     state: Mapped[str] = mapped_column(String(16), nullable=False, server_default="ready", default="ready")
 
 
+class TitleStats(Base):
+    __tablename__ = "title_stats"
+
+    anime_id: Mapped[int] = mapped_column(ForeignKey("anime.id", ondelete="CASCADE"), primary_key=True)
+    released: Mapped[int] = mapped_column(Integer, server_default="0")
+    translations: Mapped[int] = mapped_column(Integer, server_default="0")
+    video_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), index=True)
+    episode_expiries: Mapped[list[datetime]] = mapped_column(ARRAY(DateTime(timezone=True)), server_default="{}")
+
+
+class SnapshotPayload(Base):
+    __tablename__ = "snapshot_payloads"
+
+    digest: Mapped[bytes] = mapped_column(LargeBinary, primary_key=True)
+    body: Mapped[object] = mapped_column(JSONB)
+
+
 class RawSnapshot(Base):
     __tablename__ = "raw_snapshots"
     __table_args__ = (
@@ -221,7 +241,27 @@ class RawSnapshot(Base):
     params_hash: Mapped[str] = mapped_column(String(64), nullable=False)
     source_url: Mapped[str | None] = mapped_column(Text, nullable=True)
     http_status: Mapped[int | None] = mapped_column(Integer, nullable=True)
-    payload: Mapped[object] = mapped_column(JSONB, nullable=False)
+    _inline: Mapped[object] = mapped_column("payload", JSONB, nullable=True)
+    payload_digest: Mapped[bytes | None] = mapped_column(ForeignKey("snapshot_payloads.digest"), index=True)
+    _shared = column_property(
+        select(SnapshotPayload.body)
+        .where(SnapshotPayload.digest == payload_digest)
+        .correlate_except(SnapshotPayload)
+        .scalar_subquery()
+    )
+
+    @hybrid_property
+    def payload(self):
+        return self._inline if self.payload_digest is None else self._shared
+
+    @payload.setter
+    def payload(self, value):
+        self._inline = value
+
+    @payload.expression
+    def payload(cls):
+        return func.coalesce(cls._inline, cls._shared)
+
     payload_bytes: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0", default=0)
     content_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
     fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())

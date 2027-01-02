@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from typing import Any
 
-from sqlalchemy import and_, delete, func, or_, select, text, update
+from sqlalchemy import and_, case, delete, func, or_, select, text, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -102,6 +102,8 @@ class NormalizedEpisode:
     is_released: bool = False
     season: int = 1
     info: dict = field(default_factory=dict)
+    is_synthetic: bool = False
+    scheduled: bool = False
 
 
 @dataclass(frozen=True)
@@ -162,7 +164,7 @@ async def write_raw_snapshots(session: AsyncSession, snapshots: list[RawSnapshot
         }
         for snap in snapshots
     ]
-    await session.execute(pg_insert(RawSnapshot).values(rows))
+    await session.execute(pg_insert(RawSnapshot.__table__).values(rows))
     return len(rows)
 
 
@@ -248,9 +250,7 @@ async def _resolve_anime_id(
         )
         for ext in external_ids
     ]
-    owners = list(await session.scalars(
-        select(AnimeExternalId.anime_id).where(or_(*conditions)).distinct().limit(2)
-    ))
+    owners = list(await session.scalars(select(AnimeExternalId.anime_id).where(or_(*conditions)).distinct().limit(2)))
     if len(owners) > 1:
         raise ValueError("External IDs belong to different anime records")
     return owners[0] if owners else None
@@ -393,35 +393,47 @@ async def upsert_anime_bundle(
         for episode in bundle.episodes:
             if episode.number is None or episode.number < 0:
                 continue
-            deduped[(episode.season, episode.number)] = episode
-        rows = [
-            {
-                "anime_id": anime_id,
-                "season": ep.season,
-                "number": ep.number,
-                "title": ep.title,
-                "air_date": ep.air_date,
-                "info": ep.info,
-                "is_released": bool(ep.is_released),
-                "created_at": current,
-                "updated_at": current,
-            }
-            for ep in deduped.values()
-        ]
-        stmt = pg_insert(Episode).values(rows)
-        stmt = stmt.on_conflict_do_update(
-            index_elements=["anime_id", "season", "number"],
-            set_={
-                "info": Episode.info.op("||")(stmt.excluded.info),
-                "title": func.coalesce(stmt.excluded.title, Episode.title),
-                "air_date": func.coalesce(Episode.air_date, stmt.excluded.air_date)
-                if bundle.source == "shikimori"
-                else func.coalesce(stmt.excluded.air_date, Episode.air_date),
-                "is_released": or_(Episode.is_released, stmt.excluded.is_released),
-                "updated_at": current,
-            },
-        )
-        await session.execute(stmt)
+            # A total alone does not establish a future episode or its date.
+            if episode.is_synthetic and not episode.is_released and not episode.scheduled:
+                continue
+            key = (episode.season, episode.number)
+            if key not in deduped or not episode.is_synthetic:
+                deduped[key] = episode
+        if deduped:
+            rows = [
+                {
+                    "anime_id": anime_id,
+                    "season": ep.season,
+                    "number": ep.number,
+                    "title": ep.title,
+                    "air_date": ep.air_date,
+                    "info": ep.info,
+                    "is_released": bool(ep.is_released),
+                    "is_synthetic": ep.is_synthetic,
+                    "created_at": current,
+                    "updated_at": current,
+                }
+                for ep in deduped.values()
+            ]
+            stmt = pg_insert(Episode).values(rows)
+            stmt = stmt.on_conflict_do_update(
+                index_elements=["anime_id", "season", "number"],
+                set_={
+                    "info": Episode.info.op("||")(stmt.excluded.info),
+                    "title": func.coalesce(stmt.excluded.title, Episode.title),
+                    "air_date": case(
+                        (
+                            and_(stmt.excluded.is_synthetic, Episode.is_synthetic.is_not(True)),
+                            func.coalesce(Episode.air_date, stmt.excluded.air_date),
+                        ),
+                        else_=func.coalesce(stmt.excluded.air_date, Episode.air_date),
+                    ),
+                    "is_synthetic": and_(Episode.is_synthetic, stmt.excluded.is_synthetic),
+                    "is_released": or_(Episode.is_released, stmt.excluded.is_released),
+                    "updated_at": current,
+                },
+            )
+            await session.execute(stmt)
 
     translations = [item for item in (bundle.translations or []) if item.translation_id]
     if bundle.translations is not None:
@@ -624,7 +636,7 @@ async def merge_info(session, anime_id, info):
     ).one_or_none()
     if current is None:
         return
-    for key in ("score_stats","screenshots","trailers","kodik_screenshots"):
+    for key in ("score_stats", "screenshots", "trailers", "kodik_screenshots"):
         if patch.get(key) == [] and current.info.get(key):
             patch.pop(key)
     merged = {**current.info, **patch}

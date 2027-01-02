@@ -56,6 +56,7 @@ class PreviewLoader:
         self.pending = OrderedDict()
         self.urgent = OrderedDict()
         self.titles = {}
+        self.following = OrderedDict()
         self.closing = False
 
     async def request_title(self, anime_id):
@@ -70,15 +71,21 @@ class PreviewLoader:
                     return
                 ids = await playback_ids(session, anime)
                 episodes = list(
-                    await session.scalars(
-                        select(Episode.id)
+                    await session.execute(
+                        select(Episode.id, Episode.anime_id, Episode.season, Episode.number)
                         .where(Episode.anime_id.in_(ids), Episode.is_released.is_(True))
                         .order_by(Episode.season, Episode.number, Episode.id)
                     )
                 )
+            by_number = {(e.anime_id, e.season, e.number): e.id for e in episodes}
             for offset in range(0, len(episodes), 32):
-                for episode_id in episodes[offset : offset + 32]:
-                    self.request(episode_id, title=anime_id)
+                for episode in episodes[offset : offset + 32]:
+                    following = by_number.get((episode.anime_id, episode.season, episode.number + 1))
+                    if following:
+                        self.following[episode.id] = following
+                        if len(self.following) > 8192:
+                            self.following.popitem(last=False)
+                    self.request(episode.id, title=anime_id)
                 await asyncio.sleep(0)
         except Exception:
             self.titles.pop(anime_id, None)
@@ -118,6 +125,12 @@ class PreviewLoader:
         self.dispatch()
 
     def request(self, episode_id, *, playback=False, automatic=False, title=None):
+        if playback:
+            # Promote only existing background work, preserving per-title limits.
+            following = self.following.get(episode_id)
+            owner = self.pending.get(following)
+            if owner is not None:
+                self.queues[owner].move_to_end(following, last=False)
         if episode_id in self.tasks and title is None and not automatic:
             self.interactive.add(episode_id)
             self.dispatch()
@@ -235,7 +248,9 @@ class PreviewLoader:
                     session,
                     "resolve_stream",
                     "links",
-                    dict(anime_id=anime.id, episode_id=episode.id, season=episode.season, number=episode.number),
+                    # Separate job key so a preview cannot suppress a full playback refresh.
+                    dict(anime_id=anime.id, episode_id=episode.id, season=episode.season,
+                         number=episode.number, preview_only=True),
                     priority=35 if episode_id in self.interactive else 60,
                     max_attempts=2,
                 )

@@ -8,6 +8,7 @@ import orjson
 from fastapi import Request, Response
 
 from app.api.schemas.common import Meta
+from app.application import Call
 from app.core.metrics import STALE_SERVED_TOTAL
 from app.domain.freshness import ensure_utc, utcnow
 
@@ -80,7 +81,13 @@ def api_response(
     return Response(content=body, status_code=status_code, headers=response_headers)
 
 
-def payload_with_meta(data: dict[str, Any], meta: Meta) -> dict[str, Any]:
-    payload = dict(data)
-    payload["meta"] = meta.model_dump()
-    return payload
+async def execute_http(request, operation, **kwargs):
+    call = Call(request.app.state, route_label(request), request.scope)
+    result = await operation(request=call, **kwargs)
+    response = api_response(
+        request, result.content, meta=result.meta, status_code=result.status_code, headers=result.headers
+    )
+    if result.cache_hit and (remember := request.scope.get("remember_metadata")):
+        remember(response)
+    response.background = result.background
+    return response

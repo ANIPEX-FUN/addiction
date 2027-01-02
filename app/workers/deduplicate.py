@@ -82,7 +82,7 @@ UPDATE video_sources v SET episode_id=k.id FROM episodes o JOIN episodes k USING
 UPDATE video_sources v SET translation_id=k.id FROM translations o JOIN translations k USING(source,translation_id)
  WHERE o.anime_id=:old AND k.anime_id=:keep AND v.translation_id=o.id AND v.anime_id=:old;
 UPDATE episodes k SET title=coalesce(k.title,o.title),air_date=coalesce(k.air_date,o.air_date),
- info=o.info||k.info,is_released=k.is_released OR o.is_released
+ is_synthetic=k.is_synthetic AND o.is_synthetic, info=o.info||k.info,is_released=k.is_released OR o.is_released
  FROM episodes o WHERE k.anime_id=:keep AND o.anime_id=:old AND k.season=o.season AND k.number=o.number;
 UPDATE episodes o SET anime_id=:keep WHERE anime_id=:old AND NOT EXISTS
  (SELECT FROM episodes k WHERE k.anime_id=:keep AND k.season=o.season AND k.number=o.number);

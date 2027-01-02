@@ -6,15 +6,14 @@ import logging
 from datetime import datetime
 from typing import Any
 
-from fastapi import Request, Response
 from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 
-from app.api.responses import api_response, payload_with_meta, route_label
 from app.api.schemas.common import Meta
+from app.application import Call, Result, api_response, payload_with_meta, route_label
 from app.core.config import Settings
 from app.core.errors import AppError
-from app.core.metrics import ADMISSION_TOTAL, PENDING_RESPONSES_TOTAL, STALE_SERVED_TOTAL
+from app.core.metrics import ADMISSION_TOTAL, PENDING_RESPONSES_TOTAL
 from app.core.redis import Cache
 from app.domain.freshness import (
     FreshnessSnapshot,
@@ -182,7 +181,7 @@ def cache_ttl_for(
     return 0
 
 
-def get_cached(request: Request, cache: Cache, cached: Any) -> Response | None:
+def get_cached(request: Call, cache: Cache, cached: Any) -> Result | None:
     """Возвращает ответ из Redis, если payload корректен и не помечен missing."""
     if not isinstance(cached, dict):
         return None
@@ -201,13 +200,12 @@ def get_cached(request: Request, cache: Cache, cached: Any) -> Response | None:
     if meta.freshness == "fresh" and meta.fresh_until and ensure_utc(meta.fresh_until) <= now:
         return None
     response = api_response(request, cached, meta=meta)
-    if remember := request.scope.get("remember_metadata"):
-        remember(response)
+    response.cache_hit = True
     return response
 
 
 async def cached_response(
-    request: Request,
+    request: Call,
     cache: Cache,
     key: str,
     payload: dict[str, Any],
@@ -215,14 +213,14 @@ async def cached_response(
     ttl_s: int,
     *,
     status_code: int = 200,
-) -> Response:
+) -> Result:
     if ttl_s > 0 and status_code == 200:
         await cache.set_json(key, payload, ttl_s)
     return api_response(request, payload, meta=meta, status_code=status_code)
 
 
 async def pending_response(
-    request: Request,
+    request: Call,
     session: Any,
     *,
     kind: str,
@@ -232,10 +230,10 @@ async def pending_response(
     snapshot: FreshnessSnapshot | None = None,
     job_id: int | None = None,
     route: str | None = None,
-) -> Response:
+) -> Result:
     """202 Accepted с задачей на обновление/резолв и Location на /jobs/{id}."""
     if job_id is None:
-        limit = request.app.state.settings.section_queue_limit if kind == "sync_section" else None
+        limit = request.resources.settings.section_queue_limit if kind == "sync_section" else None
         job_id = await enqueue_refresh(
             session, kind=kind, source=source, payload=payload or {}, priority=priority, backlog_limit=limit
         )
@@ -260,22 +258,6 @@ async def pending_response(
     return api_response(request, content, meta=meta, status_code=202, headers=headers)
 
 
-async def share_miss(request: Request, cache: Cache, key: str, load) -> Response:
-    """Share one in-flight read. Each caller needs independent ASGI headers."""
-    leader = False
-
-    async def fetch():
-        nonlocal leader
-        leader = True
-        return await load()
-
-    result = await cache.coalesce((key, request.method, request.headers.get("if-none-match")), fetch)
-    if leader:
-        return result
-    headers = dict(result.headers)
-    headers.pop("x-request-id", None)
-    if result.status_code == 202:
-        PENDING_RESPONSES_TOTAL.labels(route=route_label(request)).inc()
-    elif headers.get("x-data-freshness") == "stale":
-        STALE_SERVED_TOTAL.labels(route=route_label(request)).inc()
-    return Response(content=result.body, status_code=result.status_code, headers=headers)
+async def share_miss(request: Call, cache: Cache, key: str, load) -> Result:
+    """Coalesce structured results so every adapter can apply its own headers."""
+    return await cache.coalesce(("read", key), load)

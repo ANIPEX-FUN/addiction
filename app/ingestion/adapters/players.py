@@ -239,8 +239,19 @@ async def resolve_extra(ctx, name, anime, ref, number, season):
                 token = {"alloha": ctx.settings.alloha_token, "anilib": ctx.settings.anilib_token}.get(name, "")
                 rows = await PROVIDERS[name](client, anime, number, season, token)
             except httpx.HTTPStatusError as exc:
-                if ctx.transport is None and exc.response.status_code in (401, 403, 429):
-                    _cooldown[name] = monotonic() + 900
+                status = exc.response.status_code
+                # A forbidden episode does not mean all titles are unavailable.
+                # Respect provider-wide rate limits, including explicit retry delays.
+                if ctx.transport is None and status in (401, 403, 429):
+                    retry = exc.response.headers.get("Retry-After", "")
+                    seconds = 900 if status == 401 else 60 if status == 429 else 0
+                    if retry.isdecimal():
+                        seconds = max(seconds, int(retry))
+                    if seconds:
+                        _cooldown[name] = max(_cooldown.get(name, 0), monotonic() + seconds)
+                    logging.getLogger(__name__).warning(
+                        "Player lookup rejected provider=%s status=%s cooldown=%s", name, status, seconds
+                    )
                 raise
     if not rows:
         return False

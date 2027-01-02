@@ -40,6 +40,7 @@ PRIORITY_BACKFILL = 100
 
 DEFAULT_PRIORITY: dict[str, int] = {
     "resolve_stream": PRIORITY_USER,
+    "sync_subtitles": PRIORITY_USER,
     "sync_anime": PRIORITY_USER,
     "refresh_kodik_token": PRIORITY_USER,
     "validate_token": PRIORITY_USER,
@@ -85,7 +86,7 @@ SOURCE_JOB_KINDS: dict[str, frozenset[str]] = {
     "jikan": frozenset({"remote_search", "sync_section", "sync_season"}),
     "anixart": frozenset({"remote_search"}),
     "dreamcast": frozenset({"remote_search"}),
-    "links": frozenset({"resolve_stream"}),
+    "links": frozenset({"resolve_stream", "sync_subtitles"}),
 }
 
 ALLOWED_JOB_KINDS: frozenset[str] = frozenset().union(*SOURCE_JOB_KINDS.values())

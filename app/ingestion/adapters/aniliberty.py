@@ -167,7 +167,7 @@ def _episodes_from_release(release: dict[str, Any], raw_episodes: list[Any]) -> 
         total = min(total, MAX_SYNTHETIC_EPISODES)
         for number in range(1, total + 1):
             if number not in episodes:
-                episodes[number] = NormalizedEpisode(season=1, number=number, is_released=False)
+                episodes[number] = NormalizedEpisode(number=number, is_synthetic=True)
     return [episodes[number] for number in sorted(episodes)]
 
 
@@ -348,6 +348,8 @@ def normalize_schedule_items(
                     )
                 )
                 placeholder = NormalizedEpisode(
+                    is_synthetic=True,
+                    scheduled=True,
                     season=1,
                     number=next_number,
                     air_date=air_at.date(),

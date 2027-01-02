@@ -1,8 +1,8 @@
 """Local Addiction database metrics. No row data or query text is exported."""
 import asyncio
 import os
-import time
 import re
+import time
 from contextlib import asynccontextmanager
 
 import asyncpg
@@ -39,7 +39,7 @@ async def metrics():
         finally:
             await conn.close(timeout=1)
         lines.append('stack_available{component="postgres"} 1')
-    except (OSError, asyncio.TimeoutError, asyncpg.PostgresError):
+    except (TimeoutError, OSError, asyncpg.PostgresError):
         lines.append('stack_available{component="postgres"} 0')
     try:
         async with redis.Redis(host="redis", socket_timeout=2, socket_connect_timeout=2) as client:
@@ -52,7 +52,7 @@ async def metrics():
                 continue
             lines.append(f'stack_redis_{key}{{store="redis"}} {info[key]}')
         lines.append('stack_available{component="redis"} 1')
-    except (OSError, asyncio.TimeoutError, redis.RedisError):
+    except (TimeoutError, OSError, redis.RedisError):
         lines.append('stack_available{component="redis"} 0')
     return Response(media_type="text/plain", content="\n".join(lines)+"\n")
 

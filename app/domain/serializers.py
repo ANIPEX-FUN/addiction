@@ -114,6 +114,7 @@ def episode_out(episode: Episode) -> dict[str, Any]:
         "air_date": episode.air_date.isoformat() if isinstance(episode.air_date, date) else episode.air_date,
         "is_released": bool(episode.is_released),
         **(episode.info or {}),
+        "is_synthetic": getattr(episode, "is_synthetic", None),
     }
 
 
@@ -271,12 +272,8 @@ async def list_items(session, items, *, include_short_description=False):
 
 
 async def episode_items(session, anime, episodes, ids, seasons):
-    from collections import defaultdict
-
     from sqlalchemy import select
 
-    by_episode = defaultdict(dict)
-    streams = defaultdict(list)
     stmt = (
         select(Episode.season, Episode.number, VideoSource.quality, VideoSource.timecodes, Translation)
         .join(Episode, Episode.id == VideoSource.episode_id)
@@ -284,7 +281,15 @@ async def episode_items(session, anime, episodes, ids, seasons):
         .where(VideoSource.anime_id.in_(ids), VideoSource.state == "ready")
         .order_by(Translation.id)
     )
-    for season, number, quality, codes, tr in await session.execute(stmt):
+    return format_episode_items(anime, episodes, seasons, await session.execute(stmt))
+
+
+def format_episode_items(anime, episodes, seasons, rows):
+    from collections import defaultdict
+
+    by_episode = defaultdict(dict)
+    streams = defaultdict(list)
+    for season, number, quality, codes, tr in rows:
         episode_id = (1 if season in seasons else season, number)
         streams[episode_id].append((quality, codes))
         if tr:

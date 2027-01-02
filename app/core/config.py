@@ -28,8 +28,18 @@ class Settings(BaseSettings):
     app_name: str = "Addiction v2"
     environment: str = "production"
     debug: bool = False
+    grpc_api_key: str = ""
+    grpc_bind: str = ""
+    grpc_reflection: bool = False
+    grpc_tls_cert: str = ""
+    grpc_tls_key: str = ""
+    grpc_client_ca: str = ""
+    grpc_admin: bool = False
+    rest_enabled: bool = True
+    timing_gateway: str = "http://gateway:8080"
     poster_base_url: str = ""
-    poster_service_url: str = "http://127.0.0.1:8091"
+    poster_grpc_bind: str = "127.0.0.1:50052"
+    poster_grpc_target: str = "127.0.0.1:50052"
     preview_concurrency: int = Field(default=12, ge=1, le=16)
     poster_dir: str = "/data/posters"
     log_level: str = "INFO"

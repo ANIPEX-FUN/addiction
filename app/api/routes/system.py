@@ -19,8 +19,8 @@ async def root(settings: Settings = Depends(get_app_settings)) -> dict:
     return {
         "name": settings.app_name,
         "version": __version__,
-        "api": "/api/v2",
-        "docs": "/docs",
+        "api": "/api/v2" if settings.rest_enabled else "addiction.v1",
+        "docs": "/docs" if settings.rest_enabled else None,
         "health": "/healthz",
         "readiness": "/readyz",
         "metrics": "/metrics",

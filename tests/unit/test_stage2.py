@@ -29,6 +29,13 @@ def test_auto_keeps_all_qualities_and_independent_translations():
 
 def test_stream_lifetimes():
     now = utcnow()
+    url = "https://video1.cdnlibs.org/.%D0%B0s/uploads/demo.mp4"
+    static = Stream(1, url, kind="mp4")
+    assert expiry(static, now, "anilib") == now + timedelta(hours=12)
+    assert expiry(static, now, "other") == now + timedelta(minutes=15)
+    assert expiry(Stream(1, url + "?sig=test", kind="mp4"), now, "anilib") == now + timedelta(minutes=15)
+    short = now + timedelta(minutes=3)
+    assert expiry(Stream(1, url, kind="mp4", expires_at=short), now, "anilib") == short
     for kind in ("mp4", "dash", "hls"):
         assert expiry(Stream(1, "https://example.invalid/a", kind=kind), now) == now + timedelta(minutes=15)
     assert expiry(Stream(1, "https://example.invalid/?exp=oops", kind="mp4"), now) == now

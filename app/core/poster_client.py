@@ -1,38 +1,49 @@
-"""Client for the internal poster worker. Only numeric catalog IDs cross this boundary."""
+"""Best-effort preview requests over one shared private channel."""
 
 import logging
+import time
+from collections import OrderedDict
 
-import httpx
+import grpc
+
+from app.generated import api_pb2 as pb
+from app.generated import api_pb2_grpc as rpc
 
 
 class PosterClient:
-    def __init__(self, base_url, *, transport=None):
-        self.client = httpx.AsyncClient(base_url=base_url, timeout=35, transport=transport)
+    def __init__(self, target):
+        self._titles = OrderedDict()
+        self.channel = grpc.aio.insecure_channel(target, options=[("grpc.enable_retries", 0)])
+        self.client = rpc.PosterServiceStub(self.channel)
 
     async def aclose(self):
-        await self.client.aclose()
+        await self.channel.close()
 
     async def load(self, anime_id: int):
         try:
-            response = await self.client.post(f"/load/{anime_id}")
-            if response.status_code == 404:
-                return {}
-            response.raise_for_status()
-            return response.json()
-        except httpx.HTTPError:
-            logging.exception("Poster worker unavailable for %s", anime_id)
+            pair = await self.client.LoadPoster(pb.PosterRequest(anime_id=anime_id), timeout=35)
+            return {"full": pair.full, "thumb": pair.thumb}
+        except grpc.aio.AioRpcError as exc:
+            if exc.code() != grpc.StatusCode.NOT_FOUND:
+                logging.warning("Poster worker unavailable for %s", anime_id)
             return {}
 
     async def preview(self, episode_id: int, playback: bool = False):
         try:
-            response = await self.client.post(f"/preview/{episode_id}", params={"playback": playback}, timeout=2)
-            response.raise_for_status()
-        except httpx.HTTPError:
+            await self.client.GeneratePreview(pb.PreviewRequest(episode_id=episode_id, playback=playback), timeout=2)
+        except grpc.aio.AioRpcError:
             logging.warning("Preview worker unavailable for %s", episode_id)
 
     async def title_previews(self, anime_id: int):
+        now = time.monotonic()
+        if self._titles.get(anime_id, 0) > now:
+            return
+        self._titles[anime_id] = now + 60
+        self._titles.move_to_end(anime_id)
+        if len(self._titles) > 4096:
+            self._titles.popitem(last=False)
         try:
-            response = await self.client.post(f"/title/{anime_id}", timeout=httpx.Timeout(5, connect=0.25))
-            response.raise_for_status()
-        except httpx.HTTPError:
+            await self.client.GenerateTitlePreviews(pb.PosterRequest(anime_id=anime_id), timeout=5)
+        except grpc.aio.AioRpcError:
+            self._titles.pop(anime_id, None)
             logging.warning("Preview worker unavailable for title %s", anime_id)

@@ -2413,6 +2413,60 @@
           }
         }
       ]
+    },
+    {
+      "id": 40,
+      "title": "gRPC · вызовы в секунду",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 103,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (code) (rate(addiction_grpc_calls_total[$__rate_interval]))",
+          "legendFormat": "{{code}}"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "title": "gRPC · задержка p99",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 103,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.99, sum by (le,method) (rate(addiction_grpc_seconds_bucket{method!=\"JobService.WatchJob\"}[$__rate_interval])))",
+          "legendFormat": "{{method}}"
+        }
+      ]
     }
   ],
   "refresh": "10s",

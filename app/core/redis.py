@@ -11,8 +11,8 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import random
 import time
-from collections import OrderedDict
 from typing import Any
 
 import orjson
@@ -22,6 +22,7 @@ from redis.backoff import NoBackoff
 from redis.exceptions import RedisError
 
 from app.core.config import Settings
+from app.core.lru import PayloadLRU
 from app.core.metrics import CACHE_READS_TOTAL, CACHE_WRITES_TOTAL, REDIS_AVAILABLE
 
 logger = logging.getLogger("addiction.cache")
@@ -33,7 +34,8 @@ class Cache:
     def __init__(self, settings: Settings) -> None:
         # Repeated metadata reads and expensive public directories only.
         # Never cache stream links or job status locally.
-        self._hot: OrderedDict[str, tuple[float, bytes | None]] = OrderedDict()
+        self._hot = PayloadLRU("memory")
+        self._listener = None
         self._loads: dict[str | tuple, asyncio.Future] = {}
         self._prefix = settings.cache_prefix.strip(":")
         if settings.poster_base_url:
@@ -99,6 +101,52 @@ class Cache:
         finally:
             self._loads.pop(key, None)
 
+    async def wait_for_fill(self, key, scope):
+        """A short lease dampens cross-replica bursts. Never block on a dead owner."""
+        if self._client is None or self._breaker_open():
+            return None
+        try:
+            if await self._client.set(self._key("fill:" + key), b"1", nx=True, px=500):
+                return None
+            for delay in (0.008, 0.016, 0.032, 0.064):
+                await asyncio.sleep(delay)
+                value = await self.get_json(key, scope=scope)
+                if value is not None or self._breaker_open():
+                    return value
+        except (TimeoutError, RedisError, OSError) as exc:
+            self._trip(exc)
+        return None
+
+    def start_listener(self):
+        if self._client is not None and self._listener is None:
+            self._listener = asyncio.create_task(self._listen(), name="cache-invalidation")
+
+    async def _warm(self):
+        # Only promote already-live public data on restart. Never enqueue work.
+        keys = await self._client.zrevrange(self._key("recent"), 0, 15)
+        for raw in keys:
+            key = raw.decode()
+            if key.startswith(("anime:rich:v2:", "catalog:v6:")):
+                await self.get_json(key, promote=True)
+
+    async def _listen(self):
+        while True:
+            try:
+                async with self._client.pubsub() as sub:
+                    await sub.subscribe(self._key("changed"))
+                    async for event in sub.listen():
+                        if event["type"] == "subscribe":
+                            # redis-py also resubscribes after a lost connection.
+                            self._hot.clear()
+                            await self._warm()
+                        elif event["type"] == "message":
+                            for title in orjson.loads(event["data"]):
+                                for prefix in ("anime:rich:v2:", "anime:sections:v1:"):
+                                    self._hot.pop(prefix + str(title))
+            except (RedisError, OSError, ValueError, TypeError, TimeoutError):
+                self._hot.clear()
+                await asyncio.sleep(max(1, self._cooldown))
+
     async def popular_archive(self, anime_id: int, day: int) -> bool:
         """Cache one marker per UTC day, shared across endpoints and replicas."""
         if self._client is None or self._breaker_open():
@@ -120,16 +168,64 @@ class Cache:
         return until > time.monotonic() and self._hot.get(key, (0, None))[0] == until
 
     def _remember(self, key, until, body):
-        self._hot[key] = (until, body)
-        self._hot.move_to_end(key)
-        if len(self._hot) > 256:
-            self._hot.popitem(last=False)
+        self._hot.put(key, (until, body), len(body or b""))
+
+    async def get_many(self, keys):
+        """Immutable revision keys only. Expiration bounds residency, never freshness."""
+        found = {}
+        missing = []
+        now = time.monotonic()
+        for key in keys:
+            until, body = self._hot.get(key, (0, None))
+            if until > now and body:
+                found[key] = orjson.loads(body)
+            else:
+                missing.append(key)
+        CACHE_READS_TOTAL.labels("batch_memory", "hit").inc(len(found))
+        if not missing or self._client is None or self._breaker_open():
+            return found
+        try:
+            values = await self._client.mget([self._key(k) for k in missing])
+            for key, raw in zip(missing, values, strict=True):
+                if raw:
+                    try:
+                        value = orjson.loads(raw)
+                    except orjson.JSONDecodeError:
+                        continue
+                    if isinstance(value, dict) and str(value.get("id")) == key.split(":")[2]:
+                        CACHE_READS_TOTAL.labels("batch_redis", "hit").inc()
+                        found[key] = value
+                        self._remember(key, now + 30, raw)
+            self._recovered()
+        except (TimeoutError, RedisError, OSError) as exc:
+            self._trip(exc)
+        CACHE_READS_TOTAL.labels("batch", "miss").inc(len(keys) - len(found))
+        return found
+
+    async def put_many(self, entries):
+        if not entries or self._client is None or self._breaker_open():
+            return
+        try:
+            async with self._client.pipeline(transaction=False) as pipe:
+                for key, (value, ttl) in entries.items():
+                    raw = orjson.dumps(value)
+                    if len(raw) > self._hot.item_limit:
+                        continue
+                    self._remember(key, time.monotonic() + 30, raw)
+                    pipe.set(self._key(key), raw, ex=self.jitter(ttl))
+                await pipe.execute()
+        except (TimeoutError, RedisError, OSError) as exc:
+            self._trip(exc)
+
+    @staticmethod
+    def jitter(ttl):
+        return ttl - random.randint(0, ttl // 10)
 
     @staticmethod
     def _directory(key):
         return key.startswith(("catalog:v6:", "directory:translations:"))
 
-    async def get_json(self, key: str, *, scope=None) -> Any | None:
+    async def get_json(self, key: str, *, scope=None, promote=False) -> Any | None:
         if self._client is None:
             CACHE_READS_TOTAL.labels(layer="redis", result="disabled").inc()
             return None
@@ -147,10 +243,17 @@ class Cache:
             if self._directory(key) or key.startswith(("anime:", "search:", "schedule:", "updates:", "season:")):
                 async with self._client.pipeline(transaction=False) as pipe:
                     pipe.get(self._key(key)).pttl(self._key(key))
-                    raw, ttl = await pipe.execute()
-                if raw and len(raw) <= 65536 and ttl > 0:
+                    if not promote and until > now and key.startswith("anime:rich:v2:"):
+                        recent = self._key("recent")
+                        pipe.zadd(recent, {key: time.time()})
+                        pipe.zremrangebyrank(recent, 0, -65)
+                        pipe.expire(recent, 120)
+                    raw, ttl = (await pipe.execute())[:2]
+                if raw and len(raw) <= self._hot.item_limit and ttl > 0:
                     # Bound by the observed Redis lifetime, including network time.
-                    self._remember(key, now + min(60, ttl / 1000), raw if until > now or self._directory(key) else None)
+                    self._remember(
+                        key, now + min(60, ttl / 1000), raw if promote or until > now or self._directory(key) else None
+                    )
             else:
                 raw = await self._client.get(self._key(key))
         except (TimeoutError, RedisError, OSError) as exc:
@@ -179,9 +282,11 @@ class Cache:
         if self._client is None or ttl_s <= 0:
             return False
         try:
+            if key.startswith(("anime:rich:", "catalog:", "search:", "schedule:")):
+                ttl_s = self.jitter(int(ttl_s))
             payload = orjson.dumps(value)
             self._hot.pop(key, None)
-            if self._directory(key) and len(payload) <= 65536:
+            if self._directory(key) and len(payload) <= self._hot.item_limit:
                 # A Redis timeout must not restart expensive sorts on each request.
                 self._remember(key, time.monotonic() + min(60, ttl_s), payload)
             if self._breaker_open():
@@ -216,6 +321,10 @@ class Cache:
         return bool(pong)
 
     async def close(self) -> None:
+        if self._listener is not None:
+            self._listener.cancel()
+            await asyncio.gather(self._listener, return_exceptions=True)
+            self._listener = None
         if self._client is not None:
             try:
                 await asyncio.wait_for(

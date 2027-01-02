@@ -189,6 +189,7 @@ def _synthetic_episodes(item: dict[str, Any], *, aired_on: date | None) -> list[
                 title=None,
                 air_date=air_date,
                 is_released=number <= aired_count,
+                is_synthetic=True,
             )
         )
     return episodes
@@ -238,6 +239,14 @@ def normalize_anime(payload: dict[str, Any]) -> AnimeBundle:
     entry = schedule_entry_for_anime(payload, anime_id=anime_id)
     if entry is not None:
         bundle.schedule_entries.append(entry)
+        if entry.episode_number > 0 and not any(
+            ep.number == entry.episode_number and ep.is_released for ep in bundle.episodes
+        ):
+            bundle.episodes = [ep for ep in bundle.episodes if ep.number != entry.episode_number]
+            bundle.episodes.append(
+                NormalizedEpisode(entry.episode_number, air_date=entry.air_at.date(), is_synthetic=True, scheduled=True)
+            )
+            bundle.episodes.sort(key=lambda ep: ep.number)
     return bundle
 
 

@@ -225,7 +225,10 @@ async def resolve_links(ctx, job):
         owner = refs[0]
         async with ctx.session_factory() as session:
             anime = await session.get(Anime, owner.anime_id)
-    if ctx.settings.extra_players and owner and anime.year and (anime.title_ru or anime.title_en) and seasons[-1] > 0:
+    # Preview generation can reuse existing embeds and the primary sources.
+    # Don't spend every additional provider's request quota on each thumbnail.
+    if (ctx.settings.extra_players and not payload.get("preview_only") and owner and anime.year
+            and (anime.title_ru or anime.title_en) and seasons[-1] > 0):
         for name in PROVIDERS:
             if name == "anilib" and not ctx.settings.anilib_token:
                 continue

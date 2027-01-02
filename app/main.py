@@ -129,7 +129,7 @@ async def lifespan(app: FastAPI):
     cache: Cache = create_cache(settings)
     app.state.cache = cache
     if settings.poster_base_url:
-        app.state.poster_client = PosterClient(settings.poster_service_url)
+        app.state.poster_client = PosterClient(settings.poster_grpc_target)
 
     try:
         async with app.state.session_factory() as session:
@@ -137,6 +137,7 @@ async def lifespan(app: FastAPI):
     except Exception as exc:  # noqa: BLE001 - API должен подняться даже при недоступной БД
         logger.warning("startup_db_check_failed", extra={"event": "startup_db_check_failed", "error": str(exc)})
     await cache.ping()
+    cache.start_listener()
 
     logger.info(
         "api_started",
@@ -148,7 +149,10 @@ async def lifespan(app: FastAPI):
         },
     )
     try:
-        yield
+        from app.grpc_api.server import listener
+
+        async with listener(app.state):
+            yield
     finally:
         if settings.poster_base_url:
             await app.state.poster_client.aclose()
@@ -168,9 +172,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "эпизоды, переводы и ссылки на потоки."
         ),
         lifespan=lifespan,
-        docs_url="/docs",
-        redoc_url="/redoc",
-        openapi_url="/openapi.json",
+        docs_url="/docs" if resolved_settings.rest_enabled else None,
+        redoc_url="/redoc" if resolved_settings.rest_enabled else None,
+        openapi_url="/openapi.json" if resolved_settings.rest_enabled else None,
         openapi_tags=[
             {"name": "System", "description": "Health, readiness, метрики и информация о сервисе"},
             {"name": "Search", "description": "Поиск по каталогу аниме"},
@@ -231,6 +235,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             return FileResponse(path, media_type="image/jpeg", headers={"Cache-Control": "public, max-age=86400"})
 
     app.include_router(system.router)
+    if not resolved_settings.rest_enabled:
+        app.add_api_route("/api/v2/studios/{slug}/logo", studios.logo, dependencies=studios.router.dependencies,
+                          methods=["GET"], include_in_schema=False)
+        return app
     app.include_router(search.router, prefix="/api/v2")
     app.include_router(anipex.router, prefix="/api/v2")
     app.include_router(anime.router, prefix="/api/v2")

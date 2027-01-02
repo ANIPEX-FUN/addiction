@@ -30,6 +30,7 @@ TRUNCATE TABLE
     updates,
     data_freshness,
     raw_snapshots,
+    snapshot_payloads,
     jobs,
     anime,
     source_state

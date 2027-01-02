@@ -18,6 +18,13 @@ groups:
       - alert: MirrorSyncLate
         expr: time() - sync_last_success_timestamp{operation=~"sync_schedule|sync_updates|sync_season"} > 1800
         for: 2m
+      - alert: AddictionGrpcErrors
+        expr: sum(rate(addiction_grpc_calls_total{code=~"INTERNAL|UNAVAILABLE|DEADLINE_EXCEEDED"}[5m])) / sum(rate(addiction_grpc_calls_total[5m])) > 0.01
+        for: 5m
+        labels: {severity: critical}
+      - alert: AddictionGrpcLatency
+        expr: histogram_quantile(0.99, sum by (le,method) (rate(addiction_grpc_seconds_bucket{method!="JobService.WatchJob"}[5m]))) > 1
+        for: 5m
       - alert: ApiLatencyHigh
         expr: histogram_quantile(0.99, sum by (le, route) (rate(http_request_duration_seconds_bucket[5m]))) > 0.3
         for: 5m

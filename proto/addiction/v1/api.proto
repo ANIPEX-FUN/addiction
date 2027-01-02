@@ -1,0 +1,1083 @@
+syntax = "proto3";
+
+package addiction.v1;
+
+import "google/protobuf/struct.proto";
+
+// Fields with ISO dates retain the original precision supplied by providers.
+message Pending {
+  int64 job_id = 1;
+  uint32 retry_after_seconds = 2;
+}
+
+message MetadataResponse {
+  int64 anime_id = 1;
+  map<string, SourceMetadata> sources = 2;
+  Meta meta = 3;
+}
+
+message SourceMetadata {
+  string fetched_at = 1;
+  google.protobuf.Struct data = 2;
+}
+
+message SectionsResponse {
+  map<string, SectionResult> items = 1;
+  Meta meta = 2;
+}
+
+message SectionResult {
+  int32 status = 1;
+  optional uint32 retry_after = 2;
+  repeated google.protobuf.Struct items = 3;
+  repeated google.protobuf.Struct links = 4;
+  optional bool has_more = 5;
+  optional bool partial = 6;
+  Meta meta = 7;
+}
+
+message AdminRefreshRequest {
+  optional string kind = 1;
+  optional string source = 2;
+  google.protobuf.Struct payload = 3;
+  optional int64 priority = 4;
+}
+
+message AdminRefreshResponse {
+  optional string status = 1;
+  JobRefOut job = 2;
+  Meta meta = 3;
+}
+
+message AnimeDetail {
+  optional int64 id = 1;
+  optional string slug = 2;
+  optional string title_ru = 3;
+  optional string title_en = 4;
+  optional string title_jp = 5;
+  optional string kind = 6;
+  optional string status = 7;
+  optional int64 year = 8;
+  optional string season = 9;
+  optional int64 episodes_aired = 10;
+  repeated ExternalIdOut external_ids = 11;
+  optional string rating = 12;
+  optional string country = 13;
+  optional string aired_on = 14;
+  optional string released_on = 15;
+  optional string next_episode_at = 16;
+  optional string backdrop_url = 17;
+  optional string poster_original_url = 18;
+  map<string, int64> votes_by_source = 19;
+  map<string, double> scores_by_source = 20;
+  optional int64 episodes_total = 21;
+  optional double score = 22;
+  optional string poster_url = 23;
+  repeated string genres = 24;
+  repeated string metadata_sources = 25;
+  optional string source_material = 26;
+  repeated string tags = 27;
+  map<string, string> descriptions_by_source = 28;
+  map<string, string> posters_by_source = 29;
+  repeated google.protobuf.Struct dubbing_team = 30;
+  repeated google.protobuf.Struct related_titles = 31;
+  repeated google.protobuf.Struct characters = 32;
+  repeated google.protobuf.Struct staff = 33;
+  repeated google.protobuf.Struct seiyuu = 34;
+  optional int64 episode_duration = 35;
+  optional string description = 36;
+  repeated string studios = 37;
+  repeated google.protobuf.Struct screenshots = 38;
+  repeated google.protobuf.Struct trailers = 39;
+  repeated google.protobuf.Struct score_stats = 40;
+  optional string franchise = 41;
+  repeated string titles = 42;
+}
+
+message AnimeEnvelope {
+  AnimeDetail item = 1;
+  Meta meta = 2;
+}
+
+message AnimeListItem {
+  optional int64 id = 1;
+  optional string slug = 2;
+  optional string title_ru = 3;
+  optional string title_en = 4;
+  optional string title_jp = 5;
+  optional string kind = 6;
+  optional string status = 7;
+  optional int64 year = 8;
+  optional string season = 9;
+  optional int64 episodes_aired = 10;
+  repeated ExternalIdOut external_ids = 11;
+  optional string rating = 12;
+  optional string country = 13;
+  optional string aired_on = 14;
+  optional string released_on = 15;
+  optional string next_episode_at = 16;
+  optional string backdrop_url = 17;
+  optional string poster_original_url = 18;
+  map<string, int64> votes_by_source = 19;
+  map<string, double> scores_by_source = 20;
+  optional int64 episodes_total = 21;
+  optional double score = 22;
+  optional string poster_url = 23;
+  repeated string genres = 24;
+}
+
+message AnimePreview {
+  optional int64 id = 1;
+  optional string slug = 2;
+  optional string title_ru = 3;
+  optional string title_en = 4;
+  optional string title_jp = 5;
+  optional string kind = 6;
+  optional string status = 7;
+  optional int64 year = 8;
+  optional string season = 9;
+  optional int64 episodes_aired = 10;
+  repeated ExternalIdOut external_ids = 11;
+  optional string rating = 12;
+  optional string country = 13;
+  optional string aired_on = 14;
+  optional string released_on = 15;
+  optional string next_episode_at = 16;
+  optional string backdrop_url = 17;
+  optional string poster_original_url = 18;
+  map<string, int64> votes_by_source = 19;
+  map<string, double> scores_by_source = 20;
+  optional int64 episodes_total = 21;
+  optional double score = 22;
+  optional string poster_url = 23;
+  repeated string genres = 24;
+  optional string short_description = 25;
+}
+
+message BatchRequest {
+  repeated int64 ids = 1;
+}
+
+message BatchResponse {
+  repeated AnimeDetail items = 1;
+  repeated int64 missing_ids = 2;
+  Meta meta = 3;
+}
+
+message CatalogFiltersResponse {
+  google.protobuf.Struct genre_tree = 1;
+  repeated string genres = 2;
+  repeated string studios = 3;
+  repeated string kinds = 4;
+  repeated string statuses = 5;
+  repeated string seasons = 6;
+  optional int64 year_min = 7;
+  optional int64 year_max = 8;
+  Meta meta = 9;
+}
+
+message CatalogResponse {
+  repeated AnimePreview items = 1;
+  optional int64 total = 2;
+  optional int64 page = 3;
+  optional int64 limit = 4;
+  Meta meta = 5;
+}
+
+message Directory {
+  repeated Studio items = 1;
+  optional int64 total = 2;
+  optional int64 limit = 3;
+  optional int64 offset = 4;
+  Meta meta = 5;
+}
+
+message EpisodeEvent {
+  optional string event = 1;
+  optional int64 episode = 2;
+}
+
+message EpisodeListResponse {
+  repeated EpisodeOut items = 1;
+  Meta meta = 2;
+}
+
+message EpisodeOut {
+  optional int64 id = 1;
+  optional int64 season = 2;
+  optional int64 number = 3;
+  optional string title = 4;
+  optional string air_date = 5;
+  optional bool is_released = 6;
+  optional int64 duration = 7;
+  optional string preview_url = 8;
+  optional string description = 9;
+  google.protobuf.Struct opening = 10;
+  google.protobuf.Struct ending = 11;
+  google.protobuf.Struct recap = 12;
+  repeated int64 available_qualities = 13;
+  repeated TranslationOut available_translations = 14;
+  optional bool is_blocked_by_geo = 15;
+  optional bool is_blocked_by_copyrights = 16;
+}
+
+message EpisodePlayer {
+  optional string provider = 1;
+  repeated PlayerTranslation translations = 2;
+}
+
+message ExternalIdOut {
+  optional string source = 1;
+  optional string external_id = 2;
+  optional string id_type = 3;
+  optional string url = 4;
+}
+
+message JobEnvelope {
+  JobOut item = 1;
+  Meta meta = 2;
+}
+
+message JobOut {
+  optional int64 id = 1;
+  optional string job_key = 2;
+  optional string source = 3;
+  optional string kind = 4;
+  google.protobuf.Struct payload = 5;
+  optional int64 priority = 6;
+  optional string state = 7;
+  optional int64 attempts = 8;
+  optional int64 max_attempts = 9;
+  optional string not_before = 10;
+  optional string locked_by = 11;
+  optional string locked_at = 12;
+  optional string last_error = 13;
+  optional string created_at = 14;
+  optional string updated_at = 15;
+}
+
+message JobRefOut {
+  optional int64 id = 1;
+  optional string state = 2;
+  optional int64 attempts = 3;
+}
+
+message Meta {
+  optional string fetched_at = 1;
+  optional string fresh_until = 2;
+  optional string stale_until = 3;
+  optional bool stale = 4;
+  optional string freshness = 5;
+  repeated string sources = 6;
+  optional int64 job_id = 7;
+  optional bool refresh_queued = 8;
+}
+
+message Option {
+  optional int64 translation = 1;
+  optional string name = 2;
+  optional string source = 3;
+  map<string, string> headers = 4;
+  optional int64 stream_id = 5;
+  optional string url = 6;
+  optional string expires_at = 7;
+}
+
+message Player {
+  Selection selection = 1;
+  google.protobuf.Struct available_episodes = 2;
+  repeated Option items = 3;
+  Meta meta = 4;
+}
+
+message PlayerTranslation {
+  optional string source = 1;
+  optional string type = 2;
+  repeated string modes = 3;
+  repeated int64 qualities = 4;
+  optional bool embed_only = 5;
+  optional int64 id = 6;
+  optional string name = 7;
+}
+
+message PlayersResponse {
+  repeated EpisodePlayer items = 1;
+  Meta meta = 2;
+}
+
+message RandomResponse {
+  repeated AnimeListItem items = 1;
+  Meta meta = 2;
+}
+
+message ResolveStreamRequest {
+  optional string provider = 1;
+  optional int64 anime_id = 2;
+  optional int64 episode_number = 3;
+  optional int64 season = 4;
+  optional int64 translation_id = 5;
+  optional string source = 6;
+  optional int64 quality = 7;
+}
+
+message ResolveStreamResponse {
+  optional string status = 1;
+  optional int64 job_id = 2;
+  Meta meta = 3;
+}
+
+message ScheduleEntryOut {
+  optional string release_type = 1;
+  optional string time_precision = 2;
+  repeated string sources = 3;
+  repeated string warnings = 4;
+  optional int64 id = 5;
+  optional int64 anime_id = 6;
+  optional string source = 7;
+  optional string external_id = 8;
+  optional string title = 9;
+  optional string air_at = 10;
+  optional int64 episode_number = 11;
+  optional string anime_title = 12;
+  optional string anime_poster_url = 13;
+  optional string anime_slug = 14;
+}
+
+message ScheduleResponse {
+  repeated ScheduleEntryOut items = 1;
+  Meta meta = 2;
+}
+
+message SearchResponse {
+  repeated AnimePreview items = 1;
+  optional int64 total = 2;
+  optional int64 limit = 3;
+  optional int64 offset = 4;
+  Meta meta = 5;
+}
+
+message SeasonEvent {
+  optional string event = 1;
+  optional int64 season = 2;
+}
+
+message SeasonResponse {
+  repeated AnimeListItem unscheduled = 1;
+  optional int64 year = 2;
+  optional string season = 3;
+  repeated AnimeListItem items = 4;
+  Meta meta = 5;
+}
+
+message SectionResponse {
+  repeated google.protobuf.Struct items = 1;
+  repeated google.protobuf.Struct links = 2;
+  optional bool has_more = 3;
+  optional bool partial = 4;
+  Meta meta = 5;
+}
+
+message Selection {
+  optional int64 season = 1;
+  optional int64 episode = 2;
+  optional int64 translation = 3;
+}
+
+message SourceOut {
+  optional string source = 1;
+  optional bool enabled = 2;
+  optional double rate_limit_rps = 3;
+  optional int64 burst = 4;
+  optional int64 concurrency = 5;
+  optional bool circuit_open = 6;
+  optional string circuit_open_until = 7;
+  optional string last_success_at = 8;
+  optional string last_error = 9;
+  optional bool token_configured = 10;
+  optional string token_checked_at = 11;
+  optional int64 queued = 12;
+  optional int64 running = 13;
+  optional double queue_age_seconds = 14;
+}
+
+message SourcesResponse {
+  repeated SourceOut items = 1;
+  optional bool redis_available = 2;
+  Meta meta = 3;
+}
+
+message StreamOut {
+  optional string provider = 1;
+  optional int64 id = 2;
+  optional string source = 3;
+  optional string kind = 4;
+  optional int64 quality = 5;
+  optional string url = 6;
+  google.protobuf.Struct headers = 7;
+  google.protobuf.Struct timecodes = 8;
+  StreamTranslation translation = 9;
+  optional string resolved_at = 10;
+  optional string expires_at = 11;
+}
+
+message StreamTranslation {
+  optional int64 id = 1;
+  optional string source = 2;
+  optional string translation_id = 3;
+  optional string name = 4;
+  optional string type = 5;
+  optional string player = 6;
+}
+
+message StreamsResponse {
+  optional bool embed_only = 1;
+  repeated StreamOut items = 2;
+  Meta meta = 3;
+}
+
+message Studio {
+  optional string source = 1;
+  repeated string sources = 2;
+  optional string name = 3;
+  optional string type = 4;
+  optional int64 anime_count = 5;
+}
+
+message StudioDetail {
+  optional int64 id = 1;
+  optional string slug = 2;
+  optional string name = 3;
+  optional string logo = 4;
+  optional int64 anime_count = 5;
+  optional int64 mal_id = 6;
+  optional string description = 7;
+  optional string description_language = 8;
+  optional string established = 9;
+  optional string website = 10;
+  Meta meta = 11;
+}
+
+message StudioDirectory {
+  repeated StudioItem items = 1;
+  optional int64 total = 2;
+  optional int64 page = 3;
+  optional int64 limit = 4;
+  Meta meta = 5;
+}
+
+message StudioItem {
+  optional int64 id = 1;
+  optional string slug = 2;
+  optional string name = 3;
+  optional string logo = 4;
+  optional int64 anime_count = 5;
+}
+
+message TranslationEvent {
+  optional string event = 1;
+  optional int64 translation = 2;
+}
+
+message TranslationListResponse {
+  repeated TranslationOut items = 1;
+  Meta meta = 2;
+}
+
+message TranslationOut {
+  optional int64 id = 1;
+  optional string source = 2;
+  optional string translation_id = 3;
+  optional string name = 4;
+  optional string type = 5;
+  optional string player = 6;
+  optional int64 series_from = 7;
+  optional int64 series_to = 8;
+}
+
+message UpdateOut {
+  optional int64 id = 1;
+  optional int64 anime_id = 2;
+  optional string source = 3;
+  optional string external_id = 4;
+  optional string kind = 5;
+  optional string title = 6;
+  optional string url = 7;
+  optional string published_at = 8;
+  optional string anime_title = 9;
+  optional string anime_slug = 10;
+}
+
+message UpdatesResponse {
+  repeated UpdateOut items = 1;
+  Meta meta = 2;
+}
+
+message SearchAnimeRequest {
+  optional string q = 1;
+  optional int64 limit = 2;
+  optional bool expand = 3;
+  optional int64 offset = 4;
+  optional string kind = 5;
+  optional string status = 6;
+  optional int64 year = 7;
+  optional string source = 8;
+}
+
+message SearchSearchAnimeReply {
+  oneof result {
+    SearchResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+message AnimeBatchGetAnimeReply {
+  oneof result {
+    BatchResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+message TranslationListTranslationsRequest {
+  optional string q = 1;
+  optional int64 limit = 2;
+  optional int64 offset = 3;
+}
+
+message TranslationListTranslationsReply {
+  oneof result {
+    Directory data = 1;
+    Pending pending = 2;
+  }
+}
+
+message GetSectionsRequest {
+  optional int64 anime_id = 1;
+}
+
+message AnimeGetSectionsReply {
+  oneof result {
+    SectionsResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+message GetRelatedRequest {
+  optional int64 anime_id = 1;
+  optional int64 page = 2;
+}
+
+message AnimeGetRelatedReply {
+  oneof result {
+    SectionResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+message GetFranchiseRequest {
+  optional int64 anime_id = 1;
+  optional int64 page = 2;
+}
+
+message AnimeGetFranchiseReply {
+  oneof result {
+    SectionResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+message GetWatchOrderRequest {
+  optional int64 anime_id = 1;
+  optional int64 page = 2;
+}
+
+message AnimeGetWatchOrderReply {
+  oneof result {
+    SectionResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+message GetCharactersRequest {
+  optional int64 anime_id = 1;
+  optional int64 page = 2;
+}
+
+message AnimeGetCharactersReply {
+  oneof result {
+    SectionResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+message GetStaffRequest {
+  optional int64 anime_id = 1;
+  optional int64 page = 2;
+}
+
+message AnimeGetStaffReply {
+  oneof result {
+    SectionResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+message GetScreenshotsRequest {
+  optional int64 anime_id = 1;
+  optional int64 page = 2;
+}
+
+message AnimeGetScreenshotsReply {
+  oneof result {
+    SectionResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+message GetTrailersRequest {
+  optional int64 anime_id = 1;
+  optional int64 page = 2;
+}
+
+message AnimeGetTrailersReply {
+  oneof result {
+    SectionResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+message GetStatisticsRequest {
+  optional int64 anime_id = 1;
+  optional int64 page = 2;
+}
+
+message AnimeGetStatisticsReply {
+  oneof result {
+    SectionResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+message GetSimilarRequest {
+  optional int64 anime_id = 1;
+  optional int64 page = 2;
+}
+
+message AnimeGetSimilarReply {
+  oneof result {
+    SectionResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+message GetAnimeByExternalIdRequest {
+  optional string source = 1;
+  optional string external_id = 2;
+}
+
+message AnimeGetAnimeByExternalIdReply {
+  oneof result {
+    AnimeEnvelope data = 1;
+    Pending pending = 2;
+  }
+}
+
+message GetMetadataRequest {
+  optional string anime_ref = 1;
+}
+
+message AnimeGetMetadataReply {
+  oneof result {
+    MetadataResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+message GetAnimeRequest {
+  optional string anime_ref = 1;
+}
+
+message AnimeGetAnimeReply {
+  oneof result {
+    AnimeEnvelope data = 1;
+    Pending pending = 2;
+  }
+}
+
+message ListEpisodesRequest {
+  optional int64 anime_id = 1;
+  optional int64 season = 2;
+}
+
+message AnimeListEpisodesReply {
+  oneof result {
+    EpisodeListResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+message AnimeListTranslationsRequest {
+  optional int64 anime_id = 1;
+}
+
+message AnimeListTranslationsReply {
+  oneof result {
+    TranslationListResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+message GetPlayerRequest {
+  optional int64 anime_id = 1;
+  Selection state = 2;
+}
+
+message AllohaGetPlayerReply {
+  oneof result {
+    Player data = 1;
+    Pending pending = 2;
+  }
+}
+
+message SendEventRequest {
+  optional int64 anime_id = 1;
+  Selection state = 2;
+  oneof change {
+    SeasonEvent season_event = 3;
+    EpisodeEvent episode_event = 4;
+    TranslationEvent translation_event = 5;
+  }
+}
+
+message AllohaSendEventReply {
+  oneof result {
+    Player data = 1;
+    Pending pending = 2;
+  }
+}
+
+message ListSubtitlesRequest {
+  optional int64 anime_id = 1;
+  optional int64 number = 2;
+}
+
+message SubtitleTrack {
+  string source = 1;
+  int64 translation_id = 2;
+  string author = 3;
+  string language = 4;
+  string format = 5;
+  string url = 6;
+  optional double duration_seconds = 7;
+}
+
+message SubtitlesResponse {
+  repeated SubtitleTrack items = 1;
+}
+
+message PlaybackListSubtitlesReply {
+  oneof result {
+    SubtitlesResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+message ListPlayersRequest {
+  optional int64 anime_id = 1;
+  optional int64 number = 2;
+  optional int64 season = 3;
+}
+
+message PlaybackListPlayersReply {
+  oneof result {
+    PlayersResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+message ListStreamsRequest {
+  optional int64 anime_id = 1;
+  optional int64 number = 2;
+  optional int64 season = 3;
+  optional int64 translation_id = 4;
+  optional string source = 5;
+  optional string provider = 6;
+  optional int64 quality = 7;
+  optional string format = 8;
+}
+
+message PlaybackListStreamsReply {
+  oneof result {
+    StreamsResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+message PlaybackResolveStreamReply {
+  oneof result {
+    ResolveStreamResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+message GetScheduleRequest {
+  optional string from = 1;
+  optional string to = 2;
+  optional string source = 3;
+  optional string release_type = 4;
+}
+
+message ScheduleGetScheduleReply {
+  oneof result {
+    ScheduleResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+message ListUpdatesRequest {
+  optional string source = 1;
+  optional int64 limit = 2;
+}
+
+message ScheduleListUpdatesReply {
+  oneof result {
+    UpdatesResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+message GetCurrentSeasonRequest {
+}
+
+message ScheduleGetCurrentSeasonReply {
+  oneof result {
+    SeasonResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+message ListAnimeRequest {
+  optional string genres = 1;
+  optional string types = 2;
+  optional string seasons = 3;
+  optional int64 year_from = 4;
+  optional int64 year_to = 5;
+  optional string status = 6;
+  optional string country = 7;
+  optional string rating = 8;
+  optional double score_min = 9;
+  optional double score_max = 10;
+  optional int64 episodes_min = 11;
+  optional int64 episodes_max = 12;
+  optional string studio = 13;
+  optional string translation = 14;
+  optional bool has_video = 15;
+  optional string exclude_genres = 16;
+  optional string sort = 17;
+  optional int64 page = 18;
+  optional int64 limit = 19;
+}
+
+message CatalogListAnimeReply {
+  oneof result {
+    CatalogResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+message GetFiltersRequest {
+}
+
+message CatalogGetFiltersReply {
+  oneof result {
+    CatalogFiltersResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+message GetRandomAnimeRequest {
+  optional int64 limit = 1;
+}
+
+message CatalogGetRandomAnimeReply {
+  oneof result {
+    RandomResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+message ListStudiosRequest {
+  optional string q = 1;
+  optional int64 page = 2;
+  optional int64 limit = 3;
+}
+
+message StudioListStudiosReply {
+  oneof result {
+    StudioDirectory data = 1;
+    Pending pending = 2;
+  }
+}
+
+message GetStudioRequest {
+  optional string slug = 1;
+}
+
+message StudioGetStudioReply {
+  oneof result {
+    StudioDetail data = 1;
+    Pending pending = 2;
+  }
+}
+
+message ListStudioAnimeRequest {
+  optional string slug = 1;
+  optional bool exclusive = 2;
+  optional string genres = 3;
+  optional string types = 4;
+  optional string status = 5;
+  optional int64 year_from = 6;
+  optional int64 year_to = 7;
+  optional string sort = 8;
+  optional int64 page = 9;
+  optional int64 limit = 10;
+}
+
+message StudioListStudioAnimeReply {
+  oneof result {
+    CatalogResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+message GetJobRequest {
+  optional int64 job_id = 1;
+}
+
+message JobGetJobReply {
+  oneof result {
+    JobEnvelope data = 1;
+    Pending pending = 2;
+  }
+}
+
+message ListSourcesRequest {
+}
+
+message SourceListSourcesReply {
+  oneof result {
+    SourcesResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+message AdminRefreshReply {
+  oneof result {
+    AdminRefreshResponse data = 1;
+    Pending pending = 2;
+  }
+}
+
+service SearchService {
+  rpc SearchAnime(SearchAnimeRequest) returns (SearchSearchAnimeReply);
+}
+
+service AnimeService {
+  rpc BatchGetAnime(BatchRequest) returns (AnimeBatchGetAnimeReply);
+  rpc GetSections(GetSectionsRequest) returns (AnimeGetSectionsReply);
+  rpc GetRelated(GetRelatedRequest) returns (AnimeGetRelatedReply);
+  rpc GetFranchise(GetFranchiseRequest) returns (AnimeGetFranchiseReply);
+  rpc GetWatchOrder(GetWatchOrderRequest) returns (AnimeGetWatchOrderReply);
+  rpc GetCharacters(GetCharactersRequest) returns (AnimeGetCharactersReply);
+  rpc GetStaff(GetStaffRequest) returns (AnimeGetStaffReply);
+  rpc GetScreenshots(GetScreenshotsRequest) returns (AnimeGetScreenshotsReply);
+  rpc GetTrailers(GetTrailersRequest) returns (AnimeGetTrailersReply);
+  rpc GetStatistics(GetStatisticsRequest) returns (AnimeGetStatisticsReply);
+  rpc GetSimilar(GetSimilarRequest) returns (AnimeGetSimilarReply);
+  rpc GetAnimeByExternalId(GetAnimeByExternalIdRequest) returns (AnimeGetAnimeByExternalIdReply);
+  rpc GetMetadata(GetMetadataRequest) returns (AnimeGetMetadataReply);
+  rpc GetAnime(GetAnimeRequest) returns (AnimeGetAnimeReply);
+  rpc ListEpisodes(ListEpisodesRequest) returns (AnimeListEpisodesReply);
+  rpc ListTranslations(AnimeListTranslationsRequest) returns (AnimeListTranslationsReply);
+}
+
+service TranslationService {
+  rpc ListTranslations(TranslationListTranslationsRequest) returns (TranslationListTranslationsReply);
+}
+
+service AllohaService {
+  rpc GetPlayer(GetPlayerRequest) returns (AllohaGetPlayerReply);
+  rpc SendEvent(SendEventRequest) returns (AllohaSendEventReply);
+}
+
+service PlaybackService {
+  rpc ListSubtitles(ListSubtitlesRequest) returns (PlaybackListSubtitlesReply);
+  rpc ListPlayers(ListPlayersRequest) returns (PlaybackListPlayersReply);
+  rpc ListStreams(ListStreamsRequest) returns (PlaybackListStreamsReply);
+  rpc ResolveStream(ResolveStreamRequest) returns (PlaybackResolveStreamReply);
+}
+
+service ScheduleService {
+  rpc GetSchedule(GetScheduleRequest) returns (ScheduleGetScheduleReply);
+  rpc ListUpdates(ListUpdatesRequest) returns (ScheduleListUpdatesReply);
+  rpc GetCurrentSeason(GetCurrentSeasonRequest) returns (ScheduleGetCurrentSeasonReply);
+}
+
+service CatalogService {
+  rpc ListAnime(ListAnimeRequest) returns (CatalogListAnimeReply);
+  rpc GetFilters(GetFiltersRequest) returns (CatalogGetFiltersReply);
+  rpc GetRandomAnime(GetRandomAnimeRequest) returns (CatalogGetRandomAnimeReply);
+}
+
+service StudioService {
+  rpc ListStudios(ListStudiosRequest) returns (StudioListStudiosReply);
+  rpc GetStudio(GetStudioRequest) returns (StudioGetStudioReply);
+  rpc ListStudioAnime(ListStudioAnimeRequest) returns (StudioListStudioAnimeReply);
+}
+
+service JobService {
+  rpc GetJob(GetJobRequest) returns (JobGetJobReply);
+  rpc WatchJob(GetJobRequest) returns (stream JobGetJobReply);
+}
+
+service SourceService {
+  rpc ListSources(ListSourcesRequest) returns (SourceListSourcesReply);
+}
+
+service AdminService {
+  rpc Refresh(AdminRefreshRequest) returns (AdminRefreshReply);
+}
+
+message PosterRequest { int64 anime_id = 1; }
+message PreviewRequest {
+  int64 episode_id = 1;
+  bool playback = 2;
+}
+message PosterPair {
+  string full = 1;
+  string thumb = 2;
+}
+message Accepted { bool accepted = 1; }
+service PosterService {
+  rpc LoadPoster(PosterRequest) returns (PosterPair);
+  rpc GeneratePreview(PreviewRequest) returns (Accepted);
+  rpc GenerateTitlePreviews(PosterRequest) returns (Accepted);
+}
+
+message SkipTimesRequest {
+  uint32 mal_id = 1;
+  uint32 episode = 2;
+  uint32 length = 3;
+}
+message SkipInterval {
+  double start_time = 1;
+  double end_time = 2;
+}
+message SkipTime {
+  SkipInterval interval = 1;
+  string skip_type = 2;
+  double episode_length = 3;
+}
+message SkipTimesResponse { repeated SkipTime results = 1; }
+service TimingService {
+  rpc GetSkipTimes(SkipTimesRequest) returns (SkipTimesResponse);
+}

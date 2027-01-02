@@ -25,6 +25,7 @@ from app.domain.models import (
     ScheduleEntry,
     SourceState,
     Studio,
+    TitleStats,
     Translation,
     UpdateEntry,
     VideoSource,
@@ -358,16 +359,7 @@ async def catalog_anime(
             )
         )
     if has_video is not None:
-        video = exists(
-            select(1).where(
-                VideoSource.anime_id == Anime.id,
-                VideoSource.state == "ready",
-                or_(
-                    VideoSource.expires_at > func.now(),
-                    (VideoSource.kind == "embed") & VideoSource.expires_at.is_(None),
-                ),
-            )
-        )
+        video = Anime.id.in_(select(TitleStats.anime_id).where(TitleStats.video_until > func.now()))
         conditions.append(video if has_video else ~video)
     if genres:
         # Жанры в источниках приходят в разном регистре ("Drama"/"drama"),

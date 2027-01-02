@@ -7,9 +7,10 @@ name: addiction
 
 x-app-env: &app-env
   ADDICTION_ENVIRONMENT: production
+  ANIPEX_RPC_SECRET: ""
   ADDICTION_POSTER_BASE_URL: "${ADDICTION_POSTER_BASE_URL:-}"
   ADDICTION_POSTER_DIR: /data/posters
-  ADDICTION_POSTER_SERVICE_URL: http://poster-service:8091
+  ADDICTION_POSTER_GRPC_TARGET: poster-service:50052
   ADDICTION_TMDB_TOKEN: ""
   ADDICTION_ANILIB_TOKEN: ""
   ADDICTION_ALLOHA_TOKEN: ""
@@ -27,7 +28,7 @@ x-app-env: &app-env
   ADDICTION_WORKER_METRICS_PORT: 9101
   ADDICTION_PROFILE_SYNC_ENABLED: "${ADDICTION_PROFILE_SYNC_ENABLED:-true}"
 
-# .env необязателен: без него используются значения по умолчанию из compose.
+# Для API задайте ANIPEX_RPC_SECRET через Compose или локальный .env.
 x-env-file: &env-file
   - path: .env
     required: false
@@ -62,6 +63,9 @@ x-api: &api
   environment:
     <<: *app-env
     ADDICTION_LOG_LEVEL: "${ADDICTION_API_LOG_LEVEL:-WARNING}"
+    ADDICTION_GRPC_API_KEY: "${ANIPEX_RPC_SECRET:-}"
+    ADDICTION_GRPC_BIND: "0.0.0.0:50051"
+    ADDICTION_REST_ENABLED: "${ADDICTION_REST_ENABLED:-false}"
     ADDICTION_MAX_INFLIGHT: "${ADDICTION_MAX_INFLIGHT:-24}"
     ADDICTION_DB_POOL_TIMEOUT_S: "${ADDICTION_API_DB_POOL_TIMEOUT_S:-1.5}"
     ADDICTION_DB_STATEMENT_TIMEOUT_MS: "${ADDICTION_API_DB_STATEMENT_TIMEOUT_MS:-1000}"
@@ -274,6 +278,7 @@ services:
     image: addiction-previews:local
     environment:
       <<: *app-env
+      ADDICTION_POSTER_GRPC_BIND: "0.0.0.0:50052"
       ADDICTION_PREVIEW_CONCURRENCY: "${ADDICTION_PREVIEW_CONCURRENCY:-12}"
       ADDICTION_DB_STATEMENT_TIMEOUT_MS: 6000
       ADDICTION_DB_POOL_SIZE: 3

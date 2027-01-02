@@ -703,6 +703,7 @@ DEFAULT_HANDLERS: dict[str, dict[str, Callable[[WorkerContext, Job], Awaitable[N
 
 def register_default_handlers() -> None:
     """Register built-in jobs without overriding custom test handlers."""
+    from app.ingestion.adapters.anime365 import sync_subtitles
     from app.ingestion.anilist_schedule import sync_schedule
     from app.ingestion.discovery import HOSTS, discover
     from app.ingestion.seasons import sync_season
@@ -715,8 +716,9 @@ def register_default_handlers() -> None:
         DEFAULT_HANDLERS[source]["sync_season"] = sync_season
     DEFAULT_HANDLERS["anilist"]["sync_schedule"] = sync_schedule
     DEFAULT_HANDLERS["jikan"]["sync_section"] = sync_section
-    for source, handler in (("animego", animego_job), ("kodik", kodik_job), ("links", resolve_links)):
+    for source, handler in (("animego", animego_job), ("kodik", kodik_job)):
         DEFAULT_HANDLERS[source] = dict.fromkeys(SOURCE_JOB_KINDS[source], handler)
+    DEFAULT_HANDLERS["links"] = {"resolve_stream": resolve_links, "sync_subtitles": sync_subtitles}
     from app.workers.registry import handlers_for
 
     for source, kinds in DEFAULT_HANDLERS.items():

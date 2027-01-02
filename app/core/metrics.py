@@ -193,3 +193,6 @@ def metrics_content_type() -> str:
     from prometheus_client import CONTENT_TYPE_LATEST
 
     return CONTENT_TYPE_LATEST
+
+CACHE_BYTES = _gauge("addiction_cache_payload_bytes", "Resident payload bytes", ("layer",))
+CACHE_EVICTIONS = _counter("addiction_cache_evictions_total", "LRU evictions", ("layer",))
