@@ -4,7 +4,7 @@
 
 Addiction собирает данные об аниме из нескольких источников и отдаёт их через внутренний gRPC API. По названию можно найти тайтл, открыть его карточку, посмотреть фильмографию студии и выбрать плеер с нужной озвучкой или субтитрами.
 
-[Запуск для Apex](#запуск-для-apex) · [Обновление каталога](docs/catalog-storage.md) · [REST v2](#быстрый-старт) · [Настройки](.env.example) · [Архитектура](architecture.md) · [Эксплуатация](deploy/RUNBOOK.md)
+[Запуск для Apex](#запуск-для-apex) · [Методы gRPC](#методы-grpc) · [Обновление каталога](docs/catalog-storage.md) · [REST v2](#быстрый-старт) · [Настройки](.env.example) · [Архитектура](architecture.md) · [Эксплуатация](deploy/RUNBOOK.md)
 
 > **При обновлении с ревизии 0015 или более ранней** остановите API, планировщик и загрузчики перед миграцией `0016`. Первичное заполнение `title_stats` читает весь каталог и блокирует запись. Заранее оцените время простоя и запас места для переноса архива по [инструкции к миграции](docs/catalog-storage.md).
 
@@ -12,16 +12,90 @@ Addiction собирает данные об аниме из нескольки�
 
 Основной контракт — [addiction.v1](proto/addiction/v1/api.proto). В Docker Compose прикладной REST по умолчанию выключен. Перед первым запуском настройте общий секрет `ANIPEX_RPC_SECRET` и выполните [инструкцию по запуску, переключению и откату](docs/grpc.md). Apex использует `gateway:50051` внутри Docker. HTTP остаётся для изображений, служебных проверок и метрик.
 
-### Основные вызовы gRPC
+## Методы gRPC
 
-| Задача | Метод |
-| --- | --- |
-| Найти тайтл по названию | `SearchService.SearchAnime` |
-| Отфильтровать каталог по наличию видео | `CatalogService.ListAnime` с `has_video=true` |
-| Получить одну или несколько карточек | `AnimeService.GetAnime` или `AnimeService.BatchGetAnime` |
-| Найти русские субтитры к серии | [`PlaybackService.ListSubtitles`](#русские-субтитры-anime365) |
+В пакете [`addiction.v1`](proto/addiction/v1/api.proto) 41 метод в 13 сервисах. Для вызова через `gateway:50051` передайте ключ в метаданных `x-api-key`. Полный путь метода имеет вид `/addiction.v1.AnimeService/GetAnime`. Типы запросов и ответов в таблицах указаны без префикса пакета. Только `JobService.WatchJob` возвращает поток сообщений.
+
+### Поиск и каталог
+
+| Метод | Запрос | Ответ | Назначение |
+| --- | --- | --- | --- |
+| `SearchService.SearchAnime` | `SearchAnimeRequest` | `SearchSearchAnimeReply` | Ищет тайтлы по названию. |
+| `CatalogService.ListAnime` | `ListAnimeRequest` | `CatalogListAnimeReply` | Фильтрует и сортирует каталог. Для отбора тайтлов с видео задайте `has_video=true`. |
+| `CatalogService.GetFilters` | `GetFiltersRequest` | `CatalogGetFiltersReply` | Возвращает доступные значения фильтров каталога. |
+| `CatalogService.GetRandomAnime` | `GetRandomAnimeRequest` | `CatalogGetRandomAnimeReply` | Выбирает случайный тайтл. |
 
 Фильтр `has_video` учитывает срок действия ссылок без запроса к плееру. После добавления или отключения источника выдача может обновиться с задержкой до двух секунд. Подробнее о [кешировании карточек и нагрузочных тестах](docs/grpc-performance.md).
+
+### Карточка и связи
+
+| Метод | Запрос | Ответ | Назначение |
+| --- | --- | --- | --- |
+| `AnimeService.BatchGetAnime` | `BatchRequest` | `AnimeBatchGetAnimeReply` | Возвращает несколько карточек за один запрос. |
+| `AnimeService.GetSections` | `GetSectionsRequest` | `AnimeGetSectionsReply` | Собирает разделы карточки в одном ответе. |
+| `AnimeService.GetRelated` | `GetRelatedRequest` | `AnimeGetRelatedReply` | Показывает связанные тайтлы и типы связей. |
+| `AnimeService.GetFranchise` | `GetFranchiseRequest` | `AnimeGetFranchiseReply` | Возвращает состав франшизы. |
+| `AnimeService.GetWatchOrder` | `GetWatchOrderRequest` | `AnimeGetWatchOrderReply` | Предлагает порядок просмотра. |
+| `AnimeService.GetCharacters` | `GetCharactersRequest` | `AnimeGetCharactersReply` | Возвращает персонажей тайтла. |
+| `AnimeService.GetStaff` | `GetStaffRequest` | `AnimeGetStaffReply` | Показывает участников производства и их роли. |
+| `AnimeService.GetScreenshots` | `GetScreenshotsRequest` | `AnimeGetScreenshotsReply` | Возвращает кадры из аниме. |
+| `AnimeService.GetTrailers` | `GetTrailersRequest` | `AnimeGetTrailersReply` | Возвращает трейлеры. |
+| `AnimeService.GetStatistics` | `GetStatisticsRequest` | `AnimeGetStatisticsReply` | Показывает статистику тайтла. |
+| `AnimeService.GetSimilar` | `GetSimilarRequest` | `AnimeGetSimilarReply` | Подбирает похожие аниме. |
+| `AnimeService.GetAnimeByExternalId` | `GetAnimeByExternalIdRequest` | `AnimeGetAnimeByExternalIdReply` | Находит карточку по идентификатору во внешнем источнике. |
+| `AnimeService.GetMetadata` | `GetMetadataRequest` | `AnimeGetMetadataReply` | Возвращает метаданные тайтла по `anime_ref`. |
+| `AnimeService.GetAnime` | `GetAnimeRequest` | `AnimeGetAnimeReply` | Возвращает карточку по идентификатору `anime_ref`. |
+| `AnimeService.ListEpisodes` | `ListEpisodesRequest` | `AnimeListEpisodesReply` | Перечисляет серии тайтла. |
+| `AnimeService.ListTranslations` | `AnimeListTranslationsRequest` | `AnimeListTranslationsReply` | Показывает озвучки и субтитры конкретного тайтла. |
+
+### Переводы и воспроизведение
+
+| Метод | Запрос | Ответ | Назначение |
+| --- | --- | --- | --- |
+| `TranslationService.ListTranslations` | `TranslationListTranslationsRequest` | `TranslationListTranslationsReply` | Ищет озвучки и субтитры в общем справочнике. |
+| `AllohaService.GetPlayer` | `GetPlayerRequest` | `AllohaGetPlayerReply` | Возвращает плеер Alloha с учётом выбранных параметров. |
+| `AllohaService.SendEvent` | `SendEventRequest` | `AllohaSendEventReply` | Передаёт событие плеера Alloha. |
+| `PlaybackService.ListSubtitles` | `ListSubtitlesRequest` | `PlaybackListSubtitlesReply` | Ищет [русские субтитры Anime365](#русские-субтитры-anime365) для указанной серии. |
+| `PlaybackService.ListPlayers` | `ListPlayersRequest` | `PlaybackListPlayersReply` | Показывает доступные плееры для серии. |
+| `PlaybackService.ListStreams` | `ListStreamsRequest` | `PlaybackListStreamsReply` | Перечисляет варианты видеопотока для серии. |
+| `PlaybackService.ResolveStream` | `ResolveStreamRequest` | `PlaybackResolveStreamReply` | Получает ссылку на поток по выбранным параметрам. |
+
+### Расписание, обновления и таймкоды
+
+| Метод | Запрос | Ответ | Назначение |
+| --- | --- | --- | --- |
+| `ScheduleService.GetSchedule` | `GetScheduleRequest` | `ScheduleGetScheduleReply` | Возвращает расписание выхода серий. |
+| `ScheduleService.ListUpdates` | `ListUpdatesRequest` | `ScheduleListUpdatesReply` | Показывает последние обновления каталога. |
+| `ScheduleService.GetCurrentSeason` | `GetCurrentSeasonRequest` | `ScheduleGetCurrentSeasonReply` | Возвращает тайтлы текущего сезона. |
+| `TimingService.GetSkipTimes` | `SkipTimesRequest` | `SkipTimesResponse` | Запрашивает у AniSkip интервалы пропуска по `mal_id`, номеру и длительности серии. |
+
+### Студии
+
+| Метод | Запрос | Ответ | Назначение |
+| --- | --- | --- | --- |
+| `StudioService.ListStudios` | `ListStudiosRequest` | `StudioListStudiosReply` | Возвращает список студий. |
+| `StudioService.GetStudio` | `GetStudioRequest` | `StudioGetStudioReply` | Возвращает карточку студии. |
+| `StudioService.ListStudioAnime` | `ListStudioAnimeRequest` | `StudioListStudioAnimeReply` | Показывает фильмографию студии. |
+
+### Фоновые задачи и источники
+
+| Метод | Запрос | Ответ | Назначение |
+| --- | --- | --- | --- |
+| `JobService.GetJob` | `GetJobRequest` | `JobGetJobReply` | Возвращает текущее состояние фоновой задачи. |
+| `JobService.WatchJob` | `GetJobRequest` | `stream JobGetJobReply` | Передаёт изменения состояния до `done`, `failed`, `dead` или истечения пяти минут. |
+| `SourceService.ListSources` | `ListSourcesRequest` | `SourceListSourcesReply` | Показывает источники данных и их состояние. |
+
+### Администрирование и изображения
+
+Шлюз блокирует оба сервиса. Для `AdminService` включите `ADDICTION_GRPC_ADMIN=true` на закрытой реплике и передайте `x-admin-key` вместе с `x-api-key`. Для `PosterService` используйте внутренний адрес `poster-service:50052`.
+
+| Метод | Запрос | Ответ | Назначение |
+| --- | --- | --- | --- |
+| `AdminService.Refresh` | `AdminRefreshRequest` | `AdminRefreshReply` | Ставит задачу обновления в очередь с указанным приоритетом. |
+| `PosterService.LoadPoster` | `PosterRequest` | `PosterPair` | Загружает постер и возвращает пути к полной версии и миниатюре. |
+| `PosterService.GeneratePreview` | `PreviewRequest` | `Accepted` | Запрашивает создание превью одной серии. |
+| `PosterService.GenerateTitlePreviews` | `PosterRequest` | `Accepted` | Запрашивает создание превью для серий тайтла. |
+| Найти русские субтитры к серии | [`PlaybackService.ListSubtitles`](#русские-субтитры-anime365) |
 
 ## Быстрый старт
 
