@@ -75,7 +75,8 @@ async def test_worker_runs_handler_marks_done_and_failures(app):
         assert done.attempts == 1
         assert done.locked_by is None
         assert REGISTRY.get_sample_value("worker_up", {"source": "links"}) == 0.0
-        assert REGISTRY.get_sample_value("worker_registered_handlers", {"source": "links"}) == 1.0
+        # The override replaces resolve_stream and leaves sync_subtitles registered.
+        assert REGISTRY.get_sample_value("worker_registered_handlers", {"source": "links"}) == 2.0
 
         # Non-retryable ошибка handler'а → failed.
         class _PermanentError(RuntimeError):
